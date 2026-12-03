@@ -713,17 +713,38 @@ document.addEventListener('submit', function(e) {
   const form = e.target;
   if (!form || form.tagName !== 'FORM') return;
 
-  const webAppUrl = 'https://script.google.com/macros/s/AKfycbwL5JogXcmI5D92bpyXrewQC_LtM1LhAkOdtPPyTp_wv-34rnhj1t82vg_s_IN7shzc/exec';
+  const webAppUrl = 'https://script.google.com/macros/s/AKfycbw6RPIHb3OAeIU4RnrUKpqchSlTS2OwRu4F83jaSPpxpB4p7Unut1vBjk4KmNS63r3W/exec';
   const inputs = Array.from(form.querySelectorAll('input, textarea, select'));
+
+  // ဖုန်းထဲက Order Slip modal ထဲက စာသားကို ဖတ်ပြီး items နဲ့ total ကို ယူခြင်း
+  const slipEl = document.getElementById('orderSlipText');
+  const slipText = slipEl ? slipEl.textContent : '';
+
+  let itemsText = '';
+  let totalNum = 0;
+
+  const itemsMatch = slipText.match(/ပစ္စည်းများ:\s*(.+)/);
+  if (itemsMatch) itemsText = itemsMatch[1].trim();
+
+  const totalMatch = slipText.match(/စုစုပေါင်း:\s*([0-9,]+)\s*MMK/);
+  if (totalMatch) totalNum = Number(totalMatch[1].replace(/,/g, '')) || 0;
+
+  const customerName = (inputs[0] && inputs[0].value.trim()) || '';
+  const phone = (inputs[1] && inputs[1].value.trim()) || '';
+  const address = (inputs[2] && inputs[2].value.trim()) || '';
+  const payment = (inputs[3] && inputs[3].value.trim()) || '';
+
+  if (!customerName && !phone && !itemsText) return;
+
   const payload = {
     time: new Date().toLocaleString('my-MM'),
     ordercode: 'AJC-' + Date.now().toString().slice(-6),
-    customerName: (inputs[0] && inputs[0].value) || '',
-    phone: (inputs[1] && inputs[1].value) || '',
-    address: (inputs[2] && inputs[2].value) || '',
-    payment: (inputs[3] && inputs[3].value) || 'KPay',
-    items: localStorage.getItem('ajc_cart_v1') || '',
-    total: ''
+    customerName,
+    phone,
+    address,
+    payment,
+    items: itemsText,
+    total: totalNum
   };
 
   fetch(webAppUrl, {
@@ -734,3 +755,4 @@ document.addEventListener('submit', function(e) {
   }).catch(err => console.error(err));
 });
 </script>
+
