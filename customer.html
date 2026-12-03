@@ -155,4 +155,556 @@
 
             <div>
                 <label class="block text-xs font-semibold text-stone-700 mb-1">ဝယ်သူအမည် *</label>
-                <input id="custName" type="text" required placeholder="ဥပမာ - ကို
+                <input id="custName" type="text" required placeholder="ဥပမာ - မောင်မောင်"
+                       class="w-full px-3 py-2 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange">
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">ဖုန်းနံပါတ် *</label>
+                <input id="custPhone" type="tel" required placeholder="ဥပမာ - 09xxxxxxxxx"
+                       class="w-full px-3 py-2 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange">
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">ပို့ဆောင်ရမည့် လိပ်စာ (ရန်ကုန်) *</label>
+                <textarea id="custAddress" rows="2" required placeholder="မြို့နယ်၊ လမ်း၊ အိမ်အမှတ် ထည့်ပါ"
+                          class="w-full px-3 py-2 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange"></textarea>
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">ငွေပေးချေမှု အခြေအနေ</label>
+                <select id="paymentStatus" class="w-full px-3 py-2 border border-stone-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-brand-orange">
+                    <option value="KPay ငွေလွှဲပြီး (Slip ပို့မည်)">KPay ငွေလွှဲပြီး (Slip ပို့မည်)</option>
+                    <option value="KPay ငွေလွှဲမည် (အတည်ပြုပြီးမှ လွှဲမည်)">KPay ငွေလွှဲမည် (အတည်ပြုပြီးမှ လွှဲမည်)</option>
+                </select>
+            </div>
+
+            <button type="submit" class="w-full py-2.5 bg-brand-red hover:bg-red-800 text-white font-bold rounded-xl shadow transition">
+                <i class="fa-solid fa-paper-plane mr-1"></i> အမှာစာ ဖန်တီးမည် (Submit Order)
+            </button>
+        </form>
+    </div>
+
+    <!-- Orders History View -->
+    <div id="ordersView" class="hidden max-w-3xl mx-auto p-3 sm:p-4 space-y-3">
+        <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-sm">
+            <div class="flex items-center justify-between border-b border-stone-100 pb-2.5 mb-3">
+                <h2 class="text-base font-bold text-stone-900"><i class="fa-solid fa-receipt text-brand-orange mr-1.5"></i> မှာယူထားသော စာရင်းများ</h2>
+                <span class="text-[11px] text-stone-500">Reply ကြာချိန် ~ 15-30 မိနစ်</span>
+            </div>
+            <div id="ordersHistoryContainer" class="space-y-3 text-xs"></div>
+            <div id="ordersEmptyMsg" class="text-center py-8 text-stone-400 text-xs">မှာယူထားသော အမှာစာ မရှိသေးပါ။</div>
+        </div>
+    </div>
+
+    <!-- Order Slip Modal -->
+    <div id="orderSlipModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-3">
+        <div class="bg-white rounded-2xl max-w-md w-full p-4 space-y-3 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-stone-100 pb-2">
+                <h3 class="text-sm font-bold text-stone-900"><i class="fa-solid fa-file-invoice text-brand-red mr-1"></i> အမှာစာ အကျဉ်းချုပ် (Order Slip)</h3>
+                <button onclick="closeOrderSlip()" class="text-stone-400 hover:text-stone-700"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <pre id="orderSlipText" class="bg-stone-50 p-3 rounded-xl border border-stone-200 text-[11px] whitespace-pre-wrap font-sans text-stone-800"></pre>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+                <button onclick="copyOrderSlip()" class="py-2 bg-stone-800 text-white font-semibold rounded-xl">
+                    <i class="fa-regular fa-copy mr-1"></i> စာသား Copy
+                </button>
+                <button onclick="closeOrderSlip()" class="py-2 bg-brand-red text-white font-semibold rounded-xl">
+                    ပိတ်မည်
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-stone-200 z-40">
+        <div class="max-w-3xl mx-auto grid grid-cols-3 text-center text-[11px] font-semibold">
+            <button id="navShopBtn" onclick="switchTab('shop')" class="py-2.5 text-brand-red flex flex-col items-center gap-0.5">
+                <i class="fa-solid fa-store text-sm"></i>
+                <span>ဆိုင်</span>
+            </button>
+            <button id="navCartBtn" onclick="switchTab('cart')" class="py-2.5 text-stone-500 flex flex-col items-center gap-0.5 relative">
+                <i class="fa-solid fa-cart-shopping text-sm"></i>
+                <span>ခြင်းတောင်း</span>
+                <span id="cartBadge" class="hidden absolute top-1.5 right-6 sm:right-14 bg-brand-orange text-white text-[10px] font-bold min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center">0</span>
+            </button>
+            <button id="navOrdersBtn" onclick="switchTab('orders')" class="py-2.5 text-stone-500 flex flex-col items-center gap-0.5">
+                <i class="fa-solid fa-receipt text-sm"></i>
+                <span>အမှာစာများ</span>
+            </button>
+        </div>
+    </nav>
+
+    <script>
+        const SHEET_ID = '145niHhn58VKekaje-q8ykIYQ6SbP62ezuNt7aI8UHUM';
+        const SHEET_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Sheet1`;
+        // Apps Script Web App URL ရှိလျှင် အောက်ပါနေရာတွင် ထည့်ပါ
+        const APPS_SCRIPT_URL = '';
+
+        let products = [];
+        let activeCategory = 'ALL';
+        let cart = JSON.parse(localStorage.getItem('ajc_cart_v1') || '[]');
+        let orders = JSON.parse(localStorage.getItem('ajc_orders_v1') || '[]');
+        let notis = JSON.parse(localStorage.getItem('ajc_notis_v1') || '[]');
+
+        function saveState() {
+            localStorage.setItem('ajc_cart_v1', JSON.stringify(cart));
+            localStorage.setItem('ajc_orders_v1', JSON.stringify(orders));
+            localStorage.setItem('ajc_notis_v1', JSON.stringify(notis));
+        }
+
+        function formatMMK(num) {
+            return Number(num || 0).toLocaleString('en-US') + ' MMK';
+        }
+
+        function parseCSV(text) {
+            const rows = [];
+            let row = [];
+            let val = '';
+            let inQuotes = false;
+
+            for (let i = 0; i < text.length; i++) {
+                const ch = text[i];
+                const next = text[i + 1];
+
+                if (inQuotes) {
+                    if (ch === '"' && next === '"') {
+                        val += '"';
+                        i++;
+                    } else if (ch === '"') {
+                        inQuotes = false;
+                    } else {
+                        val += ch;
+                    }
+                } else {
+                    if (ch === '"') {
+                        inQuotes = true;
+                    } else if (ch === ',') {
+                        row.push(val.trim());
+                        val = '';
+                    } else if (ch === '\r' && next === '\n') {
+                        row.push(val.trim());
+                        rows.push(row);
+                        row = [];
+                        val = '';
+                        i++;
+                    } else if (ch === '\n' || ch === '\r') {
+                        row.push(val.trim());
+                        rows.push(row);
+                        row = [];
+                        val = '';
+                    } else {
+                        val += ch;
+                    }
+                }
+            }
+            if (val.length > 0 || row.length > 0) {
+                row.push(val.trim());
+                rows.push(row);
+            }
+            return rows;
+        }
+
+        async function syncFromGoogleSheet(showToast = false) {
+            try {
+                const res = await fetch(`${SHEET_CSV_URL}&_t=${Date.now()}`, { cache: 'no-store' });
+                const csvText = await res.text();
+                const rows = parseCSV(csvText).filter(r => r.some(cell => cell !== ''));
+
+                if (rows.length < 2) {
+                    products = [];
+                    renderShop();
+                    return;
+                }
+
+                const headers = rows[0].map(h => h.toLowerCase().trim());
+                const nIdx = headers.indexOf('name') !== -1 ? headers.indexOf('name') : 0;
+                const pIdx = headers.indexOf('price') !== -1 ? headers.indexOf('price') : 1;
+                const sIdx = headers.indexOf('stock') !== -1 ? headers.indexOf('stock') : 2;
+                const cIdx = headers.indexOf('category') !== -1 ? headers.indexOf('category') : 3;
+                const iIdx = headers.indexOf('image') !== -1 ? headers.indexOf('image') : 4;
+
+                products = rows.slice(1).map((r, idx) => {
+                    const name = (r[nIdx] || '').trim();
+                    const price = Number(String(r[pIdx] || '0').replace(/[^0-9.]/g, '')) || 0;
+                    const stock = Number(String(r[sIdx] || '0').replace(/[^0-9.-]/g, ''));
+                    const category = (r[cIdx] || 'အခြား').trim() || 'အခြား';
+                    const image = (r[iIdx] || '').trim();
+                    return {
+                        id: `${idx + 1}-${name}`,
+                        name,
+                        price,
+                        stock: Number.isNaN(stock) ? 0 : stock,
+                        category,
+                        image
+                    };
+                }).filter(p => p.name !== '');
+
+                renderShop();
+                if (showToast) {
+                    addNoti(`စာရင်း Update ဖြစ်ပါပြီ (${products.length} items)`);
+                }
+            } catch (err) {
+                console.error('Sheet sync error:', err);
+                if (showToast) {
+                    alert('Google Sheet မှ စာရင်းဆွဲရာတွင် အခက်အခဲ ရှိနေပါသည်။');
+                }
+            }
+        }
+
+        function renderShop() {
+            const catListEl = document.getElementById('leftCategoryList');
+            const categories = ['ALL', ...Array.from(new Set(products.map(p => p.category)))];
+
+            if (!categories.includes(activeCategory)) {
+                activeCategory = 'ALL';
+            }
+
+            catListEl.innerHTML = categories.map(cat => {
+                const isActive = activeCategory === cat;
+                const label = cat === 'ALL' ? 'ပစ္စည်းအားလုံး' : cat;
+                return `
+                    <li>
+                        <button onclick="selectCategory('${cat.replace(/'/g, "\\'")}')"
+                                class="w-full text-left px-2.5 py-3 transition ${isActive ? 'bg-white text-brand-red font-bold border-l-4 border-brand-red' : 'text-stone-700 hover:bg-stone-200/50'}">
+                            ${label}
+                        </button>
+                    </li>
+                `;
+            }).join('');
+
+            renderRightContent();
+        }
+
+        function selectCategory(cat) {
+            activeCategory = cat;
+            renderShop();
+        }
+
+        function renderRightContent() {
+            const gridEl = document.getElementById('rightProductGrid');
+            const emptyEl = document.getElementById('emptyState');
+            const titleEl = document.getElementById('activeCategoryTitle');
+            const badgeEl = document.getElementById('itemCountBadge');
+            const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+
+            titleEl.textContent = activeCategory === 'ALL' ? 'ပစ္စည်းအားလုံး' : activeCategory;
+
+            const filtered = products.filter(p => {
+                const matchCat = activeCategory === 'ALL' || p.category === activeCategory;
+                const matchQ = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+                return matchCat && matchQ;
+            });
+
+            badgeEl.textContent = `${filtered.length} items`;
+
+            if (filtered.length === 0) {
+                gridEl.innerHTML = '';
+                emptyEl.classList.remove('hidden');
+                return;
+            }
+
+            emptyEl.classList.add('hidden');
+            gridEl.innerHTML = filtered.map(p => {
+                const outOfStock = p.stock <= 0;
+                const imgHtml = p.image
+                    ? `<img src="${p.image}" alt="${p.name}" class="w-full h-28 object-cover rounded-lg bg-stone-100">`
+                    : `<div class="w-full h-28 rounded-lg bg-stone-100 flex items-center justify-center text-stone-400 text-xs">No Photo</div>`;
+
+                return `
+                    <div class="border border-stone-200 rounded-xl p-2 flex flex-col justify-between bg-white shadow-2xs">
+                        <div>
+                            ${imgHtml}
+                            <p class="text-xs font-bold text-stone-900 mt-2 line-clamp-2">${p.name}</p>
+                            <p class="text-xs font-extrabold text-brand-red mt-0.5">${formatMMK(p.price)}</p>
+                            <p class="text-[11px] text-stone-500 mt-0.5">ကျန်: ${p.stock}</p>
+                        </div>
+                        <button ${outOfStock ? 'disabled' : ''}
+                                onclick="addToCart('${p.id.replace(/'/g, "\\'")}')"
+                                class="mt-2 w-full py-1.5 rounded-lg text-xs font-bold transition ${outOfStock ? 'bg-stone-200 text-stone-400 cursor-not-allowed' : 'bg-brand-orange hover:bg-orange-600 text-white'}">
+                            ${outOfStock ? 'ကုန်သွားပြီ' : '+ ထည့်'}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function addToCart(prodId) {
+            const prod = products.find(p => p.id === prodId);
+            if (!prod || prod.stock <= 0) return;
+
+            const existing = cart.find(item => item.id === prod.id);
+            if (existing) {
+                if (existing.qty < prod.stock) {
+                    existing.qty += 1;
+                } else {
+                    alert('လက်ကျန် ပမာဏထက် ကျော်လွန်နေပါသည်။');
+                    return;
+                }
+            } else {
+                cart.push({ id: prod.id, name: prod.name, price: prod.price, qty: 1 });
+            }
+
+            saveState();
+            updateBadges();
+            addNoti(`"${prod.name}" ကို ခြင်းတောင်းထဲ ထည့်ပြီးပါပြီ။`);
+        }
+
+        function updateCartQty(index, delta) {
+            const item = cart[index];
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart.splice(index, 1);
+            }
+            saveState();
+            updateBadges();
+            renderCart();
+        }
+
+        function clearCart() {
+            cart = [];
+            saveState();
+            updateBadges();
+            renderCart();
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cartItemsContainer');
+            const emptyMsg = document.getElementById('cartEmptyMsg');
+            const totalEl = document.getElementById('cartTotalText');
+
+            if (cart.length === 0) {
+                container.innerHTML = '';
+                emptyMsg.classList.remove('hidden');
+                totalEl.textContent = '0 MMK';
+                return;
+            }
+
+            emptyMsg.classList.add('hidden');
+            let total = 0;
+
+            container.innerHTML = cart.map((item, idx) => {
+                const sub = item.price * item.qty;
+                total += sub;
+                return `
+                    <div class="flex items-center justify-between bg-stone-50 p-2.5 rounded-xl border border-stone-200">
+                        <div>
+                            <p class="font-bold text-stone-900">${item.name}</p>
+                            <p class="text-[11px] text-stone-500">${formatMMK(item.price)} x ${item.qty} = <strong class="text-brand-red">${formatMMK(sub)}</strong></p>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="updateCartQty(${idx}, -1)" class="w-6 h-6 rounded-full bg-stone-200 font-bold text-stone-700">-</button>
+                            <span class="px-1.5 font-bold">${item.qty}</span>
+                            <button onclick="updateCartQty(${idx}, 1)" class="w-6 h-6 rounded-full bg-stone-200 font-bold text-stone-700">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            totalEl.textContent = formatMMK(total);
+        }
+
+        function copyKpayInfo() {
+            navigator.clipboard?.writeText('09690331581');
+            alert('KPay နံပါတ် 09-690331581 ကို Copy ကူးပြီးပါပြီ။');
+        }
+
+        async function submitOrder(e) {
+            e.preventDefault();
+            if (cart.length === 0) {
+                alert('ခြင်းတောင်းထဲတွင် ပစ္စည်းအရင် ထည့်ပါ။');
+                return;
+            }
+
+            const customerName = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const address = document.getElementById('custAddress').value.trim();
+            const payment = document.getElementById('paymentStatus').value;
+            const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+            const itemsSummary = cart.map(i => `${i.name} x${i.qty} (${formatMMK(i.price * i.qty)})`).join(', ');
+            const ordercode = 'AJC-' + Date.now().toString().slice(-6);
+            const time = new Date().toLocaleString('my-MM');
+
+            const orderObj = {
+                time,
+                ordercode,
+                customerName,
+                phone,
+                address,
+                payment,
+                items: itemsSummary,
+                total
+            };
+
+            if (APPS_SCRIPT_URL) {
+                try {
+                    await fetch(APPS_SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(orderObj)
+                    });
+                } catch (err) {
+                    console.error('Apps Script post error:', err);
+                }
+            }
+
+            orders.unshift(orderObj);
+            cart = [];
+            saveState();
+            updateBadges();
+            renderCart();
+            renderOrders();
+            document.getElementById('orderForm').reset();
+
+            const slip = [
+                `Arigato Japan Collection`,
+                `Order Code: ${ordercode}`,
+                `အချိန်: ${time}`,
+                `ဝယ်သူ: ${customerName}`,
+                `ဖုန်း: ${phone}`,
+                `လိပ်စာ: ${address}`,
+                `ငွေချေမှု: ${payment}`,
+                `ပစ္စည်းများ: ${itemsSummary}`,
+                `စုစုပေါင်း: ${formatMMK(total)}`,
+                `ခန့်မှန်း Reply ချိန်: ၁၅ - ၃၀ မိနစ်`
+            ].join('\n');
+
+            document.getElementById('orderSlipText').textContent = slip;
+            document.getElementById('orderSlipModal').classList.remove('hidden');
+            addNoti(`အမှာစာ ${ordercode} ဖန်တီးပြီးပါပြီ။`);
+        }
+
+        function closeOrderSlip() {
+            document.getElementById('orderSlipModal').classList.add('hidden');
+        }
+
+        function copyOrderSlip() {
+            const text = document.getElementById('orderSlipText').textContent;
+            navigator.clipboard?.writeText(text);
+            alert('အမှာစာ စာသားကို Copy ကူးပြီးပါပြီ။');
+        }
+
+        function renderOrders() {
+            const container = document.getElementById('ordersHistoryContainer');
+            const emptyMsg = document.getElementById('ordersEmptyMsg');
+
+            if (orders.length === 0) {
+                container.innerHTML = '';
+                emptyMsg.classList.remove('hidden');
+                return;
+            }
+
+            emptyMsg.classList.add('hidden');
+            container.innerHTML = orders.map(o => `
+                <div class="border border-stone-200 rounded-xl p-3 bg-stone-50 space-y-1">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-stone-900">${o.ordercode}</span>
+                        <span class="text-[11px] text-stone-500">${o.time}</span>
+                    </div>
+                    <p class="text-stone-700">${o.items}</p>
+                    <p class="text-[11px] text-stone-500">${o.customerName} (${o.phone}) • ${o.payment}</p>
+                    <p class="text-xs font-extrabold text-brand-red pt-0.5">${formatMMK(o.total)}</p>
+                </div>
+            `).join('');
+        }
+
+        function switchTab(tab) {
+            const splitView = document.getElementById('shopSplitView');
+            const cartView = document.getElementById('cartView');
+            const ordersView = document.getElementById('ordersView');
+
+            const shopBtn = document.getElementById('navShopBtn');
+            const cartBtn = document.getElementById('navCartBtn');
+            const ordersBtn = document.getElementById('navOrdersBtn');
+
+            splitView.classList.add('hidden');
+            cartView.classList.add('hidden');
+            ordersView.classList.add('hidden');
+
+            shopBtn.classList.replace('text-brand-red', 'text-stone-500');
+            cartBtn.classList.replace('text-brand-red', 'text-stone-500');
+            ordersBtn.classList.replace('text-brand-red', 'text-stone-500');
+
+            if (tab === 'shop') {
+                splitView.classList.remove('hidden');
+                shopBtn.classList.replace('text-stone-500', 'text-brand-red');
+            } else if (tab === 'cart') {
+                cartView.classList.remove('hidden');
+                cartBtn.classList.replace('text-stone-500', 'text-brand-red');
+                renderCart();
+            } else if (tab === 'orders') {
+                ordersView.classList.remove('hidden');
+                ordersBtn.classList.replace('text-stone-500', 'text-brand-red');
+                renderOrders();
+            }
+        }
+
+        function addNoti(msg) {
+            notis.unshift({ msg, time: new Date().toLocaleTimeString('my-MM', { hour: '2-digit', minute: '2-digit' }) });
+            notis = notis.slice(0, 20);
+            saveState();
+            renderNotis();
+        }
+
+        function renderNotis() {
+            const listEl = document.getElementById('notiListContainer');
+            const emptyEl = document.getElementById('notiEmptyMsg');
+            const badgeEl = document.getElementById('notiBadge');
+
+            badgeEl.textContent = notis.length;
+            if (notis.length > 0) {
+                badgeEl.classList.remove('hidden');
+                emptyEl.classList.add('hidden');
+                listEl.innerHTML = notis.map(n => `
+                    <div class="px-3.5 py-2">
+                        <p class="text-stone-800">${n.msg}</p>
+                        <p class="text-[10px] text-stone-400 mt-0.5">${n.time}</p>
+                    </div>
+                `).join('');
+            } else {
+                badgeEl.classList.add('hidden');
+                emptyEl.classList.remove('hidden');
+                listEl.innerHTML = '';
+            }
+        }
+
+        function toggleNotiPanel() {
+            document.getElementById('notiPanel').classList.toggle('hidden');
+        }
+
+        function clearNotis() {
+            notis = [];
+            saveState();
+            renderNotis();
+        }
+
+        async function requestPhoneNotiPermission() {
+            if (!('Notification' in window)) {
+                alert('ဤ Browser တွင် Notification မရနိုင်ပါ။');
+                return;
+            }
+            const perm = await Notification.requestPermission();
+            if (perm === 'granted') {
+                new Notification('Arigato Japan Collection', { body: 'ဖုန်း Notification ဖွင့်ပြီးပါပြီ။' });
+            }
+        }
+
+        function updateBadges() {
+            const cartBadge = document.getElementById('cartBadge');
+            const count = cart.reduce((sum, i) => sum + i.qty, 0);
+            if (count > 0) {
+                cartBadge.textContent = count;
+                cartBadge.classList.remove('hidden');
+            } else {
+                cartBadge.classList.add('hidden');
+            }
+        }
+
+        updateBadges();
+        renderNotis();
+        syncFromGoogleSheet(false);
+    </script>
+</body>
+</html>
