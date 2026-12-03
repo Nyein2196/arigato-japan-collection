@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="my">
 <head>
@@ -137,12 +136,15 @@
             
             <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-stone-200 shadow-sm">
                 <div>
-                    <h2 class="text-xl font-bold text-stone-900">ပစ္စည်းစာရင်း စီမံခန့်ခွဲမှု (Local Management)</h2>
-                    <p class="text-xs text-stone-500 mt-1">Firebase မလိုဘဲ Browser တိုက်ရိုက် Data ထည့်သွင်း/ဖျက်ပစ်နိုင်ပါသည်။</p>
+                    <h2 class="text-xl font-bold text-stone-900">ပစ္စည်းစာရင်း စီမံခန့်ခွဲမှု (Google Sheet + Local)</h2>
+                    <p class="text-xs text-stone-500 mt-1">Google Sheet မှ စာရင်းဆွဲယူနိုင်သလို Browser ထဲတွင်လည်း ထည့်သွင်း/ဖျက်ပစ်နိုင်ပါသည်။</p>
                 </div>
                 
-                <div class="flex items-center gap-2 w-full sm:w-auto">
-                    <button onclick="openProductModal()" class="flex-1 sm:flex-none px-4 py-2.5 bg-brand-red hover:bg-red-700 text-white font-semibold text-sm rounded-xl transition flex items-center justify-center gap-2 shadow-sm">
+                <div class="flex items-center gap-2 w-full sm:w-auto flex-wrap">
+                    <button onclick="syncFromGoogleSheet(true)" class="px-3.5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm rounded-xl transition flex items-center justify-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-rotate"></i> Sheet ဆွဲမည်
+                    </button>
+                    <button onclick="openProductModal()" class="flex-1 sm:flex-none px-4 py-2.5 bg-brand-red hover:bg-red-700 text-white font-semibold text-xs sm:text-sm rounded-xl transition flex items-center justify-center gap-2 shadow-sm">
                         <i class="fa-solid fa-plus"></i> ပစ္စည်းအသစ်ထည့်မည်
                     </button>
                     
@@ -319,6 +321,9 @@
         const STORAGE_KEY = 'ArigatoJapanCollection_Products_V1';
         const LOGO_STORAGE_KEY = 'ArigatoJapanCollection_Logo_V1';
 
+        // Google Sheet CSV Export URL
+        const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/145niHhn58VKekaje-q8ykIYQ6SbP62ezuNt7aI8UHUM/export?format=csv&sheet=Sheet1';
+
         // Pre-defined Default Categories
         const CATEGORIES = ['အားလုံး', 'လူသုံးကုန်', 'ကလေးကစားစရာ', 'ဂျပန်အိုးခွက်ပန်ကန်'];
 
@@ -356,14 +361,109 @@
         let currentUploadedBase64 = '';
 
         // App Initialization
-        window.onload = function() {
+        window.onload = async function() {
             document.getElementById('year').innerText = new Date().getFullYear();
             loadLogoFromStorage();
             loadProductsFromStorage();
             renderCategoryFilters();
             renderCatalog();
             renderAdminTable();
+            await syncFromGoogleSheet(false);
         };
+
+        // --- GOOGLE SHEET SYNC ---
+        function parseCSVRows(csvText) {
+            const rows = [];
+            let row = [];
+            let cell = '';
+            let inQuotes = false;
+
+            const text = csvText.replace(/^\uFEFF/, '').trim();
+            for (let i = 0; i < text.length; i++) {
+                const ch = text[i];
+                const next = text[i + 1];
+
+                if (ch === '"') {
+                    if (inQuotes && next === '"') {
+                        cell += '"';
+                        i++;
+                    } else {
+                        inQuotes = !inQuotes;
+                    }
+                } else if (ch === ',' && !inQuotes) {
+                    row.push(cell.trim());
+                    cell = '';
+                } else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+                    if (ch === '\r' && next === '\n') i++;
+                    row.push(cell.trim());
+                    if (row.some(v => v !== '')) rows.push(row);
+                    row = [];
+                    cell = '';
+                } else {
+                    cell += ch;
+                }
+            }
+            if (cell.length > 0 || row.length > 0) {
+                row.push(cell.trim());
+                if (row.some(v => v !== '')) rows.push(row);
+            }
+            return rows;
+        }
+
+        async function syncFromGoogleSheet(showNotification = false) {
+            try {
+                const url = `${SHEET_CSV_URL}&_t=${Date.now()}`;
+                const res = await fetch(url, { cache: 'no-store' });
+                if (!res.ok) throw new Error('Network response was not ok');
+
+                const csvText = await res.text();
+                const rows = parseCSVRows(csvText);
+                if (rows.length < 2) {
+                    if (showNotification) showToast('Google Sheet ထဲတွင် ပစ္စည်းမရှိသေးပါ', 'fa-circle-info text-yellow-400');
+                    return;
+                }
+
+                const headers = rows[0].map(h => h.toLowerCase().trim());
+                const nameIdx = headers.indexOf('name');
+                const priceIdx = headers.indexOf('price');
+                const stockIdx = headers.indexOf('stock');
+                const catIdx = headers.indexOf('category');
+                const imgIdx = headers.indexOf('image');
+
+                if (nameIdx === -1) return;
+
+                const sheetProducts = rows.slice(1).map((cols, idx) => {
+                    const name = (cols[nameIdx] || '').trim();
+                    if (!name) return null;
+
+                    const price = Number(String(priceIdx !== -1 ? cols[priceIdx] || '0' : '0').replace(/[^0-9.]/g, '')) || 0;
+                    const stock = Number(String(stockIdx !== -1 ? cols[stockIdx] || '0' : '0').replace(/[^0-9.]/g, '')) || 0;
+                    const category = (catIdx !== -1 && cols[catIdx]) ? cols[catIdx].trim() : 'လူသုံးကုန်';
+                    const imageUrl = (imgIdx !== -1 && cols[imgIdx]) ? cols[imgIdx].trim() : '';
+
+                    return {
+                        id: `sheet_${idx}_${name.slice(0, 8)}`,
+                        name,
+                        category,
+                        price,
+                        stock,
+                        imageUrl
+                    };
+                }).filter(Boolean);
+
+                if (sheetProducts.length > 0) {
+                    products = sheetProducts;
+                    saveProductsToStorage();
+                    renderCategoryFilters();
+                    renderCatalog();
+                    renderAdminTable();
+                    if (showNotification) showToast('Google Sheet မှ ပစ္စည်းစာရင်း ဆွဲယူပြီးပါပြီ');
+                }
+            } catch (err) {
+                console.warn('Google Sheet sync fallback to local data:', err);
+                if (showNotification) showToast('Google Sheet ချိတ်မရသေးပါ (Local စာရင်းဖြင့် ပြသနေပါသည်)', 'fa-triangle-exclamation text-yellow-400');
+            }
+        }
 
         // --- LOGO MANAGEMENT ---
         function loadLogoFromStorage() {
