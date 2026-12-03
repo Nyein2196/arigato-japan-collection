@@ -3,16 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ArigatoJapanCollection - Japanese Goods Shop</title>
-    <!-- Tailwind CSS -->
+    <title>ArigatoJapanCollection - Categories & Shop</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
-
     <script>
         tailwind.config = {
             theme: {
@@ -20,13 +16,12 @@
                     colors: {
                         brand: {
                             red: '#BC002D',
-                            dark: '#1F2937',
-                            softBg: '#FDFBF7',
-                            cardBg: '#FFFFFF',
+                            orange: '#FF6A00',
+                            softBg: '#F5F5F5'
                         }
                     },
                     fontFamily: {
-                        sans: ['Padauk', 'Inter', 'sans-serif'],
+                        sans: ['Padauk', 'Inter', 'sans-serif']
                     }
                 }
             }
@@ -34,131 +29,135 @@
     </script>
     <style>
         body {
-            background-color: #F8F6F0;
+            background-color: #F5F5F5;
             font-family: 'Padauk', 'Inter', sans-serif;
+            padding-bottom: 72px;
         }
-        .hide-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .hide-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body class="text-gray-800 flex flex-col min-h-screen">
+<body class="text-gray-800">
 
-    <!-- Top Navigation Header (Customer Only - No Admin Button) -->
-    <header class="bg-white border-b border-stone-200 sticky top-0 z-30 shadow-sm">
-        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-3 min-w-0">
-                <div class="w-11 h-11 bg-brand-red text-white rounded-full flex items-center justify-center font-bold text-xl shadow-sm border-2 border-stone-100 flex-shrink-0">
-                    あ
-                </div>
-                <div class="truncate">
-                    <h1 class="text-lg font-bold text-gray-900 leading-tight truncate">ArigatoJapanCollection</h1>
-                    <p class="text-xs text-stone-500 truncate">ဂျပန်တိုက်ရိုက် လူသုံးကုန်နှင့် ပစ္စည်းများ</p>
-                </div>
+    <!-- Top Search Header -->
+    <header class="bg-white sticky top-0 z-30 border-b border-stone-200 px-3 py-2.5">
+        <div class="max-w-6xl mx-auto flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-full bg-brand-red text-white font-bold flex items-center justify-center flex-shrink-0">
+                あ
             </div>
-
-            <button onclick="syncFromGoogleSheet(true)" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-300 flex-shrink-0">
-                <i class="fa-solid fa-rotate mr-1"></i> Refresh
+            <div class="relative flex-grow">
+                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
+                <input id="searchInput" type="text" oninput="renderRightContent()" placeholder="ArigatoJapanCollection တွင် ရှာရန်..."
+                       class="w-full pl-8 pr-3 py-1.5 bg-stone-100 rounded-full text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-orange">
+            </div>
+            <button onclick="syncFromGoogleSheet(true)" class="px-2.5 py-1.5 text-xs font-semibold bg-stone-100 hover:bg-stone-200 rounded-full text-stone-700 flex-shrink-0">
+                <i class="fa-solid fa-rotate"></i>
             </button>
         </div>
     </header>
 
-    <!-- Notification Toast -->
-    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-stone-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-3">
-        <i class="fa-solid fa-circle-check text-green-400 text-lg"></i>
-        <span id="toastMessage" class="text-sm">အကြောင်းကြားချက်</span>
+    <!-- Main Split Layout (Left Category Sidebar + Right Products Grid) -->
+    <div id="shopSplitView" class="max-w-6xl mx-auto flex min-h-[calc(100vh-128px)]">
+        <!-- Left Vertical Category Sidebar -->
+        <aside id="leftSidebar" class="w-28 sm:w-36 bg-stone-100 border-r border-stone-200 flex-shrink-0 overflow-y-auto no-scrollbar">
+            <ul id="leftCategoryList" class="divide-y divide-stone-200/60 text-xs"></ul>
+        </aside>
+
+        <!-- Right Content Area -->
+        <main class="flex-grow bg-white p-3 sm:p-4 overflow-y-auto">
+            <!-- Promo Banner -->
+            <div class="bg-gradient-to-r from-emerald-700 to-emerald-600 text-white rounded-xl p-3 mb-3 flex items-center justify-between shadow-sm">
+                <div>
+                    <p class="text-xs sm:text-sm font-bold">ArigatoJapanCollection</p>
+                    <p class="text-[11px] text-emerald-100">ရန်ကုန် | ဖုန်း: 09-690331581</p>
+                </div>
+                <span class="text-[10px] bg-white/20 px-2 py-1 rounded-full font-semibold">Japan Goods</span>
+            </div>
+
+            <div class="flex items-center justify-between mb-2.5">
+                <h2 id="activeCategoryTitle" class="text-sm font-bold text-stone-900">ပစ္စည်းအားလုံး</h2>
+                <span id="itemCountBadge" class="text-[11px] text-stone-500">0 items</span>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="rightProductGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="hidden text-center py-12 text-stone-400 text-xs">
+                <i class="fa-solid fa-box-open text-2xl mb-2 block"></i>
+                ဤအမျိုးအစားတွင် ပစ္စည်းမရှိသေးပါ။
+            </div>
+        </main>
     </div>
 
-    <!-- Main Content Container -->
-    <main class="max-w-6xl mx-auto px-4 py-6 flex-grow w-full space-y-6">
-
-        <!-- Store Banner Info -->
-        <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div>
-                <h2 class="text-xl font-bold text-gray-900">ပစ္စည်းများ ကြည့်ရှု၍ မှာယူနိုင်ပါသည်။</h2>
-                <p class="text-sm text-stone-500 mt-0.5">ဆိုင်နေရာ: ရန်ကုန်မြို့ | ဆက်သွယ်ရန်ဖုန်း: 09-690331581</p>
+    <!-- Cart Modal / Drawer View -->
+    <div id="cartView" class="hidden max-w-3xl mx-auto p-4 space-y-4">
+        <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-sm">
+            <div class="flex items-center justify-between border-b border-stone-100 pb-3 mb-3">
+                <h2 class="text-base font-bold text-stone-900"><i class="fa-solid fa-cart-shopping text-brand-orange mr-1.5"></i> မှာယူမည့် ခြင်းတောင်း</h2>
+                <button onclick="clearCart()" class="text-xs text-red-600 font-semibold">ရှင်းမည်</button>
             </div>
-            <div class="flex items-center gap-2 text-xs font-semibold text-stone-600 bg-stone-100 px-3 py-2 rounded-xl self-start md:self-auto">
-                <i class="fa-solid fa-shield-halved text-brand-red"></i> 100% Authentic Japan Quality
+            <div id="cartItemsContainer" class="space-y-2.5 text-xs sm:text-sm"></div>
+            <div id="cartEmptyMsg" class="text-center py-8 text-stone-400 text-xs">ခြင်းတောင်းထဲတွင် ပစ္စည်းမရှိသေးပါ။</div>
+            <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between">
+                <span class="text-xs text-stone-500">ဆက်သွယ်မှာယူရန်: <strong>09-690331581</strong></span>
+                <span id="cartTotalText" class="text-sm font-extrabold text-brand-red">0 MMK</span>
             </div>
         </div>
+    </div>
 
-        <!-- Search and Filter Bar -->
-        <div class="space-y-3">
-            <div class="relative">
-                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400"></i>
-                <input type="text" id="searchInput" oninput="renderCatalog()" placeholder="ပစ္စည်းအမည် သို့မဟုတ် အမျိုးအစား ရှာရန်..."
-                       class="w-full pl-10 pr-4 py-2.5 bg-white border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent text-sm">
-            </div>
-
-            <!-- Category Filter Pills -->
-            <div class="flex items-center gap-2 overflow-x-auto pb-1 hide-scrollbar" id="categoryFilters"></div>
+    <!-- Bottom Navigation Bar -->
+    <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-stone-200 z-40">
+        <div class="max-w-6xl mx-auto grid grid-cols-3 text-center py-1.5 text-[11px]">
+            <button id="navHomeBtn" onclick="selectNav('home')" class="flex flex-col items-center py-1 text-stone-500">
+                <i class="fa-solid fa-house text-base mb-0.5"></i>
+                <span>Home</span>
+            </button>
+            <button id="navCatBtn" onclick="selectNav('categories')" class="flex flex-col items-center py-1 text-brand-orange font-bold">
+                <i class="fa-solid fa-border-all text-base mb-0.5"></i>
+                <span>Categories</span>
+            </button>
+            <button id="navCartBtn" onclick="selectNav('cart')" class="flex flex-col items-center py-1 text-stone-500 relative">
+                <i class="fa-solid fa-cart-shopping text-base mb-0.5"></i>
+                <span>Cart (<span id="cartBadgeCount">0</span>)</span>
+            </button>
         </div>
+    </nav>
 
-        <!-- Products Grid -->
-        <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
-
-        <!-- Empty State -->
-        <div id="emptyCatalogState" class="hidden text-center py-16 bg-white rounded-2xl border border-dashed border-stone-300">
-            <div class="w-16 h-16 bg-stone-100 text-stone-400 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl">
-                <i class="fa-solid fa-box-open"></i>
-            </div>
-            <h3 class="text-base font-semibold text-gray-700">ပစ္စည်းများ မရှိသေးပါ</h3>
-            <p class="text-xs text-stone-500 mt-1">ခဏအကြာတွင် ပြန်လည်စစ်ဆေးကြည့်ပါ။</p>
-        </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-white border-t border-stone-200 py-4 mt-auto">
-        <div class="max-w-6xl mx-auto px-4 text-center text-xs text-stone-500">
-            &copy; <span id="year"></span> ArigatoJapanCollection. All Rights Reserved.
-        </div>
-    </footer>
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-16 right-4 z-50 transform translate-y-12 opacity-0 transition-all duration-300 bg-stone-900 text-white text-xs px-3.5 py-2.5 rounded-xl shadow-lg">
+        <span id="toastText"></span>
+    </div>
 
     <script>
         const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/145niHhn58VKekaje-q8ykIYQ6SbP62ezuNt7aI8UHUM/export?format=csv&sheet=Sheet1';
-        const CATEGORIES = ['အားလုံး', 'လူသုံးကုန်', 'ကလေးကစားစရာ', 'ဂျပန်အိုးခွက်ပန်ကန်'];
+        const DEFAULT_CATS = ['အားလုံး', 'လူသုံးကုန်', 'ကလေးကစားစရာ', 'ဂျပန်အိုးခွက်ပန်ကန်'];
 
         let products = [];
         let activeCategory = 'အားလုံး';
+        let cart = [];
 
         window.onload = async function() {
-            document.getElementById('year').innerText = new Date().getFullYear();
-            renderCategoryFilters();
+            renderLeftCategories();
             await syncFromGoogleSheet(false);
         };
 
         function parseCSVRows(csvText) {
             const rows = [];
-            let row = [];
-            let cell = '';
-            let inQuotes = false;
-
+            let row = [], cell = '', inQuotes = false;
             const text = csvText.replace(/^\uFEFF/, '').trim();
             for (let i = 0; i < text.length; i++) {
-                const ch = text[i];
-                const next = text[i + 1];
-
+                const ch = text[i], next = text[i + 1];
                 if (ch === '"') {
-                    if (inQuotes && next === '"') {
-                        cell += '"';
-                        i++;
-                    } else {
-                        inQuotes = !inQuotes;
-                    }
+                    if (inQuotes && next === '"') { cell += '"'; i++; }
+                    else inQuotes = !inQuotes;
                 } else if (ch === ',' && !inQuotes) {
-                    row.push(cell.trim());
-                    cell = '';
+                    row.push(cell.trim()); cell = '';
                 } else if ((ch === '\n' || ch === '\r') && !inQuotes) {
                     if (ch === '\r' && next === '\n') i++;
                     row.push(cell.trim());
                     if (row.some(v => v !== '')) rows.push(row);
-                    row = [];
-                    cell = '';
+                    row = []; cell = '';
                 } else {
                     cell += ch;
                 }
@@ -170,118 +169,113 @@
             return rows;
         }
 
-        async function syncFromGoogleSheet(showNotification = false) {
+        async function syncFromGoogleSheet(showMsg = false) {
             try {
-                const url = `${SHEET_CSV_URL}&_t=${Date.now()}`;
-                const res = await fetch(url, { cache: 'no-store' });
-                if (!res.ok) throw new Error('Network error');
-
-                const csvText = await res.text();
-                const rows = parseCSVRows(csvText);
-                if (rows.length < 2) {
-                    renderCatalog();
-                    return;
-                }
+                const res = await fetch(`${SHEET_CSV_URL}&_t=${Date.now()}`, { cache: 'no-store' });
+                if (!res.ok) throw new Error('Fetch failed');
+                const rows = parseCSVRows(await res.text());
+                if (rows.length < 2) { renderRightContent(); return; }
 
                 const headers = rows[0].map(h => h.toLowerCase().trim());
-                const nameIdx = headers.indexOf('name');
-                const priceIdx = headers.indexOf('price');
-                const stockIdx = headers.indexOf('stock');
-                const catIdx = headers.indexOf('category');
-                const imgIdx = headers.indexOf('image');
-
-                if (nameIdx === -1) return;
+                const nIdx = headers.indexOf('name');
+                const pIdx = headers.indexOf('price');
+                const sIdx = headers.indexOf('stock');
+                const cIdx = headers.indexOf('category');
+                const iIdx = headers.indexOf('image');
+                if (nIdx === -1) return;
 
                 products = rows.slice(1).map(cols => {
-                    const name = (cols[nameIdx] || '').trim();
+                    const name = (cols[nIdx] || '').trim();
                     if (!name) return null;
-
                     return {
                         name,
-                        category: (catIdx !== -1 && cols[catIdx]) ? cols[catIdx].trim() : 'လူသုံးကုန်',
-                        price: Number(String(priceIdx !== -1 ? cols[priceIdx] || '0' : '0').replace(/[^0-9.]/g, '')) || 0,
-                        stock: Number(String(stockIdx !== -1 ? cols[stockIdx] || '0' : '0').replace(/[^0-9.]/g, '')) || 0,
-                        imageUrl: (imgIdx !== -1 && cols[imgIdx]) ? cols[imgIdx].trim() : ''
+                        price: Number(String(pIdx !== -1 ? cols[pIdx] || '0' : '0').replace(/[^0-9.]/g, '')) || 0,
+                        stock: Number(String(sIdx !== -1 ? cols[sIdx] || '0' : '0').replace(/[^0-9.]/g, '')) || 0,
+                        category: (cIdx !== -1 && cols[cIdx]) ? cols[cIdx].trim() : 'လူသုံးကုန်',
+                        imageUrl: (iIdx !== -1 && cols[iIdx]) ? cols[iIdx].trim() : ''
                     };
                 }).filter(Boolean);
 
-                renderCategoryFilters();
-                renderCatalog();
-                if (showNotification) showToast('စာရင်းအသစ်များ ရယူပြီးပါပြီ');
-            } catch (e) {
-                console.warn('Sheet load error:', e);
-                renderCatalog();
+                renderLeftCategories();
+                renderRightContent();
+                if (showMsg) showToast('စာရင်းအသစ်များ ရယူပြီးပါပြီ');
+            } catch (err) {
+                console.warn(err);
+                renderRightContent();
             }
         }
 
-        function renderCategoryFilters() {
-            const container = document.getElementById('categoryFilters');
-            const dynamicCats = [...new Set([...CATEGORIES, ...products.map(p => p.category).filter(Boolean)])];
-            container.innerHTML = dynamicCats.map(cat => {
-                const isActive = activeCategory === cat;
+        function renderLeftCategories() {
+            const list = document.getElementById('leftCategoryList');
+            const cats = [...new Set([...DEFAULT_CATS, ...products.map(p => p.category).filter(Boolean)])];
+            list.innerHTML = cats.map(cat => {
+                const isSelected = activeCategory === cat;
+                const label = cat === 'အားလုံး' ? 'For you' : cat;
                 return `
-                    <button onclick="setCategory('${escapeHtml(cat)}')"
-                            class="px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition border ${
-                                isActive
-                                ? 'bg-brand-red text-white border-brand-red shadow-sm'
-                                : 'bg-white text-stone-600 border-stone-300 hover:bg-stone-50'
-                            }">
-                        ${escapeHtml(cat)}
-                    </button>
+                    <li>
+                        <button onclick="selectCategory('${escapeAttr(cat)}')"
+                                class="w-full text-left px-2.5 py-3.5 leading-snug transition flex items-center justify-between ${
+                                    isSelected
+                                    ? 'bg-white text-brand-orange font-bold border-l-4 border-brand-orange'
+                                    : 'text-stone-700 hover:bg-stone-200/50'
+                                }">
+                            <span class="line-clamp-2">${escapeHtml(label)}</span>
+                        </button>
+                    </li>
                 `;
             }).join('');
         }
 
-        function setCategory(cat) {
+        function selectCategory(cat) {
             activeCategory = cat;
-            renderCategoryFilters();
-            renderCatalog();
+            selectNav('categories');
+            renderLeftCategories();
+            renderRightContent();
         }
 
-        function renderCatalog() {
-            const grid = document.getElementById('productGrid');
-            const emptyState = document.getElementById('emptyCatalogState');
-            const searchQuery = document.getElementById('searchInput').value.toLowerCase().trim();
+        function renderRightContent() {
+            const grid = document.getElementById('rightProductGrid');
+            const empty = document.getElementById('emptyState');
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+
+            document.getElementById('activeCategoryTitle').innerText =
+                activeCategory === 'အားလုံး' ? 'ပစ္စည်းအားလုံး' : activeCategory;
 
             const filtered = products.filter(p => {
-                const matchesCat = (activeCategory === 'အားလုံး') || (p.category === activeCategory);
-                const matchesSearch = p.name.toLowerCase().includes(searchQuery) || p.category.toLowerCase().includes(searchQuery);
-                return matchesCat && matchesSearch;
+                const matchCat = activeCategory === 'အားလုံး' || p.category === activeCategory;
+                const matchQ = !query || p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
+                return matchCat && matchQ;
             });
+
+            document.getElementById('itemCountBadge').innerText = `${filtered.length} items`;
 
             if (filtered.length === 0) {
                 grid.innerHTML = '';
-                emptyState.classList.remove('hidden');
+                empty.classList.remove('hidden');
                 return;
             }
+            empty.classList.add('hidden');
 
-            emptyState.classList.add('hidden');
             grid.innerHTML = filtered.map(p => {
-                const priceFormatted = Number(p.price).toLocaleString();
-                const hasImage = /^https?:\/\//i.test(p.imageUrl || '');
-
+                const hasImg = /^https?:\/\//i.test(p.imageUrl || '');
                 return `
-                    <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden flex flex-col shadow-sm">
-                        <div class="w-full h-40 bg-stone-100 relative flex items-center justify-center overflow-hidden">
-                            ${hasImage
-                                ? `<img src="${escapeHtml(p.imageUrl)}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/400x300/f3f4f6/9ca3af?text=No+Photo';">`
-                                : `<div class="text-center text-stone-400 p-2"><i class="fa-solid fa-image text-3xl mb-1 block"></i><span class="text-xs">No Photo</span></div>`
+                    <div class="bg-white border border-stone-200 rounded-xl overflow-hidden flex flex-col">
+                        <div class="aspect-square bg-stone-100 flex items-center justify-center overflow-hidden">
+                            ${hasImg
+                                ? `<img src="${escapeAttr(p.imageUrl)}" alt="${escapeAttr(p.name)}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/300x300/f3f4f6/9ca3af?text=No+Photo';">`
+                                : `<div class="text-stone-400 text-center p-2"><i class="fa-solid fa-image text-2xl block mb-1"></i><span class="text-[10px]">No Photo</span></div>`
                             }
-                            <span class="absolute top-2 left-2 bg-black/60 backdrop-blur-md text-white text-[10px] font-medium px-2 py-0.5 rounded-full">
-                                ${escapeHtml(p.category)}
-                            </span>
                         </div>
-
-                        <div class="p-3.5 flex flex-col flex-grow justify-between space-y-2">
+                        <div class="p-2.5 flex flex-col flex-grow justify-between space-y-1.5">
                             <div>
-                                <h3 class="font-bold text-stone-900 text-sm line-clamp-1">${escapeHtml(p.name)}</h3>
-                                <p class="text-brand-red font-extrabold text-sm mt-1">${priceFormatted} MMK</p>
+                                <p class="text-xs font-bold text-stone-900 line-clamp-2">${escapeHtml(p.name)}</p>
+                                <p class="text-xs font-extrabold text-brand-red mt-0.5">${Number(p.price).toLocaleString()} MMK</p>
                             </div>
-
-                            <div class="pt-2 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
-                                <span>လက်ကျန်: <strong class="${p.stock > 0 ? 'text-stone-800' : 'text-red-500'}">${p.stock}</strong></span>
-                                <button onclick="quickOrder('${escapeHtml(p.name)}')" class="px-2.5 py-1 bg-brand-red/10 text-brand-red font-semibold rounded-lg hover:bg-brand-red hover:text-white transition">
-                                    + ထည့်မည်
+                            <div class="flex items-center justify-between pt-1 border-t border-stone-100 text-[11px] text-stone-500">
+                                <span>ကျန်: <strong>${p.stock}</strong></span>
+                                <button onclick="addToCart('${escapeAttr(p.name)}', ${Number(p.price) || 0})"
+                                        class="px-2 py-0.5 rounded bg-brand-orange/15 text-brand-orange font-bold hover:bg-brand-orange hover:text-white transition">
+                                    + ထည့်
                                 </button>
                             </div>
                         </div>
@@ -290,23 +284,87 @@
             }).join('');
         }
 
-        function quickOrder(itemName) {
-            showToast(`'${itemName}' ကို ခြင်းထဲထည့်ပြီးပါပြီ`);
+        function addToCart(name, price) {
+            const found = cart.find(i => i.name === name);
+            if (found) found.qty += 1;
+            else cart.push({ name, price, qty: 1 });
+            updateCartUI();
+            showToast(`'${name}' ကို ခြင်းထဲထည့်ပြီးပါပြီ`);
+        }
+
+        function clearCart() {
+            cart = [];
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+            const totalAmt = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            document.getElementById('cartBadgeCount').innerText = totalQty;
+            document.getElementById('cartTotalText').innerText = `${totalAmt.toLocaleString()} MMK`;
+
+            const container = document.getElementById('cartItemsContainer');
+            const emptyMsg = document.getElementById('cartEmptyMsg');
+            if (cart.length === 0) {
+                container.innerHTML = '';
+                emptyMsg.classList.remove('hidden');
+                return;
+            }
+            emptyMsg.classList.add('hidden');
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-center justify-between bg-stone-50 p-2.5 rounded-xl border border-stone-200">
+                    <div>
+                        <p class="font-bold text-stone-900">${escapeHtml(item.name)}</p>
+                        <p class="text-xs text-stone-500">${item.price.toLocaleString()} x ${item.qty}</p>
+                    </div>
+                    <span class="font-bold text-brand-red">${(item.price * item.qty).toLocaleString()} MMK</span>
+                </div>
+            `).join('');
+        }
+
+        function selectNav(tab) {
+            const split = document.getElementById('shopSplitView');
+            const cartSec = document.getElementById('cartView');
+            const hBtn = document.getElementById('navHomeBtn');
+            const cBtn = document.getElementById('navCatBtn');
+            const kBtn = document.getElementById('navCartBtn');
+
+            [hBtn, cBtn, kBtn].forEach(b => b.className = 'flex flex-col items-center py-1 text-stone-500');
+
+            if (tab === 'cart') {
+                split.classList.add('hidden');
+                cartSec.classList.remove('hidden');
+                kBtn.className = 'flex flex-col items-center py-1 text-brand-orange font-bold';
+                updateCartUI();
+            } else {
+                cartSec.classList.add('hidden');
+                split.classList.remove('hidden');
+                if (tab === 'home') {
+                    activeCategory = 'အားလုံး';
+                    renderLeftCategories();
+                    renderRightContent();
+                    hBtn.className = 'flex flex-col items-center py-1 text-brand-orange font-bold';
+                } else {
+                    cBtn.className = 'flex flex-col items-center py-1 text-brand-orange font-bold';
+                }
+            }
         }
 
         function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toastMessage').innerText = msg;
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            setTimeout(() => {
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 2500);
+            const t = document.getElementById('toast');
+            document.getElementById('toastText').innerText = msg;
+            t.classList.remove('translate-y-12', 'opacity-0');
+            setTimeout(() => t.classList.add('translate-y-12', 'opacity-0'), 2200);
         }
 
         function escapeHtml(str) {
             return String(str || '').replace(/[&<>"']/g, m => ({
                 '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
             }[m]));
+        }
+
+        function escapeAttr(str) {
+            return escapeHtml(str).replace(/`/g, '&#96;');
         }
     </script>
 </body>
