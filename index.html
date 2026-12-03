@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ArigatoJapanCollection - Store & Management</title>
+    <title>ArigatoJapanCollection - Storefront</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,10 +16,12 @@
                 extend: {
                     colors: {
                         brand: {
+                            blue: '#2563EB',
+                            darkBlue: '#1D4ED8',
                             orange: '#FF6A00',
-                            red: '#BC002D',
-                            softBg: '#F5F5F5',
-                            dark: '#1F2937'
+                            red: '#DC2626',
+                            softBg: '#F8FAFC',
+                            cardBg: '#FFFFFF'
                         }
                     },
                     fontFamily: {
@@ -31,40 +33,38 @@
     </script>
     <style>
         body {
-            background-color: #F5F5F5;
+            background-color: #F1F5F9;
             font-family: 'Padauk', 'Inter', sans-serif;
-            padding-bottom: 72px;
+            padding-bottom: 80px;
         }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body class="text-gray-800 flex flex-col min-h-screen">
+<body class="text-slate-800 flex flex-col min-h-screen">
 
-    <!-- Top Alibaba-Style Header -->
-    <header class="bg-white sticky top-0 z-30 border-b border-stone-200 px-3 py-2.5 shadow-sm">
-        <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
-            <!-- Logo + Brand -->
-            <div class="flex items-center gap-2.5 min-w-0 cursor-pointer" onclick="switchTab('catalog')">
-                <div id="headerLogoContainer" class="w-10 h-10 bg-brand-orange text-white rounded-full flex items-center justify-center font-bold text-lg shadow-sm overflow-hidden border border-stone-200 flex-shrink-0">
+    <!-- Top App Bar -->
+    <header class="bg-white sticky top-0 z-30 border-b border-slate-200 px-4 py-3 shadow-xs">
+        <div class="max-w-md mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('catalog')">
+                <div id="headerLogoContainer" class="w-10 h-10 bg-brand-blue text-white rounded-2xl flex items-center justify-center font-bold text-lg shadow-sm overflow-hidden border border-slate-100 flex-shrink-0">
                     <span id="headerLogoFallback">あ</span>
                     <img id="headerLogoImg" src="" alt="Shop Logo" class="w-full h-full object-cover hidden">
                 </div>
-                <div class="min-w-0">
-                    <h1 class="text-sm sm:text-base font-bold text-gray-900 leading-tight truncate">ArigatoJapanCollection</h1>
-                    <p class="text-[11px] text-stone-500 truncate">09-690331581 | ရန်ကုန်</p>
+                <div>
+                    <div class="flex items-center gap-1">
+                        <span class="text-xs text-brand-blue font-bold"><i class="fa-solid fa-location-dot mr-1"></i>ရန်ကုန်</span>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
+                    </div>
+                    <h1 class="text-sm font-bold text-slate-900 leading-tight truncate">ArigatoJapanCollection</h1>
                 </div>
             </div>
 
-            <!-- Right Actions: Shop / Admin / Noti -->
-            <div class="flex items-center gap-1.5 flex-shrink-0">
-                <button id="viewTabBtn" onclick="switchTab('catalog')" class="px-2.5 py-1.5 text-xs font-bold rounded-full bg-brand-orange text-white transition whitespace-nowrap">
-                    <i class="fa-solid fa-store mr-1"></i>Shop
+            <div class="flex items-center gap-2">
+                <button onclick="syncFromGoogleSheet(true)" title="Sync Sheet" class="w-9 h-9 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition">
+                    <i class="fa-solid fa-rotate text-xs text-emerald-600"></i>
                 </button>
-                <button id="adminTabBtn" onclick="switchTab('admin')" class="px-2.5 py-1.5 text-xs font-semibold rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-300 transition whitespace-nowrap">
-                    <i class="fa-solid fa-sliders mr-1"></i>Admin
-                </button>
-                <button onclick="toggleNotiPanel()" title="Notifications" class="relative w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-300 flex items-center justify-center transition">
+                <button onclick="toggleNotiPanel()" title="Notifications" class="relative w-9 h-9 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition">
                     <i class="fa-solid fa-bell text-xs"></i>
                     <span id="notiBadge" class="hidden absolute -top-1 -right-1 bg-brand-red text-white text-[10px] font-bold min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center">0</span>
                 </button>
@@ -73,231 +73,246 @@
     </header>
 
     <!-- Notification Panel -->
-    <div id="notiPanel" class="hidden fixed top-14 right-3 left-3 sm:left-auto sm:w-80 bg-white rounded-2xl shadow-2xl border border-stone-200 z-50 overflow-hidden">
-        <div class="px-3.5 py-2.5 bg-stone-50 border-b border-stone-200 flex items-center justify-between">
-            <span class="text-xs font-bold text-stone-900"><i class="fa-solid fa-bell text-brand-orange mr-1"></i> အသိပေးချက်များ</span>
+    <div id="notiPanel" class="hidden fixed top-16 right-4 left-4 max-w-md mx-auto bg-white rounded-3xl shadow-2xl border border-slate-200 z-50 overflow-hidden">
+        <div class="px-4 py-3 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-900"><i class="fa-solid fa-bell text-brand-blue mr-1.5"></i> အသိပေးချက်များ</span>
             <div class="flex items-center gap-2 text-[11px]">
-                <button onclick="requestPhoneNoti()" class="text-blue-600 font-semibold">ဖုန်း Noti ဖွင့်</button>
-                <button onclick="clearNotis()" class="text-red-600 font-semibold">ရှင်းမည်</button>
+                <button onclick="requestPhoneNoti()" class="text-brand-blue font-semibold">Noti ဖွင့်</button>
+                <button onclick="clearNotis()" class="text-rose-600 font-semibold">ရှင်းမည်</button>
             </div>
         </div>
-        <div id="notiList" class="max-h-64 overflow-y-auto divide-y divide-stone-100 text-xs"></div>
-        <div id="notiEmpty" class="py-6 text-center text-stone-400 text-xs">Notification မရှိသေးပါ။</div>
+        <div id="notiList" class="max-h-64 overflow-y-auto divide-y divide-slate-100 text-xs"></div>
+        <div id="notiEmpty" class="py-6 text-center text-slate-400 text-xs">Notification မရှိသေးပါ။</div>
     </div>
 
-    <!-- Main Container -->
-    <main class="max-w-6xl mx-auto w-full flex-grow">
+    <!-- Main Content Container -->
+    <main class="max-w-md mx-auto w-full flex-grow px-3 pt-3">
 
-        <!-- ================= SHOP / CATALOG VIEW (ALIBABA SPLIT STYLE) ================= -->
-        <section id="catalogSection">
-            <!-- Top Search & Sync Bar -->
-            <div class="bg-white border-b border-stone-200 px-3 py-2 flex items-center gap-2">
-                <div class="relative flex-grow">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
-                    <input type="text" id="searchInput" oninput="renderCatalog()" placeholder="ပစ္စည်းအမည် သို့မဟုတ် အမျိုးအစား ရှာရန်..."
-                           class="w-full pl-8 pr-3 py-1.5 bg-stone-100 rounded-full text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-orange">
-                </div>
-                <button onclick="syncFromGoogleSheet(true)" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-full transition whitespace-nowrap">
-                    <i class="fa-solid fa-rotate mr-1"></i>Sheet
-                </button>
+        <!-- ================= CATALOG / SHOP VIEW ================= -->
+        <section id="catalogSection" class="space-y-4">
+            <!-- Search Bar -->
+            <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                <input type="text" id="searchInput" oninput="renderCatalog()" placeholder="Search products, categories..."
+                       class="w-full pl-9 pr-4 py-2.5 bg-white border border-slate-200 rounded-2xl text-xs focus:outline-none focus:ring-2 focus:ring-brand-blue shadow-xs">
             </div>
 
-            <!-- Split Layout: Left Category Sidebar + Right Product Grid -->
-            <div class="flex min-h-[calc(100vh-150px)]">
-                <!-- Left Sidebar -->
-                <aside class="w-28 sm:w-40 bg-stone-100 border-r border-stone-200 flex-shrink-0 overflow-y-auto no-scrollbar">
-                    <ul id="categoryFilters" class="divide-y divide-stone-200/60 text-xs"></ul>
-                </aside>
-
-                <!-- Right Main Grid -->
-                <div class="flex-grow bg-white p-3 sm:p-4 overflow-y-auto space-y-3">
-                    <div class="bg-gradient-to-r from-brand-orange to-amber-500 text-white rounded-xl p-3 flex items-center justify-between shadow-sm">
-                        <div>
-                            <p class="text-xs sm:text-sm font-bold">ArigatoJapanCollection</p>
-                            <p class="text-[11px] text-orange-50">ဂျပန်တိုက်ရိုက် လူသုံးကုန်နှင့် ပစ္စည်းများ</p>
-                        </div>
-                        <span id="catalogCountBadge" class="text-[11px] bg-white/20 px-2.5 py-0.5 rounded-full font-semibold">0 items</span>
-                    </div>
-
-                    <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
-
-                    <div id="emptyCatalogState" class="hidden text-center py-14 bg-stone-50 rounded-2xl border border-dashed border-stone-300">
-                        <i class="fa-solid fa-box-open text-2xl text-stone-400 mb-2 block"></i>
-                        <p class="text-xs font-semibold text-stone-600">ပစ္စည်းများ မရှိသေးပါ</p>
-                        <button onclick="switchTab('admin')" class="mt-3 px-3.5 py-1.5 bg-brand-orange text-white text-xs font-semibold rounded-full">
-                            + ပစ္စည်းထည့်မည်
-                        </button>
-                    </div>
+            <!-- Promo Banner -->
+            <div class="bg-gradient-to-r from-brand-blue to-indigo-600 text-white rounded-3xl p-4 shadow-md relative overflow-hidden">
+                <div class="relative z-10 space-y-1">
+                    <span class="bg-white/20 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase">Japan Direct</span>
+                    <h2 class="text-base font-bold">Special Promo Offer</h2>
+                    <p class="text-xs text-blue-100">ဂျပန်တိုက်ရိုက် လူသုံးကုန်နှင့် ပစ္စည်းများ</p>
                 </div>
+                <div class="absolute -right-4 -bottom-6 w-24 h-24 bg-white/10 rounded-full blur-xl"></div>
+            </div>
+
+            <!-- Category Pills Filter -->
+            <div class="space-y-2">
+                <div class="flex items-center justify-between px-1">
+                    <h3 class="text-xs font-bold text-slate-900">Categories</h3>
+                    <span id="catalogCountBadge" class="text-[11px] text-slate-500 font-semibold">0 items</span>
+                </div>
+                <div class="overflow-x-auto no-scrollbar py-1">
+                    <ul id="categoryFilters" class="flex gap-2 text-xs whitespace-nowrap"></ul>
+                </div>
+            </div>
+
+            <!-- Product Grid (2 Columns Clean Cards) -->
+            <div id="productGrid" class="grid grid-cols-2 gap-3"></div>
+
+            <div id="emptyCatalogState" class="hidden text-center py-12 bg-white rounded-3xl border border-dashed border-slate-200">
+                <i class="fa-solid fa-box-open text-3xl text-slate-300 mb-2 block"></i>
+                <p class="text-xs font-semibold text-slate-500">ပစ္စည်းများ မရှိသေးပါ</p>
             </div>
         </section>
 
+        <!-- ================= ORDERS VIEW ================= -->
+        <section id="ordersSection" class="hidden space-y-3">
+            <div class="flex items-center justify-between bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
+                <h2 class="text-sm font-bold text-slate-900"><i class="fa-solid fa-box text-brand-blue mr-2"></i>အမှာစာ စာရင်းများ</h2>
+                <button id="ajcRefreshOrdersBtn" type="button" class="px-3 py-1.5 bg-brand-blue text-white text-xs font-bold rounded-xl shadow-xs hover:bg-brand-darkBlue transition">
+                    <i class="fa-solid fa-rotate mr-1"></i> ပြန်ဆွဲမည်
+                </button>
+            </div>
+            <div id="ajcOrdersList" class="space-y-2.5 text-xs text-slate-700">Loading...</div>
+        </section>
+
         <!-- ================= ADMIN VIEW ================= -->
-        <section id="adminSection" class="hidden p-3 sm:p-4 space-y-4">
-            <!-- Top Admin Bar -->
-            <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                    <h2 class="text-base sm:text-lg font-bold text-stone-900">ပစ္စည်းစာရင်း စီမံခန့်ခွဲမှု (Admin)</h2>
-                    <p class="text-xs text-stone-500">Google Sheet စာရင်းဆွဲယူခြင်း၊ ပစ္စည်းထည့်/ပြင်/ဖျက်ခြင်းနှင့် Logo ပြောင်းခြင်း</p>
+        <section id="adminSection" class="hidden space-y-4">
+            <!-- Top Admin Controls -->
+            <div class="bg-white p-4 rounded-3xl border border-slate-200 shadow-xs space-y-3">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-sm font-bold text-slate-900">Admin Dashboard</h2>
+                        <p class="text-[11px] text-slate-500">ပစ္စည်းများ စီမံခန့်ခွဲရန်</p>
+                    </div>
+                    <button onclick="openProductModal()" class="px-3.5 py-2 bg-brand-blue hover:bg-blue-700 text-white text-xs font-bold rounded-2xl transition shadow-xs">
+                        <i class="fa-solid fa-plus mr-1"></i> ပစ္စည်းသစ်
+                    </button>
                 </div>
-                <div class="flex items-center gap-2 flex-wrap">
-                    <button onclick="syncFromGoogleSheet(true)" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl transition">
-                        <i class="fa-solid fa-rotate mr-1"></i> Sheet ဆွဲမည်
+                <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
+                    <button onclick="syncFromGoogleSheet(true)" class="flex-1 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold rounded-xl border border-emerald-200 transition">
+                        <i class="fa-solid fa-rotate mr-1"></i> Sheet Sync
                     </button>
-                    <button onclick="openProductModal()" class="px-3.5 py-2 bg-brand-orange hover:bg-orange-600 text-white text-xs font-bold rounded-xl transition">
-                        <i class="fa-solid fa-plus mr-1"></i> ပစ္စည်းအသစ်ထည့်
-                    </button>
-                    <button onclick="exportBackupData()" title="Backup Export" class="p-2 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-xl border border-stone-300 text-xs">
+                    <button onclick="exportBackupData()" class="p-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs">
                         <i class="fa-solid fa-download"></i>
                     </button>
-                    <label title="Backup Import" class="p-2 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-xl border border-stone-300 text-xs cursor-pointer">
+                    <label class="p-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs cursor-pointer">
                         <i class="fa-solid fa-upload"></i>
                         <input type="file" id="importFileInput" accept=".json" onchange="importBackupData(event)" class="hidden">
                     </label>
                 </div>
             </div>
 
-            <!-- Logo Upload Box -->
-            <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <!-- Logo Settings Card -->
+            <div class="bg-white p-3.5 rounded-3xl border border-slate-200 shadow-xs flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
-                    <div id="adminLogoPreviewBox" class="w-12 h-12 bg-stone-100 border border-stone-200 rounded-full flex items-center justify-center overflow-hidden flex-shrink-0">
-                        <span id="adminLogoFallback" class="text-lg font-bold text-brand-orange">あ</span>
+                    <div id="adminLogoPreviewBox" class="w-10 h-10 bg-slate-100 border border-slate-200 rounded-2xl flex items-center justify-center overflow-hidden flex-shrink-0">
+                        <span id="adminLogoFallback" class="text-base font-bold text-brand-blue">あ</span>
                         <img id="adminLogoImg" src="" alt="Logo Preview" class="w-full h-full object-cover hidden">
                     </div>
                     <div>
-                        <h3 class="text-sm font-bold text-stone-900">ဆိုင် Logo ပုံတင်ရန်</h3>
-                        <p class="text-xs text-stone-500">Header နှင့် Admin ထိပ်တွင် ပြသမည့် Logo ပုံ (PNG/JPG)</p>
+                        <h3 class="text-xs font-bold text-slate-900">ဆိုင် Logo</h3>
+                        <p class="text-[10px] text-slate-400">Header Logo ပုံတင်ရန်</p>
                     </div>
                 </div>
-                <div class="flex items-center gap-2">
-                    <label class="px-3 py-1.5 bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-semibold rounded-xl border border-stone-300 cursor-pointer">
-                        <i class="fa-solid fa-camera mr-1"></i> Logo ရွေးမည်
+                <div class="flex items-center gap-1.5">
+                    <label class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-semibold rounded-xl border border-slate-200 cursor-pointer">
+                        <i class="fa-solid fa-camera mr-1"></i> တင်မည်
                         <input type="file" id="logoFileInput" accept="image/*" onchange="handleLogoUpload(event)" class="hidden">
                     </label>
-                    <button id="removeLogoBtn" onclick="removeLogo()" class="hidden px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold rounded-xl border border-red-200">
-                        <i class="fa-solid fa-trash mr-1"></i> ဖျက်မည်
+                    <button id="removeLogoBtn" onclick="removeLogo()" class="hidden px-2 py-1.5 bg-rose-50 text-rose-600 text-[11px] font-semibold rounded-xl border border-rose-200">
+                        <i class="fa-solid fa-trash"></i>
                     </button>
                 </div>
             </div>
 
-            <!-- Summary Cards -->
-            <div class="grid grid-cols-3 gap-2.5">
-                <div class="bg-white p-3 rounded-xl border border-stone-200 text-center">
-                    <span class="text-[11px] text-stone-500 block">စုစုပေါင်း ပစ္စည်း</span>
-                    <span id="totalItemsCount" class="text-base sm:text-lg font-bold text-stone-900">0</span>
+            <!-- Summary Chips -->
+            <div class="grid grid-cols-3 gap-2">
+                <div class="bg-white p-2.5 rounded-2xl border border-slate-200 text-center">
+                    <span class="text-[10px] text-slate-400 block">စုစုပေါင်း</span>
+                    <span id="totalItemsCount" class="text-sm font-bold text-slate-900">0</span>
                 </div>
-                <div class="bg-white p-3 rounded-xl border border-stone-200 text-center">
-                    <span class="text-[11px] text-stone-500 block">အမျိုးအစား</span>
-                    <span id="totalCategoriesCount" class="text-base sm:text-lg font-bold text-stone-900">3</span>
+                <div class="bg-white p-2.5 rounded-2xl border border-slate-200 text-center">
+                    <span class="text-[10px] text-slate-400 block">အမျိုးအစား</span>
+                    <span id="totalCategoriesCount" class="text-sm font-bold text-slate-900">3</span>
                 </div>
-                <div class="bg-white p-3 rounded-xl border border-stone-200 text-center">
-                    <span class="text-[11px] text-stone-500 block">လက်ကျန်ကုန်</span>
-                    <span id="outOfStockCount" class="text-base sm:text-lg font-bold text-red-600">0</span>
+                <div class="bg-white p-2.5 rounded-2xl border border-slate-200 text-center">
+                    <span class="text-[10px] text-slate-400 block">လက်ကျန်ပြတ်</span>
+                    <span id="outOfStockCount" class="text-sm font-bold text-rose-600">0</span>
                 </div>
             </div>
 
             <!-- Admin Table -->
-            <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
-                <div class="p-3.5 border-b border-stone-200 flex items-center justify-between">
-                    <h3 class="font-bold text-stone-800 text-xs sm:text-sm">ပစ္စည်းစာရင်းများ</h3>
-                    <button onclick="clearAllData()" class="text-xs text-red-600 hover:text-red-800 font-semibold">
-                        <i class="fa-solid fa-trash mr-1"></i> အကုန်ရှင်းမည်
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
+                <div class="p-3 border-b border-slate-100 flex items-center justify-between">
+                    <h3 class="font-bold text-slate-800 text-xs">ပစ္စည်းစာရင်း</h3>
+                    <button onclick="clearAllData()" class="text-[11px] text-rose-600 hover:text-rose-800 font-semibold">
+                        <i class="fa-solid fa-trash mr-1"></i> အကုန်ရှင်း
                     </button>
                 </div>
-
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse text-xs">
                         <thead>
-                            <tr class="bg-stone-50 text-stone-500 uppercase border-b border-stone-200">
-                                <th class="py-2.5 px-3">ပုံ</th>
-                                <th class="py-2.5 px-3">အမည်</th>
-                                <th class="py-2.5 px-3">အမျိုးအစား</th>
-                                <th class="py-2.5 px-3">ဈေးနှုန်း</th>
-                                <th class="py-2.5 px-3">လက်ကျန်</th>
-                                <th class="py-2.5 px-3 text-right">ပြင်/ဖျက်</th>
+                            <tr class="bg-slate-50 text-slate-400 uppercase text-[10px] border-b border-slate-100">
+                                <th class="py-2 px-3">ပုံ</th>
+                                <th class="py-2 px-3">အမည်</th>
+                                <th class="py-2 px-3">ဈေးနှုန်း</th>
+                                <th class="py-2 px-3 text-right">Action</th>
                             </tr>
                         </thead>
-                        <tbody id="adminTableBody" class="divide-y divide-stone-100"></tbody>
+                        <tbody id="adminTableBody" class="divide-y divide-slate-100"></tbody>
                     </table>
                 </div>
-
-                <div id="adminEmptyState" class="hidden p-8 text-center text-stone-400 text-xs">
+                <div id="adminEmptyState" class="hidden p-6 text-center text-slate-400 text-xs">
                     ပစ္စည်းစာရင်း မရှိသေးပါ။
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Bottom Bar -->
-    <footer class="fixed bottom-0 inset-x-0 bg-white border-t border-stone-200 py-2.5 z-20">
-        <div class="max-w-6xl mx-auto px-4 flex items-center justify-between text-[11px] text-stone-500">
-            <span>&copy; <span id="year"></span> ArigatoJapanCollection</span>
-            <a href="customer.html" class="text-brand-orange font-bold">Customer View →</a>
+    <!-- Bottom Navigation Bar (App Style) -->
+    <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 py-2 z-40 shadow-lg">
+        <div class="max-w-md mx-auto px-6 flex items-center justify-between">
+            <button id="navHome" onclick="switchTab('catalog')" class="flex flex-col items-center text-brand-blue font-bold text-[10px]">
+                <i class="fa-solid fa-house text-base mb-0.5"></i>
+                <span>Shop</span>
+            </button>
+            <button id="navOrders" onclick="switchTab('orders')" class="flex flex-col items-center text-slate-400 hover:text-slate-600 text-[10px]">
+                <i class="fa-solid fa-receipt text-base mb-0.5"></i>
+                <span>Orders</span>
+            </button>
+            <button id="navAdmin" onclick="switchTab('admin')" class="flex flex-col items-center text-slate-400 hover:text-slate-600 text-[10px]">
+                <i class="fa-solid fa-sliders text-base mb-0.5"></i>
+                <span>Admin</span>
+            </button>
         </div>
-    </footer>
+    </nav>
 
-    <!-- Toast -->
-    <div id="toast" class="fixed bottom-14 right-4 z-50 transform translate-y-12 opacity-0 transition-all duration-300 bg-stone-900 text-white text-xs px-3.5 py-2.5 rounded-xl shadow-lg max-w-xs">
-        <span id="toastMessage"></span>
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-16 right-4 left-4 max-w-md mx-auto z-50 transform translate-y-12 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white text-xs px-4 py-3 rounded-2xl shadow-xl text-center">
+            <span id="toastMessage"></span>
+        </div>
     </div>
 
-    <!-- Add / Edit Product Modal -->
-    <div id="productModal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4 backdrop-blur-sm">
-        <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl relative space-y-3.5 max-h-[90vh] overflow-y-auto">
-            <button onclick="closeProductModal()" class="absolute right-4 top-4 text-stone-400 hover:text-stone-600 text-lg">
-                <i class="fa-solid fa-xmark"></i>
+    <!-- Product Form Modal -->
+    <div id="productModal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl relative space-y-3.5 max-h-[90vh] overflow-y-auto">
+            <button onclick="closeProductModal()" class="absolute right-4 top-4 text-slate-400 hover:text-slate-600">
+                <i class="fa-solid fa-xmark text-base"></i>
             </button>
 
-            <h3 id="modalTitle" class="text-base font-bold text-stone-900 border-b border-stone-100 pb-2">ပစ္စည်းအသစ် ထည့်ရန်</h3>
+            <h3 id="modalTitle" class="text-sm font-bold text-slate-900 border-b border-slate-100 pb-2">ပစ္စည်းအသစ် ထည့်ရန်</h3>
 
-            <form id="productForm" onsubmit="handleProductSubmit(event)" class="space-y-3 text-xs sm:text-sm">
+            <form id="productForm" onsubmit="handleProductSubmit(event)" class="space-y-3 text-xs">
                 <input type="hidden" id="editProductId">
 
                 <div>
-                    <label class="block text-xs font-semibold text-stone-700 mb-1">ပစ္စည်းအမည် *</label>
+                    <label class="block font-semibold text-slate-700 mb-1">ပစ္စည်းအမည် *</label>
                     <input type="text" id="inputName" required placeholder="ဥပမာ - ဂျပန် ပန်းကန်ပြား"
-                           class="w-full px-3 py-2 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange">
+                           class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-stone-700 mb-1">အမျိုးအစား *</label>
-                    <select id="inputCategory" required class="w-full px-3 py-2 border border-stone-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-brand-orange">
+                    <label class="block font-semibold text-slate-700 mb-1">အမျိုးအစား *</label>
+                    <select id="inputCategory" required class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-brand-blue">
                         <option value="လူသုံးကုန်">လူသုံးကုန်</option>
                         <option value="ကလေးကစားစရာ">ကလေးကစားစရာ</option>
                         <option value="ဂျပန်အိုးခွက်ပန်ကန်">ဂျပန်အိုးခွက်ပန်ကန်</option>
                     </select>
                 </div>
 
-                <div class="grid grid-cols-2 gap-2.5">
+                <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="block text-xs font-semibold text-stone-700 mb-1">ဈေးနှုန်း (MMK) *</label>
+                        <label class="block font-semibold text-slate-700 mb-1">ဈေးနှုန်း (MMK) *</label>
                         <input type="number" id="inputPrice" min="0" required placeholder="0"
-                               class="w-full px-3 py-2 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange">
+                               class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-stone-700 mb-1">လက်ကျန် *</label>
+                        <label class="block font-semibold text-slate-700 mb-1">လက်ကျန် *</label>
                         <input type="number" id="inputStock" min="0" required placeholder="1"
-                               class="w-full px-3 py-2 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange">
+                               class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue">
                     </div>
                 </div>
 
-                <div class="space-y-2">
-                    <label class="block text-xs font-semibold text-stone-700">ပစ္စည်းပုံ (URL သို့မဟုတ် Upload)</label>
+                <div class="space-y-1.5">
+                    <label class="block font-semibold text-slate-700">ပစ္စည်းပုံ (URL/File)</label>
                     <input type="url" id="inputImageUrl" placeholder="https://example.com/photo.jpg"
-                           class="w-full px-3 py-2 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-orange">
-                    <div class="text-center text-[11px] text-stone-400 font-semibold">သို့မဟုတ်</div>
+                           class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue">
                     <input type="file" id="inputImageFile" accept="image/*" onchange="handleFileSelect(event)"
-                           class="block w-full text-xs text-stone-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-stone-100 file:text-stone-700">
-                    <div id="imagePreviewContainer" class="hidden mt-2 border rounded-xl p-2 bg-stone-50 text-center">
-                        <img id="imagePreview" src="" alt="Preview" class="h-24 mx-auto object-contain rounded-lg">
+                           class="block w-full text-[11px] text-slate-500 file:mr-2 file:py-1 file:px-2.5 file:rounded-xl file:border-0 file:text-[11px] file:font-semibold file:bg-slate-100 file:text-slate-700">
+                    <div id="imagePreviewContainer" class="hidden mt-2 border rounded-xl p-2 bg-slate-50 text-center">
+                        <img id="imagePreview" src="" alt="Preview" class="h-20 mx-auto object-contain rounded-lg">
                     </div>
                 </div>
 
-                <div class="flex items-center justify-end gap-2 pt-2 border-t border-stone-100">
-                    <button type="button" onclick="closeProductModal()" class="px-3.5 py-2 border border-stone-300 text-stone-700 text-xs font-semibold rounded-xl">
+                <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+                    <button type="button" onclick="closeProductModal()" class="px-3 py-1.5 border border-slate-200 text-slate-600 font-semibold rounded-xl">
                         မလုပ်တော့ပါ
                     </button>
-                    <button type="submit" class="px-4 py-2 bg-brand-orange hover:bg-orange-600 text-white text-xs font-bold rounded-xl">
+                    <button type="submit" class="px-4 py-1.5 bg-brand-blue text-white font-bold rounded-xl shadow-xs">
                         သိမ်းဆည်းမည်
                     </button>
                 </div>
@@ -305,10 +320,12 @@
         </div>
     </div>
 
+    <!-- Script Section -->
     <script>
         const STORAGE_KEY = 'ArigatoJapanCollection_Products_V1';
         const LOGO_STORAGE_KEY = 'ArigatoJapanCollection_Logo_V1';
         const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/145niHhn58VKekaje-q8ykIYQ6SbP62ezuNt7aI8UHUM/export?format=csv&sheet=Sheet1';
+        const ORDERS_URL = 'https://script.google.com/macros/s/AKfycbw4LY_sKFfEBy05ixryeRZ7M4tIYkQqmq8RxsTZ39-NE5lG_Nv5ewQRp2SWAwNgtTIPOQ/exec';
         const DEFAULT_CATEGORIES = ['အားလုံး', 'လူသုံးကုန်', 'ကလေးကစားစရာ', 'ဂျပန်အိုးခွက်ပန်ကန်'];
 
         const DEFAULT_PRODUCTS = [
@@ -324,13 +341,13 @@
         let unreadCount = 0;
 
         window.onload = function() {
-            document.getElementById('year').innerText = new Date().getFullYear();
             loadLogoFromStorage();
             loadProductsFromStorage();
             renderCategoryFilters();
             renderCatalog();
             renderAdminTable();
             renderNotis();
+            loadOrders();
             pushNoti('အသင့်ဖြစ်ပါပြီ', 'ArigatoJapanCollection စနစ် စတင်အလုပ်လုပ်နေပါသည်။', false);
         };
 
@@ -394,12 +411,12 @@
             }
             empty.classList.add('hidden');
             list.innerHTML = notifications.map(n => `
-                <div class="p-3 bg-white hover:bg-stone-50">
+                <div class="p-3 bg-white hover:bg-slate-50">
                     <div class="flex items-center justify-between gap-2">
-                        <p class="font-bold text-stone-900">${escapeHtml(n.title)}</p>
-                        <span class="text-[10px] text-stone-400 flex-shrink-0">${escapeHtml(n.time)}</span>
+                        <p class="font-bold text-slate-900">${escapeHtml(n.title)}</p>
+                        <span class="text-[10px] text-slate-400 flex-shrink-0">${escapeHtml(n.time)}</span>
                     </div>
-                    <p class="text-[11px] text-stone-600 mt-0.5 leading-snug">${escapeHtml(n.body)}</p>
+                    <p class="text-[11px] text-slate-600 mt-0.5 leading-snug">${escapeHtml(n.body)}</p>
                 </div>
             `).join('');
         }
@@ -514,11 +531,11 @@
             if (logoBase64) {
                 hImg.src = logoBase64; hImg.classList.remove('hidden'); hFb.classList.add('hidden');
                 aImg.src = logoBase64; aImg.classList.remove('hidden'); aFb.classList.add('hidden');
-                remBtn.classList.remove('hidden');
+                if (remBtn) remBtn.classList.remove('hidden');
             } else {
                 hImg.src = ''; hImg.classList.add('hidden'); hFb.classList.remove('hidden');
                 aImg.src = ''; aImg.classList.add('hidden'); aFb.classList.remove('hidden');
-                remBtn.classList.add('hidden');
+                if (remBtn) remBtn.classList.add('hidden');
             }
         }
 
@@ -539,24 +556,34 @@
             updateSummaryCounters();
         }
 
-        // --- TABS ---
+        // --- TABS & NAVIGATION ---
         function switchTab(tab) {
             const catSec = document.getElementById('catalogSection');
+            const ordSec = document.getElementById('ordersSection');
             const admSec = document.getElementById('adminSection');
-            const vBtn = document.getElementById('viewTabBtn');
-            const aBtn = document.getElementById('adminTabBtn');
+            const navH = document.getElementById('navHome');
+            const navO = document.getElementById('navOrders');
+            const navA = document.getElementById('navAdmin');
+
+            catSec.classList.add('hidden');
+            ordSec.classList.add('hidden');
+            admSec.classList.add('hidden');
+
+            navH.className = 'flex flex-col items-center text-slate-400 hover:text-slate-600 text-[10px]';
+            navO.className = 'flex flex-col items-center text-slate-400 hover:text-slate-600 text-[10px]';
+            navA.className = 'flex flex-col items-center text-slate-400 hover:text-slate-600 text-[10px]';
 
             if (tab === 'catalog') {
                 catSec.classList.remove('hidden');
-                admSec.classList.add('hidden');
-                vBtn.className = 'px-2.5 py-1.5 text-xs font-bold rounded-full bg-brand-orange text-white transition whitespace-nowrap';
-                aBtn.className = 'px-2.5 py-1.5 text-xs font-semibold rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-300 transition whitespace-nowrap';
+                navH.className = 'flex flex-col items-center text-brand-blue font-bold text-[10px]';
                 renderCatalog();
+            } else if (tab === 'orders') {
+                ordSec.classList.remove('hidden');
+                navO.className = 'flex flex-col items-center text-brand-blue font-bold text-[10px]';
+                loadOrders();
             } else {
-                catSec.classList.add('hidden');
                 admSec.classList.remove('hidden');
-                aBtn.className = 'px-2.5 py-1.5 text-xs font-bold rounded-full bg-brand-orange text-white transition whitespace-nowrap';
-                vBtn.className = 'px-2.5 py-1.5 text-xs font-semibold rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-300 transition whitespace-nowrap';
+                navA.className = 'flex flex-col items-center text-brand-blue font-bold text-[10px]';
                 renderAdminTable();
             }
         }
@@ -567,16 +594,15 @@
             const cats = [...new Set([...DEFAULT_CATEGORIES, ...products.map(p => p.category).filter(Boolean)])];
             container.innerHTML = cats.map(cat => {
                 const isActive = activeCategory === cat;
-                const label = cat === 'အားလုံး' ? 'For you' : cat;
                 return `
                     <li>
                         <button onclick="setCategory('${escapeAttr(cat)}')"
-                                class="w-full text-left px-2.5 py-3.5 leading-snug transition ${
+                                class="px-3.5 py-1.5 rounded-2xl transition font-semibold text-xs ${
                                     isActive
-                                    ? 'bg-white text-brand-orange font-bold border-l-4 border-brand-orange'
-                                    : 'text-stone-700 hover:bg-stone-200/50'
+                                    ? 'bg-brand-blue text-white shadow-xs'
+                                    : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
                                 }">
-                            <span class="line-clamp-2">${escapeHtml(label)}</span>
+                            ${escapeHtml(cat)}
                         </button>
                     </li>
                 `;
@@ -612,22 +638,23 @@
             grid.innerHTML = filtered.map(p => {
                 const hasImg = /^https?:\/\//i.test(p.imageUrl || '') || String(p.imageUrl || '').startsWith('data:image');
                 return `
-                    <div class="bg-white border border-stone-200 rounded-xl overflow-hidden flex flex-col">
-                        <div class="aspect-square bg-stone-100 flex items-center justify-center overflow-hidden">
+                    <div class="bg-white border border-slate-100 rounded-3xl overflow-hidden shadow-xs hover:shadow-md transition flex flex-col justify-between">
+                        <div class="aspect-square bg-slate-50 relative overflow-hidden flex items-center justify-center">
                             ${hasImg
-                                ? `<img src="${escapeAttr(p.imageUrl)}" alt="${escapeAttr(p.name)}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/300x300/f3f4f6/9ca3af?text=No+Photo';">`
-                                : `<div class="text-stone-400 text-center p-2"><i class="fa-solid fa-image text-2xl block mb-1"></i><span class="text-[10px]">No Photo</span></div>`
+                                ? `<img src="${escapeAttr(p.imageUrl)}" alt="${escapeAttr(p.name)}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/300x300/f8fafc/94a3b8?text=No+Photo';">`
+                                : `<div class="text-slate-300 text-center"><i class="fa-solid fa-image text-3xl block"></i></div>`
                             }
+                            ${p.stock <= 0 ? `<span class="absolute top-2 left-2 bg-rose-500 text-white text-[9px] font-bold px-2 py-0.5 rounded-full">Out of stock</span>` : ''}
                         </div>
-                        <div class="p-2.5 flex flex-col flex-grow justify-between space-y-1.5">
+                        <div class="p-3 space-y-2 flex flex-col flex-grow justify-between">
                             <div>
-                                <p class="text-xs font-bold text-stone-900 line-clamp-2">${escapeHtml(p.name)}</p>
-                                <p class="text-xs font-extrabold text-brand-red mt-0.5">${Number(p.price).toLocaleString()} MMK</p>
+                                <span class="text-[9px] font-semibold text-slate-400 uppercase tracking-wider">${escapeHtml(p.category)}</span>
+                                <h3 class="text-xs font-bold text-slate-900 line-clamp-1 mt-0.5">${escapeHtml(p.name)}</h3>
                             </div>
-                            <div class="flex items-center justify-between pt-1 border-t border-stone-100 text-[11px] text-stone-500">
-                                <span>ကျန်: <strong>${p.stock}</strong></span>
-                                <button onclick="quickSelectItem('${escapeAttr(p.name)}')" class="px-2 py-0.5 rounded bg-brand-orange/15 text-brand-orange font-bold hover:bg-brand-orange hover:text-white transition">
-                                    ရွေးမည်
+                            <div class="flex items-center justify-between pt-1">
+                                <span class="text-xs font-extrabold text-brand-blue">${Number(p.price).toLocaleString()} <span class="text-[9px]">MMK</span></span>
+                                <button onclick="quickSelectItem('${escapeAttr(p.name)}')" class="w-7 h-7 rounded-xl bg-slate-100 hover:bg-brand-blue hover:text-white text-slate-700 flex items-center justify-center transition">
+                                    <i class="fa-solid fa-plus text-xs"></i>
                                 </button>
                             </div>
                         </div>
@@ -652,22 +679,20 @@
             tbody.innerHTML = products.map(p => {
                 const hasImg = /^https?:\/\//i.test(p.imageUrl || '') || String(p.imageUrl || '').startsWith('data:image');
                 return `
-                    <tr class="hover:bg-stone-50">
-                        <td class="py-2 px-3">
-                            <div class="w-9 h-9 rounded-lg bg-stone-100 border border-stone-200 overflow-hidden flex items-center justify-center text-stone-400">
-                                ${hasImg ? `<img src="${escapeAttr(p.imageUrl)}" class="w-full h-full object-cover">` : `<i class="fa-solid fa-image"></i>`}
+                    <tr class="hover:bg-slate-50/80">
+                        <td class="py-2.5 px-3">
+                            <div class="w-8 h-8 rounded-xl bg-slate-100 border border-slate-200 overflow-hidden flex items-center justify-center text-slate-400">
+                                ${hasImg ? `<img src="${escapeAttr(p.imageUrl)}" class="w-full h-full object-cover">` : `<i class="fa-solid fa-image text-xs"></i>`}
                             </div>
                         </td>
-                        <td class="py-2 px-3 font-semibold text-stone-900">${escapeHtml(p.name)}</td>
-                        <td class="py-2 px-3 text-stone-600">${escapeHtml(p.category)}</td>
-                        <td class="py-2 px-3 font-bold text-stone-800">${Number(p.price).toLocaleString()}</td>
-                        <td class="py-2 px-3"><span class="${Number(p.stock) <= 0 ? 'text-red-600 font-bold' : ''}">${p.stock}</span></td>
-                        <td class="py-2 px-3 text-right whitespace-nowrap space-x-1">
-                            <button onclick="editProduct('${escapeAttr(p.id)}')" class="px-2 py-1 bg-stone-100 hover:bg-stone-200 rounded-lg text-stone-700">
-                                <i class="fa-solid fa-pen"></i>
+                        <td class="py-2.5 px-3 font-semibold text-slate-900">${escapeHtml(p.name)}</td>
+                        <td class="py-2.5 px-3 font-bold text-slate-800">${Number(p.price).toLocaleString()}</td>
+                        <td class="py-2.5 px-3 text-right whitespace-nowrap space-x-1">
+                            <button onclick="editProduct('${escapeAttr(p.id)}')" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 rounded-lg text-slate-700">
+                                <i class="fa-solid fa-pen text-[10px]"></i>
                             </button>
-                            <button onclick="deleteProduct('${escapeAttr(p.id)}')" class="px-2 py-1 bg-red-50 hover:bg-red-100 rounded-lg text-red-600">
-                                <i class="fa-solid fa-trash"></i>
+                            <button onclick="deleteProduct('${escapeAttr(p.id)}')" class="px-2 py-1 bg-rose-50 hover:bg-rose-100 rounded-lg text-rose-600">
+                                <i class="fa-solid fa-trash text-[10px]"></i>
                             </button>
                         </td>
                     </tr>
@@ -806,9 +831,42 @@
             reader.readAsText(file);
         }
 
+        // --- FETCH ORDERS FROM APPS SCRIPT ---
+        async function loadOrders() {
+            const listEl = document.getElementById('ajcOrdersList');
+            if (!listEl) return;
+            listEl.innerHTML = '<div class="py-4 text-center text-slate-400">Order များ ဆွဲယူနေပါသည်...</div>';
+            try {
+                const res = await fetch(ORDERS_URL + '?t=' + Date.now());
+                const json = await res.json();
+                const orders = (json && json.orders) ? json.orders : [];
+                if (!orders.length) {
+                    listEl.innerHTML = '<div class="py-6 text-center text-slate-400 bg-white rounded-2xl border border-dashed border-slate-200">အမှာစာ မရှိသေးပါ။</div>';
+                    return;
+                }
+                listEl.innerHTML = orders.map(o => `
+                    <div class="border border-slate-100 rounded-2xl p-3.5 bg-white shadow-xs space-y-1">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-1.5 mb-1.5">
+                            <strong class="text-brand-blue text-xs font-bold">${escapeHtml(o.ordercode || '')}</strong>
+                            <span class="text-[10px] text-slate-400">${escapeHtml(o.time || '')}</span>
+                        </div>
+                        <div>ဝယ်သူ: <strong class="text-slate-900">${escapeHtml(o.customerName || '-')}</strong> | ဖုန်း: ${escapeHtml(o.phone || '-')}</div>
+                        <div class="text-slate-500">လိပ်စာ: ${escapeHtml(o.address || '-')}</div>
+                        <div class="text-slate-500">ငွေချေမှု: <span class="text-slate-700 font-semibold">${escapeHtml(o.payment || '-')}</span></div>
+                        <div class="pt-1">ပစ္စည်း: <strong class="text-slate-800">${escapeHtml(o.items || '-')}</strong></div>
+                        <div class="text-brand-red font-extrabold text-right pt-1.5 border-t border-slate-100">
+                            စုစုပေါင်း: ${Number(o.total || 0).toLocaleString()} MMK
+                        </div>
+                    </div>
+                `).join('');
+            } catch (e) {
+                listEl.innerHTML = '<div class="py-4 text-center text-rose-500">Order စာရင်း ဖတ်မရပါ—Apps Script doGet ကို စစ်ဆေးပါ။</div>';
+            }
+        }
+
         // --- UTILS ---
         function quickSelectItem(itemName) {
-            pushNoti('ရွေးချယ်ပြီး', `${itemName} ကို မှတ်သားထားပါပြီ။`);
+            pushNoti('ရွေးချယ်ပြီး', `${itemName} ကို ရွေးချယ်လိုက်ပါပြီ။`);
         }
 
         function showToast(msg) {
@@ -828,53 +886,5 @@
             return escapeHtml(str).replace(/`/g, '&#96;');
         }
     </script>
-    <script>
-(function() {
-  const ORDERS_URL = 'https://script.google.com/macros/s/AKfycbw4LY_sKFfEBy05ixryeRZ7M4tIYkQqmq8RxsTZ39-NE5lG_Nv5ewQRp2SWAwNgtTIPOQ/exec';
-  const isAdminPage = /admin/i.test(document.body.innerText) || !!document.querySelector('[onclick*="logo"], [id*="logo"], .admin');
-  if (!isAdminPage && window.location.pathname.includes('customer')) return;
-
-  const box = document.createElement('div');
-  box.id = 'ajcOrdersAdminBox';
-  box.style.cssText = 'margin:16px;padding:14px;background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.08);font-family:inherit;';
-  box.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <strong style="font-size:15px;">📦 အမှာစာစာရင်းများ (Orders)</strong>
-      <button id="ajcRefreshOrdersBtn" type="button" style="padding:6px 12px;border:none;border-radius:8px;background:#b91c1c;color:#fff;cursor:pointer;">ပြန်ဆွဲမည်</button>
-    </div>
-    <div id="ajcOrdersList" style="font-size:13px;color:#333;">Loading...</div>
-  `;
-  document.body.appendChild(box);
-
-  async function loadOrders() {
-    const listEl = document.getElementById('ajcOrdersList');
-    listEl.innerHTML = 'Order များ ဆွဲယူနေပါသည်...';
-    try {
-      const res = await fetch(ORDERS_URL + '?t=' + Date.now());
-      const json = await res.json();
-      const orders = (json && json.orders) ? json.orders : [];
-      if (!orders.length) {
-        listEl.innerHTML = 'အမှာစာ မရှိသေးပါ။';
-        return;
-      }
-      listEl.innerHTML = orders.map(o => `
-        <div style="border:1px solid #eee;border-radius:8px;padding:10px;margin-bottom:8px;background:#fafafa;">
-          <div><strong>${o.ordercode || ''}</strong> — <span style="color:#666;">${o.time || ''}</span></div>
-          <div>ဝယ်သူ: <strong>${o.customerName || '-'}</strong> | ဖုန်း: ${o.phone || '-'}</div>
-          <div>လိပ်စာ: ${o.address || '-'} | ငွေချေမှု: ${o.payment || '-'}</div>
-          <div>ပစ္စည်း: <strong>${o.items || '-'}</strong></div>
-          <div style="color:#b91c1c;font-weight:bold;">စုစုပေါင်း: ${Number(o.total || 0).toLocaleString()} MMK</div>
-        </div>
-      `).join('');
-    } catch (e) {
-      listEl.innerHTML = 'Order စာရင်း ဖတ်မရပါ—Apps Script မှာ doGet Deploy လုပ်ထားကြောင်း စစ်ပါ။';
-    }
-  }
-
-  document.getElementById('ajcRefreshOrdersBtn').addEventListener('click', loadOrders);
-  loadOrders();
-})();
-</script>
-
 </body>
 </html>
