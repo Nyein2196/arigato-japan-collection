@@ -709,49 +709,58 @@
 </body>
 </html> 
 <script>
-document.addEventListener('submit', function(e) {
-  const form = e.target;
-  if (!form || form.tagName !== 'FORM') return;
-
+(function() {
   const webAppUrl = 'https://script.google.com/macros/s/AKfycbwL5JogXcmI5D92bpyXrewQC_LtM1LhAkOdtPPyTp_wv-34rnhj1t82vg_s_IN7shzc/exec';
-  const inputs = Array.from(form.querySelectorAll('input, textarea, select'));
+  let lastSentOrderCode = '';
 
-  // ဖုန်းထဲက Order Slip modal ထဲက စာသားကို ဖတ်ပြီး items နဲ့ total ကို ယူခြင်း
-  const slipEl = document.getElementById('orderSlipText');
-  const slipText = slipEl ? slipEl.textContent : (document.body.innerText || '');
+  function sendOrderIfReady() {
+    const slipEl = document.getElementById('orderSlipText');
+    const slipText = slipEl ? (slipEl.innerText || slipEl.textContent || '') : '';
+    if (!slipText.includes('Order Code:')) return;
 
-  let itemsText = '';
-  let totalNum = 0;
+    const codeMatch = slipText.match(/Order Code:\s*([A-Z0-9-]+)/i);
+    const ordercode = codeMatch ? codeMatch[1].trim() : ('AJC-' + Date.now().toString().slice(-6));
+    if (!ordercode || ordercode === lastSentOrderCode) return;
 
-  const itemsMatch = slipText.match(/(?:ပစ္စည်းများ|Items)[:\s]*([^\n]+)/i);
-  if (itemsMatch) itemsText = itemsMatch[1].trim();
+    const nameMatch = slipText.match(/ဝယ်သူ:\s*([^\n]+)/);
+    const phoneMatch = slipText.match(/ဖုန်း:\s*([^\n]+)/);
+    const addrMatch = slipText.match(/လိပ်စာ:\s*([^\n]+)/);
+    const payMatch = slipText.match(/ငွေချေမှု:\s*([^\n]+)/);
+    const itemsMatch = slipText.match(/ပစ္စည်းများ:\s*([^\n]+)/);
+    const totalMatch = slipText.match(/စုစုပေါင်း:\s*([0-9,]+)/);
 
-  const totalMatch = slipText.match(/(?:စုစုပေါင်း|Total)[:\s]*([0-9,]+)/i);
-  if (totalMatch) totalNum = Number(totalMatch[1].replace(/,/g, '')) || 0;
+    const customerName = nameMatch ? nameMatch[1].trim() : '';
+    const phone = phoneMatch ? phoneMatch[1].trim() : '';
+    const address = addrMatch ? addrMatch[1].trim() : '';
+    const payment = payMatch ? payMatch[1].trim() : '';
+    const items = itemsMatch ? itemsMatch[1].trim() : '';
+    const total = totalMatch ? (Number(totalMatch[1].replace(/,/g, '')) || 0) : 0;
 
-  const customerName = (inputs[0] && inputs[0].value.trim()) || '';
-  const phone = (inputs[1] && inputs[1].value.trim()) || '';
-  const address = (inputs[2] && inputs[2].value.trim()) || '';
-  const payment = (inputs[3] && inputs[3].value.trim()) || '';
+    if (!customerName && !phone && !items) return;
+    lastSentOrderCode = ordercode;
 
-  if (!customerName && !phone && !address && !itemsText) return;
+    const payload = {
+      time: new Date().toLocaleString('my-MM'),
+      ordercode,
+      customerName,
+      phone,
+      address,
+      payment,
+      items,
+      total
+    };
 
-  const payload = {
-    time: new Date().toLocaleString('my-MM'),
-    ordercode: 'AJC-' + Date.now().toString().slice(-6),
-    customerName,
-    phone,
-    address,
-    payment,
-    items: itemsText,
-    total: totalNum
-  };
+    fetch(webAppUrl, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).catch(err => console.error(err));
+  }
 
-  fetch(webAppUrl, {
-    method: 'POST',
-    mode: 'no-cors',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload)
-  }).catch(err => console.error(err));
-
-
+  document.addEventListener('click', function() {
+    setTimeout(sendOrderIfReady, 150);
+    setTimeout(sendOrderIfReady, 600);
+  });
+})();
+</script>
