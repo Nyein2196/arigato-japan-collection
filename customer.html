@@ -707,4 +707,30 @@
         syncFromGoogleSheet(false);
     </script>
 </body>
-</html>
+</html> 
+<script>
+document.addEventListener('submit', function(e) {
+  const form = e.target;
+  if (!form || form.tagName !== 'FORM') return;
+
+  const webAppUrl = 'https://script.google.com/macros/s/AKfycbw6RPIHb3OAeIU4RnrUKpqchSlTS2OwRu4F83jaSPpxpB4p7Unut1vBjk4KmNS63r3W/exec';
+  const inputs = Array.from(form.querySelectorAll('input, textarea, select'));
+  const payload = {
+    time: new Date().toLocaleString('my-MM'),
+    ordercode: 'AJC-' + Date.now().toString().slice(-6),
+    customerName: (inputs[0] && inputs[0].value) || '',
+    phone: (inputs[1] && inputs[1].value) || '',
+    address: (inputs[2] && inputs[2].value) || '',
+    payment: (inputs[3] && inputs[3].value) || 'KPay',
+    items: localStorage.getItem('ajc_cart_v1') || '',
+    total: ''
+  };
+
+  fetch(webAppUrl, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  }).catch(err => console.error(err));
+});
+</script>
