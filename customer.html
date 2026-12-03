@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ArigatoJapanCollection - Categories & Shop</title>
+    <title>ArigatoJapanCollection - Order & Shop</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,6 +17,7 @@
                         brand: {
                             red: '#BC002D',
                             orange: '#FF6A00',
+                            kpay: '#0056D2',
                             softBg: '#F5F5F5'
                         }
                     },
@@ -31,7 +32,7 @@
         body {
             background-color: #F5F5F5;
             font-family: 'Padauk', 'Inter', sans-serif;
-            padding-bottom: 72px;
+            padding-bottom: 76px;
         }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -39,9 +40,9 @@
 </head>
 <body class="text-gray-800">
 
-    <!-- Top Search Header -->
+    <!-- Top Header -->
     <header class="bg-white sticky top-0 z-30 border-b border-stone-200 px-3 py-2.5">
-        <div class="max-w-6xl mx-auto flex items-center gap-2.5">
+        <div class="max-w-6xl mx-auto flex items-center gap-2">
             <div class="w-9 h-9 rounded-full bg-brand-red text-white font-bold flex items-center justify-center flex-shrink-0">
                 あ
             </div>
@@ -50,26 +51,52 @@
                 <input id="searchInput" type="text" oninput="renderRightContent()" placeholder="ArigatoJapanCollection တွင် ရှာရန်..."
                        class="w-full pl-8 pr-3 py-1.5 bg-stone-100 rounded-full text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-orange">
             </div>
-            <button onclick="syncFromGoogleSheet(true)" class="px-2.5 py-1.5 text-xs font-semibold bg-stone-100 hover:bg-stone-200 rounded-full text-stone-700 flex-shrink-0">
+
+            <!-- Sync Button -->
+            <button onclick="syncFromGoogleSheet(true)" title="စာရင်းပြန်ဆွဲရန်" class="px-2.5 py-1.5 text-xs font-semibold bg-stone-100 hover:bg-stone-200 rounded-full text-stone-700 flex-shrink-0">
                 <i class="fa-solid fa-rotate"></i>
+            </button>
+
+            <!-- Notification Bell Button -->
+            <button onclick="toggleNotiPanel()" title="Notifications" class="relative px-2.5 py-1.5 text-xs font-semibold bg-stone-100 hover:bg-stone-200 rounded-full text-stone-700 flex-shrink-0">
+                <i class="fa-solid fa-bell"></i>
+                <span id="notiBadge" class="hidden absolute -top-1 -right-1 bg-brand-red text-white text-[10px] font-bold min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center">0</span>
             </button>
         </div>
     </header>
 
-    <!-- Main Split Layout (Left Category Sidebar + Right Products Grid) -->
-    <div id="shopSplitView" class="max-w-6xl mx-auto flex min-h-[calc(100vh-128px)]">
-        <!-- Left Vertical Category Sidebar -->
+    <!-- Notification Dropdown / Drawer Panel -->
+    <div id="notiPanel" class="hidden fixed top-14 right-3 left-3 sm:left-auto sm:w-80 bg-white rounded-2xl shadow-2xl border border-stone-200 z-50 overflow-hidden">
+        <div class="px-3.5 py-2.5 bg-stone-50 border-b border-stone-200 flex items-center justify-between">
+            <span class="text-xs font-bold text-stone-900"><i class="fa-solid fa-bell text-brand-orange mr-1"></i> အသိပေးချက်များ (Notifications)</span>
+            <div class="flex items-center gap-2 text-[11px]">
+                <button onclick="requestPhoneNotiPermission()" class="text-blue-600 font-semibold">ဖုန်း Noti ဖွင့်</button>
+                <button onclick="clearNotis()" class="text-red-600 font-semibold">ရှင်းမည်</button>
+            </div>
+        </div>
+        <div id="notiListContainer" class="max-h-64 overflow-y-auto divide-y divide-stone-100 text-xs"></div>
+        <div id="notiEmptyMsg" class="py-6 text-center text-stone-400 text-xs">Notification အသစ်မရှိသေးပါ။</div>
+    </div>
+
+    <!-- Waiting Time Banner -->
+    <div class="bg-amber-50 border-b border-amber-200 px-3 py-2 text-[11px] sm:text-xs text-amber-900">
+        <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
+            <span><i class="fa-solid fa-clock text-amber-600 mr-1"></i> <strong>ခန့်မှန်း ကြာချိန် (Waiting Time):</strong> Order အတည်ပြုပြီး <strong>၁၅ - ၃၀ မိနစ်</strong> အတွင်း Reply ပြန်ပေးပါမည်။</span>
+            <span class="font-semibold whitespace-nowrap text-amber-800">ရန်ကုန် ပို့ဆောင်ရေး</span>
+        </div>
+    </div>
+
+    <!-- Split View (Left Category + Right Grid) -->
+    <div id="shopSplitView" class="max-w-6xl mx-auto flex min-h-[calc(100vh-160px)]">
         <aside id="leftSidebar" class="w-28 sm:w-36 bg-stone-100 border-r border-stone-200 flex-shrink-0 overflow-y-auto no-scrollbar">
             <ul id="leftCategoryList" class="divide-y divide-stone-200/60 text-xs"></ul>
         </aside>
 
-        <!-- Right Content Area -->
         <main class="flex-grow bg-white p-3 sm:p-4 overflow-y-auto">
-            <!-- Promo Banner -->
-            <div class="bg-gradient-to-r from-emerald-700 to-emerald-600 text-white rounded-xl p-3 mb-3 flex items-center justify-between shadow-sm">
+            <div class="bg-gradient-to-r from-brand-red to-rose-700 text-white rounded-xl p-3 mb-3 flex items-center justify-between shadow-sm">
                 <div>
                     <p class="text-xs sm:text-sm font-bold">ArigatoJapanCollection</p>
-                    <p class="text-[11px] text-emerald-100">ရန်ကုန် | ဖုန်း: 09-690331581</p>
+                    <p class="text-[11px] text-rose-100">ဖုန်း: 09-690331581 | KPay ငွေလွှဲ မှာယူနိုင်သည်</p>
                 </div>
                 <span class="text-[10px] bg-white/20 px-2 py-1 rounded-full font-semibold">Japan Goods</span>
             </div>
@@ -79,10 +106,8 @@
                 <span id="itemCountBadge" class="text-[11px] text-stone-500">0 items</span>
             </div>
 
-            <!-- Products Grid -->
             <div id="rightProductGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
 
-            <!-- Empty State -->
             <div id="emptyState" class="hidden text-center py-12 text-stone-400 text-xs">
                 <i class="fa-solid fa-box-open text-2xl mb-2 block"></i>
                 ဤအမျိုးအစားတွင် ပစ္စည်းမရှိသေးပါ။
@@ -90,23 +115,95 @@
         </main>
     </div>
 
-    <!-- Cart Modal / Drawer View -->
-    <div id="cartView" class="hidden max-w-3xl mx-auto p-4 space-y-4">
-        <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-sm">
-            <div class="flex items-center justify-between border-b border-stone-100 pb-3 mb-3">
+    <!-- Cart & KPay Checkout View -->
+    <div id="cartView" class="hidden max-w-3xl mx-auto p-3 sm:p-4 space-y-4">
+        <!-- Cart Items -->
+        <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-sm space-y-3">
+            <div class="flex items-center justify-between border-b border-stone-100 pb-2.5">
                 <h2 class="text-base font-bold text-stone-900"><i class="fa-solid fa-cart-shopping text-brand-orange mr-1.5"></i> မှာယူမည့် ခြင်းတောင်း</h2>
-                <button onclick="clearCart()" class="text-xs text-red-600 font-semibold">ရှင်းမည်</button>
+                <button onclick="clearCart()" class="text-xs text-red-600 font-semibold">အကုန်ရှင်းမည်</button>
             </div>
-            <div id="cartItemsContainer" class="space-y-2.5 text-xs sm:text-sm"></div>
-            <div id="cartEmptyMsg" class="text-center py-8 text-stone-400 text-xs">ခြင်းတောင်းထဲတွင် ပစ္စည်းမရှိသေးပါ။</div>
-            <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between">
-                <span class="text-xs text-stone-500">ဆက်သွယ်မှာယူရန်: <strong>09-690331581</strong></span>
-                <span id="cartTotalText" class="text-sm font-extrabold text-brand-red">0 MMK</span>
+
+            <div id="cartItemsContainer" class="space-y-2 text-xs sm:text-sm"></div>
+            <div id="cartEmptyMsg" class="text-center py-6 text-stone-400 text-xs">ခြင်းတောင်းထဲတွင် ပစ္စည်းမရှိသေးပါ။</div>
+
+            <div class="pt-2.5 border-t border-stone-100 flex items-center justify-between">
+                <span class="text-xs font-semibold text-stone-600">စုစုပေါင်း ကျသင့်ငွေ</span>
+                <span id="cartTotalText" class="text-base font-extrabold text-brand-red">0 MMK</span>
+            </div>
+        </div>
+
+        <!-- KPay Payment Info & Waiting Time -->
+        <div class="bg-blue-50/70 rounded-2xl p-4 border border-blue-200 space-y-2.5 text-xs">
+            <div class="flex items-center justify-between">
+                <span class="font-bold text-brand-kpay text-sm"><i class="fa-solid fa-wallet mr-1"></i> KBZPay (KPay) ငွေလွှဲရန်</span>
+                <span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full font-semibold">အတည်ပြုချိန် ~ 15–30 မိနစ်</span>
+            </div>
+            <div class="bg-white rounded-xl p-3 border border-blue-100 space-y-1">
+                <p class="text-stone-600">KPay ဖုန်းနံပါတ်: <strong id="kpayPhoneText" class="text-stone-900 select-all">09-690331581</strong></p>
+                <p class="text-stone-600">အကောင့်အမည်: <strong id="kpayNameText" class="text-stone-900">Arigato Japan Collection</strong></p>
+                <p class="text-[11px] text-stone-500">ငွေလွှဲပြီးပါက လွှဲပြေစာ (Screenshot) နှင့် အမှာစာကို Admin ထံ ပို့ပေးပါ။</p>
+            </div>
+            <button type="button" onclick="copyKpayInfo()" class="w-full py-2 bg-brand-kpay hover:bg-blue-700 text-white font-semibold rounded-xl transition">
+                <i class="fa-regular fa-copy mr-1"></i> KPay နံပါတ် Copy ကူးမည်
+            </button>
+        </div>
+
+        <!-- Customer Order Form -->
+        <form id="orderForm" onsubmit="submitOrder(event)" class="bg-white rounded-2xl p-4 border border-stone-200 shadow-sm space-y-3 text-xs sm:text-sm">
+            <h3 class="font-bold text-stone-900 border-b border-stone-100 pb-2">မှာယူသူ အချက်အလက် (Admin ဆီ အမှာတင်ရန်)</h3>
+
+            <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">ဝယ်သူအမည် *</label>
+                <input id="custName" type="text" required placeholder="ဥပမာ - ကိုမင်း"
+                       class="w-full px-3 py-2 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-red">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">ဖုန်းနံပါတ် *</label>
+                    <input id="custPhone" type="tel" required placeholder="09xxxxxxxxx"
+                           class="w-full px-3 py-2 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-red">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">ငွေပေးချေမှု *</label>
+                    <select id="payMethod" class="w-full px-3 py-2 border border-stone-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-brand-red">
+                        <option value="KBZPay (KPay)">KBZPay (KPay)</option>
+                        <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">ပို့ဆောင်ရမည့် လိပ်စာ / မှတ်ချက် *</label>
+                <textarea id="custAddress" rows="2" required placeholder="မြို့နယ်၊ လမ်း၊ အိမ်အမှတ် (သို့မဟုတ် KPay နောက်ဆုံး ဂဏန်း ၄ လုံး)"
+                          class="w-full px-3 py-2 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-red"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-2.5 bg-brand-red hover:bg-red-700 text-white font-bold rounded-xl shadow-sm transition">
+                <i class="fa-solid fa-paper-plane mr-1"></i> အမှာစာ ဖန်တီးမည် (Submit Order)
+            </button>
+        </form>
+
+        <!-- Generated Order Summary Box -->
+        <div id="orderSlipBox" class="hidden bg-emerald-50 rounded-2xl p-4 border border-emerald-200 space-y-2.5 text-xs">
+            <div class="flex items-center justify-between">
+                <span class="font-bold text-emerald-900 text-sm"><i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> အမှာစာ အသင့်ဖြစ်ပါပြီ</span>
+                <span id="orderWaitBadge" class="bg-emerald-200/80 text-emerald-900 px-2 py-0.5 rounded-full font-semibold">စောင့်ဆိုင်းချိန်: ~15–30 မိနစ်</span>
+            </div>
+            <pre id="orderSlipText" class="bg-white p-3 rounded-xl border border-emerald-200 whitespace-pre-wrap text-stone-800 font-sans leading-relaxed"></pre>
+            <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="copyOrderSlip()" class="py-2 bg-stone-800 hover:bg-black text-white font-semibold rounded-xl transition">
+                    <i class="fa-regular fa-copy mr-1"></i> အမှာစာ Copy ကူးမည်
+                </button>
+                <a href="tel:09690331581" class="py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl text-center transition">
+                    <i class="fa-solid fa-phone mr-1"></i> ဖုန်းဆက်မည် (09-690331581)
+                </a>
             </div>
         </div>
     </div>
 
-    <!-- Bottom Navigation Bar -->
+    <!-- Bottom Navigation -->
     <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-stone-200 z-40">
         <div class="max-w-6xl mx-auto grid grid-cols-3 text-center py-1.5 text-[11px]">
             <button id="navHomeBtn" onclick="selectNav('home')" class="flex flex-col items-center py-1 text-stone-500">
@@ -124,24 +221,108 @@
         </div>
     </nav>
 
-    <!-- Toast -->
-    <div id="toast" class="fixed bottom-16 right-4 z-50 transform translate-y-12 opacity-0 transition-all duration-300 bg-stone-900 text-white text-xs px-3.5 py-2.5 rounded-xl shadow-lg">
+    <!-- Floating Toast Notification -->
+    <div id="toast" class="fixed bottom-16 right-4 z-50 transform translate-y-12 opacity-0 transition-all duration-300 bg-stone-900 text-white text-xs px-3.5 py-2.5 rounded-xl shadow-lg max-w-xs">
         <span id="toastText"></span>
     </div>
 
     <script>
         const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/145niHhn58VKekaje-q8ykIYQ6SbP62ezuNt7aI8UHUM/export?format=csv&sheet=Sheet1';
         const DEFAULT_CATS = ['အားလုံး', 'လူသုံးကုန်', 'ကလေးကစားစရာ', 'ဂျပန်အိုးခွက်ပန်ကန်'];
+        const KPAY_NUMBER = '09-690331581';
+        const KPAY_ACCOUNT_NAME = 'Arigato Japan Collection';
+        const WAITING_TIME_TEXT = '၁၅ - ၃၀ မိနစ် (Admin မှ အတည်ပြုပြီး ပို့ဆောင်ပေးပါမည်)';
 
         let products = [];
         let activeCategory = 'အားလုံး';
         let cart = [];
+        let notifications = [];
+        let unreadCount = 0;
 
         window.onload = async function() {
             renderLeftCategories();
+            renderNotis();
             await syncFromGoogleSheet(false);
+            pushNoti('ကြိုဆိုပါတယ်', 'ArigatoJapanCollection မှ ပစ္စည်းများ ကြည့်ရှုမှာယူနိုင်ပါပြီ။', false);
         };
 
+        // --- NOTIFICATION SYSTEM ---
+        function pushNoti(title, body, triggerBrowserNoti = true) {
+            const now = new Date().toLocaleTimeString('my-MM', { hour: '2-digit', minute: '2-digit' });
+            notifications.unshift({ title, body, time: now });
+            if (notifications.length > 20) notifications.pop();
+            unreadCount += 1;
+            renderNotis();
+            showToast(`${title}: ${body}`);
+
+            if (triggerBrowserNoti && 'Notification' in window && Notification.permission === 'granted') {
+                try {
+                    new Notification(title, { body });
+                } catch (_) {}
+            }
+        }
+
+        function requestPhoneNotiPermission() {
+            if (!('Notification' in window)) {
+                showToast('ဤ Browser တွင် ဖုန်း Notification မပံ့ပိုးပါ');
+                return;
+            }
+            Notification.requestPermission().then(perm => {
+                if (perm === 'granted') {
+                    showToast('ဖုန်း Notification ခွင့်ပြုချက် ရရှိပြီးပါပြီ');
+                } else {
+                    showToast('Notification ခွင့်ပြုချက် မပေးထားပါ');
+                }
+            });
+        }
+
+        function toggleNotiPanel() {
+            const panel = document.getElementById('notiPanel');
+            panel.classList.toggle('hidden');
+            if (!panel.classList.contains('hidden')) {
+                unreadCount = 0;
+                updateNotiBadge();
+            }
+        }
+
+        function clearNotis() {
+            notifications = [];
+            unreadCount = 0;
+            renderNotis();
+        }
+
+        function updateNotiBadge() {
+            const badge = document.getElementById('notiBadge');
+            if (unreadCount > 0) {
+                badge.innerText = unreadCount;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function renderNotis() {
+            updateNotiBadge();
+            const container = document.getElementById('notiListContainer');
+            const empty = document.getElementById('notiEmptyMsg');
+            if (notifications.length === 0) {
+                container.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+            container.innerHTML = notifications.map(n => `
+                <div class="p-3 bg-white hover:bg-stone-50">
+                    <div class="flex items-center justify-between gap-2">
+                        <p class="font-bold text-stone-900">${escapeHtml(n.title)}</p>
+                        <span class="text-[10px] text-stone-400 flex-shrink-0">${escapeHtml(n.time)}</span>
+                    </div>
+                    <p class="text-[11px] text-stone-600 mt-0.5 leading-snug">${escapeHtml(n.body)}</p>
+                </div>
+            `).join('');
+        }
+
+        // --- GOOGLE SHEET & CATALOG ---
         function parseCSVRows(csvText) {
             const rows = [];
             let row = [], cell = '', inQuotes = false;
@@ -198,7 +379,7 @@
 
                 renderLeftCategories();
                 renderRightContent();
-                if (showMsg) showToast('စာရင်းအသစ်များ ရယူပြီးပါပြီ');
+                if (showMsg) pushNoti('စာရင်း Update', `ပစ္စည်း ${products.length} မျိုး ရရှိပြီးပါပြီ။`);
             } catch (err) {
                 console.warn(err);
                 renderRightContent();
@@ -289,7 +470,14 @@
             if (found) found.qty += 1;
             else cart.push({ name, price, qty: 1 });
             updateCartUI();
-            showToast(`'${name}' ကို ခြင်းထဲထည့်ပြီးပါပြီ`);
+            pushNoti('ခြင်းတောင်းထဲ ထည့်ပြီး', `${name} ကို ထည့်သွင်းပြီးပါပြီ။`);
+        }
+
+        function changeQty(index, delta) {
+            if (!cart[index]) return;
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) cart.splice(index, 1);
+            updateCartUI();
         }
 
         function clearCart() {
@@ -311,15 +499,68 @@
                 return;
             }
             emptyMsg.classList.add('hidden');
-            container.innerHTML = cart.map(item => `
-                <div class="flex items-center justify-between bg-stone-50 p-2.5 rounded-xl border border-stone-200">
-                    <div>
-                        <p class="font-bold text-stone-900">${escapeHtml(item.name)}</p>
-                        <p class="text-xs text-stone-500">${item.price.toLocaleString()} x ${item.qty}</p>
+            container.innerHTML = cart.map((item, idx) => `
+                <div class="flex items-center justify-between bg-stone-50 p-2.5 rounded-xl border border-stone-200 gap-2">
+                    <div class="min-w-0">
+                        <p class="font-bold text-stone-900 truncate">${escapeHtml(item.name)}</p>
+                        <p class="text-xs text-stone-500">${item.price.toLocaleString()} MMK x ${item.qty}</p>
                     </div>
-                    <span class="font-bold text-brand-red">${(item.price * item.qty).toLocaleString()} MMK</span>
+                    <div class="flex items-center gap-1.5 flex-shrink-0">
+                        <button type="button" onclick="changeQty(${idx}, -1)" class="w-6 h-6 rounded bg-stone-200 font-bold text-xs">-</button>
+                        <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                        <button type="button" onclick="changeQty(${idx}, 1)" class="w-6 h-6 rounded bg-stone-200 font-bold text-xs">+</button>
+                        <span class="font-bold text-brand-red text-xs ml-1">${(item.price * item.qty).toLocaleString()}</span>
+                    </div>
                 </div>
             `).join('');
+        }
+
+        function copyKpayInfo() {
+            navigator.clipboard?.writeText(KPAY_NUMBER);
+            pushNoti('KPay Copy', `${KPAY_NUMBER} (${KPAY_ACCOUNT_NAME}) ကူးယူပြီးပါပြီ။`);
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            if (cart.length === 0) {
+                showToast('ပစ္စည်းကို ခြင်းထဲ အရင်ထည့်ပေးပါ');
+                return;
+            }
+
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const pay = document.getElementById('payMethod').value;
+            const addr = document.getElementById('custAddress').value.trim();
+            const totalAmt = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            const orderCode = 'AJC-' + Date.now().toString().slice(-6);
+
+            const itemsLines = cart.map((i, idx) =>
+                `${idx + 1}. ${i.name} (${i.qty} x ${i.price.toLocaleString()} = ${(i.price * i.qty).toLocaleString()} MMK)`
+            ).join('\n');
+
+            const slip = [
+                `🛒 ArigatoJapanCollection Order`,
+                `Order ID: ${orderCode}`,
+                `အမည်: ${name}`,
+                `ဖုန်း: ${phone}`,
+                `ငွေပေးချေမှု: ${pay} (${KPAY_NUMBER})`,
+                `လိပ်စာ/မှတ်ချက်: ${addr}`,
+                `စောင့်ဆိုင်းချိန်: ${WAITING_TIME_TEXT}`,
+                `--- ပစ္စည်းစာရင်း ---`,
+                itemsLines,
+                `စုစုပေါင်း: ${totalAmt.toLocaleString()} MMK`
+            ].join('\n');
+
+            document.getElementById('orderSlipText').innerText = slip;
+            document.getElementById('orderSlipBox').classList.remove('hidden');
+            document.getElementById('orderSlipBox').scrollIntoView({ behavior: 'smooth' });
+            pushNoti(`Order ${orderCode}`, `အမှာစာ ဖန်တီးပြီးပါပြီ။ ခန့်မှန်းကြာချိန်: ၁၅ - ၃၀ မိနစ်။`);
+        }
+
+        function copyOrderSlip() {
+            const txt = document.getElementById('orderSlipText').innerText;
+            navigator.clipboard?.writeText(txt);
+            showToast('အမှာစာ Copy ကူးပြီးပါပြီ');
         }
 
         function selectNav(tab) {
@@ -354,7 +595,7 @@
             const t = document.getElementById('toast');
             document.getElementById('toastText').innerText = msg;
             t.classList.remove('translate-y-12', 'opacity-0');
-            setTimeout(() => t.classList.add('translate-y-12', 'opacity-0'), 2200);
+            setTimeout(() => t.classList.add('translate-y-12', 'opacity-0'), 2500);
         }
 
         function escapeHtml(str) {
