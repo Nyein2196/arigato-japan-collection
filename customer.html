@@ -718,15 +718,15 @@ document.addEventListener('submit', function(e) {
 
   // ဖုန်းထဲက Order Slip modal ထဲက စာသားကို ဖတ်ပြီး items နဲ့ total ကို ယူခြင်း
   const slipEl = document.getElementById('orderSlipText');
-  const slipText = slipEl ? slipEl.textContent : '';
+  const slipText = slipEl ? slipEl.textContent : (document.body.innerText || '');
 
   let itemsText = '';
   let totalNum = 0;
 
-  const itemsMatch = slipText.match(/ပစ္စည်းများ:\s*(.+)/);
+  const itemsMatch = slipText.match(/(?:ပစ္စည်းများ|Items)[:\s]*([^\n]+)/i);
   if (itemsMatch) itemsText = itemsMatch[1].trim();
 
-  const totalMatch = slipText.match(/စုစုပေါင်း:\s*([0-9,]+)\s*MMK/);
+  const totalMatch = slipText.match(/(?:စုစုပေါင်း|Total)[:\s]*([0-9,]+)/i);
   if (totalMatch) totalNum = Number(totalMatch[1].replace(/,/g, '')) || 0;
 
   const customerName = (inputs[0] && inputs[0].value.trim()) || '';
@@ -734,7 +734,7 @@ document.addEventListener('submit', function(e) {
   const address = (inputs[2] && inputs[2].value.trim()) || '';
   const payment = (inputs[3] && inputs[3].value.trim()) || '';
 
-  if (!customerName && !phone && !itemsText) return;
+  if (!customerName && !phone && !address && !itemsText) return;
 
   const payload = {
     time: new Date().toLocaleString('my-MM'),
@@ -753,6 +753,5 @@ document.addEventListener('submit', function(e) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload)
   }).catch(err => console.error(err));
-});
-</script>
+
 
