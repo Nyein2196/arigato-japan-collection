@@ -1,0 +1,776 @@
+html
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArigatoJapanCollection - Japanese Goods & Store Management</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Noto Sans Myanmar & Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#BC002D', // Japanese Sun Red
+                            dark: '#1F2937',
+                            softBg: '#FDFBF7',
+                            cardBg: '#FFFFFF',
+                            accent: '#D97706',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Padauk', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F8F6F0;
+            font-family: 'Padauk', 'Inter', sans-serif;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="text-gray-800 flex flex-col min-h-screen">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-white border-b border-stone-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('catalog')">
+                <!-- Shop Logo Container -->
+                <div id="headerLogoContainer" class="w-11 h-11 bg-brand-red text-white rounded-full flex items-center justify-center font-bold text-xl shadow-sm overflow-hidden border-2 border-stone-100 flex-shrink-0">
+                    <span id="headerLogoFallback">あ</span>
+                    <img id="headerLogoImg" src="" alt="Shop Logo" class="w-full h-full object-cover hidden">
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-gray-900 leading-tight">ArigatoJapanCollection</h1>
+                    <p class="text-xs text-stone-500">ဂျပန်တိုက်ရိုက် လူသုံးကုန်နှင့် ပစ္စည်းများ</p>
+                </div>
+            </div>
+
+            <!-- Mode Switcher & Cart Icon -->
+            <div class="flex items-center gap-2">
+                <button id="viewTabBtn" onclick="switchTab('catalog')" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition border border-stone-300 bg-stone-100 text-stone-700">
+                    <i class="fa-solid fa-store mr-1"></i> ဆိုင်ခွဲ (Shop)
+                </button>
+                <button id="adminTabBtn" onclick="switchTab('admin')" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition bg-stone-800 text-white hover:bg-black">
+                    <i class="fa-solid fa-boxes-stacked mr-1"></i> စာရင်းပြင်ရန် (Admin)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-stone-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-3">
+        <i id="toastIcon" class="fa-solid fa-circle-check text-green-400 text-lg"></i>
+        <span id="toastMessage" class="text-sm">အကြောင်းကြားချက်</span>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="max-w-6xl mx-auto px-4 py-6 flex-grow w-full">
+
+        <!-- ================= CATALOG VIEW (CUSTOMER & PREVIEW) ================= -->
+        <section id="catalogSection" class="space-y-6">
+            
+            <!-- Store Banner Info -->
+            <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">ပစ္စည်းများ ကြည့်ရှု၍ မှာယူနိုင်ပါသည်။</h2>
+                    <p class="text-sm text-stone-500 mt-0.5">ဆိုင်နေရာ: ရန်ကုန်မြို့ | ဆက်သွယ်ရန်ဖုန်း: 09-690331581</p>
+                </div>
+                <div class="flex items-center gap-2 text-xs font-semibold text-stone-600 bg-stone-100 px-3 py-2 rounded-xl">
+                    <i class="fa-solid fa-shield-halved text-brand-red"></i> 100% Authentic Japan Quality
+                </div>
+            </div>
+
+            <!-- Search and Filter Bar -->
+            <div class="space-y-3">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400"></i>
+                    <input type="text" id="searchInput" oninput="renderCatalog()" placeholder="ပစ္စည်းအမည် သို့မဟုတ် အမျိုးအစား ရှာရန်..." 
+                           class="w-full pl-10 pr-4 py-2.5 bg-white border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent text-sm">
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-1 hide-scrollbar" id="categoryFilters">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+                <!-- Product Cards injected dynamically -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyCatalogState" class="hidden text-center py-16 bg-white rounded-2xl border border-dashed border-stone-300">
+                <div class="w-16 h-16 bg-stone-100 text-stone-400 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl">
+                    <i class="fa-solid fa-box-open"></i>
+                </div>
+                <h3 class="text-base font-semibold text-gray-700">ပစ္စည်းများ မရှိသေးပါ</h3>
+                <p class="text-xs text-stone-500 mt-1">Admin Panel သို့သွား၍ ပစ္စည်းအသစ် ထည့်သွင်းနိုင်ပါသည်။</p>
+                <button onclick="switchTab('admin')" class="mt-4 px-4 py-2 bg-brand-red text-white text-xs font-semibold rounded-xl hover:bg-red-700 transition">
+                    + ပစ္စည်းအသစ် ထည့်မည်
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= ADMIN / INVENTORY MANAGEMENT VIEW ================= -->
+        <section id="adminSection" class="hidden space-y-6">
+            
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-stone-200 shadow-sm">
+                <div>
+                    <h2 class="text-xl font-bold text-stone-900">ပစ္စည်းစာရင်း စီမံခန့်ခွဲမှု (Local Management)</h2>
+                    <p class="text-xs text-stone-500 mt-1">Firebase မလိုဘဲ Browser တိုက်ရိုက် Data ထည့်သွင်း/ဖျက်ပစ်နိုင်ပါသည်။</p>
+                </div>
+                
+                <div class="flex items-center gap-2 w-full sm:w-auto">
+                    <button onclick="openProductModal()" class="flex-1 sm:flex-none px-4 py-2.5 bg-brand-red hover:bg-red-700 text-white font-semibold text-sm rounded-xl transition flex items-center justify-center gap-2 shadow-sm">
+                        <i class="fa-solid fa-plus"></i> ပစ္စည်းအသစ်ထည့်မည်
+                    </button>
+                    
+                    <!-- Backup Settings Dropdown/Buttons -->
+                    <button onclick="exportBackupData()" title="Backup ရယူရန် (Export)" class="p-2.5 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-xl transition border border-stone-300">
+                        <i class="fa-solid fa-download"></i>
+                    </button>
+                    <label title="Backup ပြန်သွင်းရန် (Import)" class="p-2.5 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-xl transition border border-stone-300 cursor-pointer">
+                        <i class="fa-solid fa-upload"></i>
+                        <input type="file" id="importFileInput" accept=".json" onchange="importBackupData(event)" class="hidden">
+                    </label>
+                </div>
+            </div>
+
+            <!-- Shop Logo Customization Panel -->
+            <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div id="adminLogoPreviewBox" class="w-14 h-14 bg-stone-100 border-2 border-stone-200 rounded-full flex items-center justify-center text-stone-400 overflow-hidden flex-shrink-0">
+                        <span id="adminLogoFallback" class="text-xl font-bold text-brand-red">あ</span>
+                        <img id="adminLogoImg" src="" alt="Admin Logo Preview" class="w-full h-full object-cover hidden">
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-stone-900">ဆိုင် Logo ပြောင်းရန်</h4>
+                        <p class="text-xs text-stone-500">Header ထိပ်တွင် ပြသမည့် ဆိုင် Logo ပုံတင်ပါ (PNG/JPG)</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-2 w-full sm:w-auto">
+                    <label class="px-3 py-2 bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-semibold rounded-xl border border-stone-300 cursor-pointer transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-camera"></i> Logo ပုံတင်မည်
+                        <input type="file" id="logoFileInput" accept="image/*" onchange="handleLogoUpload(event)" class="hidden">
+                    </label>
+                    <button id="removeLogoBtn" onclick="removeLogo()" class="hidden px-3 py-2 bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold rounded-xl border border-red-200 transition flex items-center justify-center gap-1">
+                        <i class="fa-solid fa-trash"></i> Logo ဖျက်မည်
+                    </button>
+                </div>
+            </div>
+
+            <!-- Inventory Summary Badges -->
+            <div class="grid grid-cols-3 gap-3">
+                <div class="bg-white p-3.5 rounded-xl border border-stone-200 text-center">
+                    <span class="text-xs text-stone-500 block">စုစုပေါင်း ပစ္စည်း</span>
+                    <span id="totalItemsCount" class="text-lg font-bold text-stone-900">0</span>
+                </div>
+                <div class="bg-white p-3.5 rounded-xl border border-stone-200 text-center">
+                    <span class="text-xs text-stone-500 block">အမျိုးအစား စုစုပေါင်း</span>
+                    <span id="totalCategoriesCount" class="text-lg font-bold text-stone-900">3</span>
+                </div>
+                <div class="bg-white p-3.5 rounded-xl border border-stone-200 text-center">
+                    <span class="text-xs text-stone-500 block">လက်ကျန်ပြတ်နေသော ပစ္စည်း</span>
+                    <span id="outOfStockCount" class="text-lg font-bold text-red-600">0</span>
+                </div>
+            </div>
+
+            <!-- Admin Table / List -->
+            <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+                <div class="p-4 border-b border-stone-200 flex items-center justify-between">
+                    <h3 class="font-bold text-stone-800 text-sm">ပစ္စည်းစာရင်းများ</h3>
+                    <button onclick="clearAllData()" class="text-xs text-red-600 hover:text-red-800 font-semibold flex items-center gap-1">
+                        <i class="fa-solid fa-trash"></i> စာရင်းအကုန်ရှင်းမည်
+                    </button>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-stone-50 text-stone-500 uppercase tracking-wider text-[11px] border-b border-stone-200">
+                                <th class="py-3 px-4">ဓါတ်ပုံ</th>
+                                <th class="py-3 px-4">ပစ္စည်းအမည်</th>
+                                <th class="py-3 px-4">အမျိုးအစား</th>
+                                <th class="py-3 px-4">ဈေးနှုန်း</th>
+                                <th class="py-3 px-4">လက်ကျန်</th>
+                                <th class="py-3 px-4 text-right">လုပ်ဆောင်ချက်</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminTableBody" class="divide-y divide-stone-100">
+                            <!-- Admin table items populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="adminEmptyState" class="hidden p-8 text-center text-stone-400">
+                    လက်ရှိတွင် စာရင်းသွင်းထားသော ပစ္စည်းမရှိပါ။
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-stone-200 py-4 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 text-center text-xs text-stone-500">
+            &copy; <span id="year"></span> ArigatoJapanCollection. All Local Data Stored Securely.
+        </div>
+    </footer>
+
+    <!-- ================= ADD / EDIT PRODUCT MODAL ================= -->
+    <div id="productModal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative space-y-4 max-h-[90vh] overflow-y-auto">
+            <button onclick="closeProductModal()" class="absolute right-4 top-4 text-stone-400 hover:text-stone-600 text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <h3 id="modalTitle" class="text-lg font-bold text-stone-900 border-b border-stone-100 pb-2">ပစ္စည်းအသစ် ထည့်ရန်</h3>
+
+            <form id="productForm" onsubmit="handleProductSubmit(event)" class="space-y-4">
+                <input type="hidden" id="editProductId">
+
+                <!-- Name -->
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">ပစ္စည်းအမည် *</label>
+                    <input type="text" id="inputName" required placeholder="ဥပမာ - ဂျပန် ပန်းကန်ပြား" 
+                           class="w-full px-3 py-2 border border-stone-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-red">
+                </div>
+
+                <!-- Category -->
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">အမျိုးအစား *</label>
+                    <select id="inputCategory" required class="w-full px-3 py-2 border border-stone-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-red bg-white">
+                        <option value="လူသုံးကုန်">လူသုံးကုန်</option>
+                        <option value="ကလေးကစားစရာ">ကလေးကစားစရာ</option>
+                        <option value="ဂျပန်အိုးခွက်ပန်ကန်">ဂျပန်အိုးခွက်ပန်ကန်</option>
+                    </select>
+                </div>
+
+                <!-- Price & Stock Grid -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 mb-1">ဈေးနှုန်း (MMK) *</label>
+                        <input type="number" id="inputPrice" min="0" required placeholder="0" 
+                               class="w-full px-3 py-2 border border-stone-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-red">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-700 mb-1">လက်ကျန်အရေအတွက် *</label>
+                        <input type="number" id="inputStock" min="0" required placeholder="1" 
+                               class="w-full px-3 py-2 border border-stone-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-red">
+                    </div>
+                </div>
+
+                <!-- Image Input Choice -->
+                <div class="space-y-2">
+                    <label class="block text-xs font-semibold text-stone-700">ပစ္စည်းပုံ (URL သို့မဟုတ် Upload)</label>
+                    
+                    <input type="url" id="inputImageUrl" placeholder="https://example.com/photo.jpg" 
+                           class="w-full px-3 py-2 border border-stone-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-red">
+                    
+                    <div class="text-center text-xs text-stone-400 font-semibold my-1">သို့မဟုတ်</div>
+
+                    <input type="file" id="inputImageFile" accept="image/*" onchange="handleFileSelect(event)" 
+                           class="block w-full text-xs text-stone-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-stone-100 file:text-stone-700 hover:file:bg-stone-200">
+                    
+                    <!-- Preview Image Box -->
+                    <div id="imagePreviewContainer" class="hidden mt-2 border rounded-xl p-2 bg-stone-50 text-center">
+                        <img id="imagePreview" src="" alt="Preview" class="h-24 mx-auto object-contain rounded-lg">
+                    </div>
+                </div>
+
+                <!-- Modal Actions -->
+                <div class="flex items-center justify-end gap-2 pt-2 border-t border-stone-100">
+                    <button type="button" onclick="closeProductModal()" class="px-4 py-2 border border-stone-300 text-stone-700 text-xs font-semibold rounded-xl hover:bg-stone-100">
+                        မလုပ်တော့ပါ
+                    </button>
+                    <button type="submit" class="px-4 py-2 bg-brand-red text-white text-xs font-semibold rounded-xl hover:bg-red-700 shadow-sm">
+                        သိမ်းဆည်းမည်
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT APPLICATION LOGIC ================= -->
+    <script>
+        // Storage Keys
+        const STORAGE_KEY = 'ArigatoJapanCollection_Products_V1';
+        const LOGO_STORAGE_KEY = 'ArigatoJapanCollection_Logo_V1';
+
+        // Pre-defined Default Categories
+        const CATEGORIES = ['အားလုံး', 'လူသုံးကုန်', 'ကလေးကစားစရာ', 'ဂျပန်အိုးခွက်ပန်ကန်'];
+
+        // Initial Seed Data if LocalStorage is completely empty
+        const DEFAULT_PRODUCTS = [
+            {
+                id: '1',
+                name: 'ဂျပန်အိုးခွက်ပန်ကန် A5 Set',
+                category: 'ဂျပန်အိုးခွက်ပန်ကန်',
+                price: 15000,
+                stock: 10,
+                imageUrl: ''
+            },
+            {
+                id: '2',
+                name: 'ကလေးကစားစရာ ရေချိုးဘဲရုပ်',
+                category: 'ကလေးကစားစရာ',
+                price: 3500,
+                stock: 25,
+                imageUrl: ''
+            },
+            {
+                id: '3',
+                name: 'ဂျပန် လျှော်ဖွပ်ခဲဆပ်ပြာ',
+                category: 'လူသုံးကုန်',
+                price: 4500,
+                stock: 18,
+                imageUrl: ''
+            }
+        ];
+
+        // State Variables
+        let products = [];
+        let activeCategory = 'အားလုံး';
+        let currentUploadedBase64 = '';
+
+        // App Initialization
+        window.onload = function() {
+            document.getElementById('year').innerText = new Date().getFullYear();
+            loadLogoFromStorage();
+            loadProductsFromStorage();
+            renderCategoryFilters();
+            renderCatalog();
+            renderAdminTable();
+        };
+
+        // --- LOGO MANAGEMENT ---
+        function loadLogoFromStorage() {
+            const savedLogo = localStorage.getItem(LOGO_STORAGE_KEY);
+            updateLogoUI(savedLogo);
+        }
+
+        function handleLogoUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const base64Logo = e.target.result;
+                    localStorage.setItem(LOGO_STORAGE_KEY, base64Logo);
+                    updateLogoUI(base64Logo);
+                    showToast('ဆိုင် Logo ပုံ အသစ်ပြောင်းပြီးပါပြီ');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function removeLogo() {
+            if (confirm('ဆိုင် Logo ကို ဖျက်ပစ်ရန် သေချာပါသလား?')) {
+                localStorage.removeItem(LOGO_STORAGE_KEY);
+                updateLogoUI(null);
+                showToast('Logo ပုံကို ဖျက်ပစ်ပြီးပါပြီ');
+            }
+        }
+
+        function updateLogoUI(logoBase64) {
+            const headerLogoImg = document.getElementById('headerLogoImg');
+            const headerLogoFallback = document.getElementById('headerLogoFallback');
+            const adminLogoImg = document.getElementById('adminLogoImg');
+            const adminLogoFallback = document.getElementById('adminLogoFallback');
+            const removeLogoBtn = document.getElementById('removeLogoBtn');
+
+            if (logoBase64) {
+                headerLogoImg.src = logoBase64;
+                headerLogoImg.classList.remove('hidden');
+                headerLogoFallback.classList.add('hidden');
+
+                adminLogoImg.src = logoBase64;
+                adminLogoImg.classList.remove('hidden');
+                adminLogoFallback.classList.add('hidden');
+
+                removeLogoBtn.classList.remove('hidden');
+            } else {
+                headerLogoImg.src = '';
+                headerLogoImg.classList.add('hidden');
+                headerLogoFallback.classList.remove('hidden');
+
+                adminLogoImg.src = '';
+                adminLogoImg.classList.add('hidden');
+                adminLogoFallback.classList.remove('hidden');
+
+                removeLogoBtn.classList.add('hidden');
+            }
+        }
+
+        // --- STORAGE HANDLERS ---
+        function loadProductsFromStorage() {
+            const data = localStorage.getItem(STORAGE_KEY);
+            if (data) {
+                try {
+                    products = JSON.parse(data);
+                } catch (e) {
+                    console.error("Localstorage parse error", e);
+                    products = DEFAULT_PRODUCTS;
+                    saveProductsToStorage();
+                }
+            } else {
+                products = DEFAULT_PRODUCTS;
+                saveProductsToStorage();
+            }
+        }
+
+        function saveProductsToStorage() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+            updateSummaryCounters();
+        }
+
+        // --- NAVIGATION TABS ---
+        function switchTab(tab) {
+            const catalogSec = document.getElementById('catalogSection');
+            const adminSec = document.getElementById('adminSection');
+            const viewBtn = document.getElementById('viewTabBtn');
+            const adminBtn = document.getElementById('adminTabBtn');
+
+            if (tab === 'catalog') {
+                catalogSec.classList.remove('hidden');
+                adminSec.classList.add('hidden');
+                
+                viewBtn.className = "px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition border border-stone-300 bg-stone-100 text-stone-700";
+                adminBtn.className = "px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition bg-stone-800 text-white hover:bg-black";
+                renderCatalog();
+            } else {
+                catalogSec.classList.add('hidden');
+                adminSec.classList.remove('hidden');
+
+                adminBtn.className = "px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition border border-stone-300 bg-stone-100 text-stone-700";
+                viewBtn.className = "px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition bg-stone-800 text-white hover:bg-black";
+                renderAdminTable();
+            }
+        }
+
+        // --- CATALOG UI RENDERING ---
+        function renderCategoryFilters() {
+            const container = document.getElementById('categoryFilters');
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = activeCategory === cat;
+                return `
+                    <button onclick="setCategory('${cat}')" 
+                            class="px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition border ${
+                                isActive 
+                                ? 'bg-brand-red text-white border-brand-red shadow-sm' 
+                                : 'bg-white text-stone-600 border-stone-300 hover:bg-stone-50'
+                            }">
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setCategory(cat) {
+            activeCategory = cat;
+            renderCategoryFilters();
+            renderCatalog();
+        }
+
+        function renderCatalog() {
+            const grid = document.getElementById('productGrid');
+            const emptyState = document.getElementById('emptyCatalogState');
+            const searchQuery = document.getElementById('searchInput').value.toLowerCase().trim();
+
+            const filtered = products.filter(p => {
+                const matchesCat = (activeCategory === 'အားလုံး') || (p.category === activeCategory);
+                const matchesSearch = p.name.toLowerCase().includes(searchQuery) || p.category.toLowerCase().includes(searchQuery);
+                return matchesCat && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(p => {
+                const priceFormatted = Number(p.price).toLocaleString();
+                const hasImage = p.imageUrl && p.imageUrl.trim() !== '';
+
+                return `
+                    <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden flex flex-col shadow-sm hover:shadow-md transition">
+                        <!-- Image Container -->
+                        <div class="w-full h-40 bg-stone-100 relative flex items-center justify-center overflow-hidden">
+                            ${hasImage 
+                                ? `<img src="${p.imageUrl}" alt="${p.name}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/400x300/f3f4f6/9ca3af?text=No+Photo';">`
+                                : `<div class="text-center text-stone-400 p-2"><i class="fa-solid fa-image text-3xl mb-1 block"></i><span class="text-xs">No Photo</span></div>`
+                            }
+                            <span class="absolute top-2 left-2 bg-black/60 backdrop-blur-md text-white text-[10px] font-medium px-2 py-0.5 rounded-full">
+                                ${p.category}
+                            </span>
+                        </div>
+
+                        <!-- Info -->
+                        <div class="p-3.5 flex flex-col flex-grow justify-between space-y-2">
+                            <div>
+                                <h3 class="font-bold text-stone-900 text-sm line-clamp-1">${escapeHtml(p.name)}</h3>
+                                <p class="text-brand-red font-extrabold text-sm mt-1">${priceFormatted} MMK</p>
+                            </div>
+
+                            <div class="pt-2 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
+                                <span>လက်ကျန်: <strong class="${p.stock > 0 ? 'text-stone-800' : 'text-red-500'}">${p.stock}</strong></span>
+                                <button onclick="quickOrder('${escapeHtml(p.name)}')" class="px-2.5 py-1 bg-brand-red/10 text-brand-red font-semibold rounded-lg hover:bg-brand-red hover:text-white transition">
+                                    + ထည့်မည်
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // --- ADMIN TABLE UI RENDERING ---
+        function renderAdminTable() {
+            const tbody = document.getElementById('adminTableBody');
+            const emptyState = document.getElementById('adminEmptyState');
+
+            if (products.length === 0) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                updateSummaryCounters();
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            tbody.innerHTML = products.map(p => {
+                const hasImg = p.imageUrl && p.imageUrl.trim() !== '';
+                return `
+                    <tr class="hover:bg-stone-50 transition">
+                        <td class="py-2.5 px-4">
+                            <div class="w-10 h-10 rounded-lg bg-stone-100 border border-stone-200 overflow-hidden flex items-center justify-center text-stone-400 text-xs">
+                                ${hasImg ? `<img src="${p.imageUrl}" class="w-full h-full object-cover">` : `<i class="fa-solid fa-image"></i>`}
+                            </div>
+                        </td>
+                        <td class="py-2.5 px-4 font-semibold text-stone-900">${escapeHtml(p.name)}</td>
+                        <td class="py-2.5 px-4 text-stone-600"><span class="bg-stone-100 border border-stone-200 px-2 py-0.5 rounded-md text-xs">${p.category}</span></td>
+                        <td class="py-2.5 px-4 font-bold text-stone-800">${Number(p.price).toLocaleString()} MMK</td>
+                        <td class="py-2.5 px-4">
+                            <span class="${p.stock == 0 ? 'text-red-600 font-bold' : 'text-stone-700'}">${p.stock}</span>
+                        </td>
+                        <td class="py-2.5 px-4 text-right space-x-2">
+                            <button onclick="editProduct('${p.id}')" class="px-2.5 py-1 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-lg transition font-medium">
+                                <i class="fa-solid fa-pen-to-square"></i> ပြင်မည်
+                            </button>
+                            <button onclick="deleteProduct('${p.id}')" class="px-2.5 py-1 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg transition font-medium">
+                                <i class="fa-solid fa-trash"></i> ဖျက်မည်
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            updateSummaryCounters();
+        }
+
+        function updateSummaryCounters() {
+            document.getElementById('totalItemsCount').innerText = products.length;
+            const outOfStock = products.filter(p => Number(p.stock) <= 0).length;
+            document.getElementById('outOfStockCount').innerText = outOfStock;
+        }
+
+        // --- PRODUCT MODAL & FORM HANDLERS ---
+        function openProductModal(isEdit = false) {
+            document.getElementById('productForm').reset();
+            document.getElementById('editProductId').value = '';
+            document.getElementById('imagePreviewContainer').classList.add('hidden');
+            currentUploadedBase64 = '';
+            
+            document.getElementById('modalTitle').innerText = isEdit ? 'ပစ္စည်းအချက်အလက် ပြင်ဆင်ရန်' : 'ပစ္စည်းအသစ် ထည့်ရန်';
+            document.getElementById('productModal').classList.remove('hidden');
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').classList.add('hidden');
+        }
+
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    currentUploadedBase64 = e.target.result;
+                    document.getElementById('imagePreview').src = currentUploadedBase64;
+                    document.getElementById('imagePreviewContainer').classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function handleProductSubmit(e) {
+            e.preventDefault();
+
+            const id = document.getElementById('editProductId').value;
+            const name = document.getElementById('inputName').value.trim();
+            const category = document.getElementById('inputCategory').value;
+            const price = Number(document.getElementById('inputPrice').value);
+            const stock = Number(document.getElementById('inputStock').value);
+            const urlImg = document.getElementById('inputImageUrl').value.trim();
+
+            const finalImage = currentUploadedBase64 || urlImg || '';
+
+            if (id) {
+                // UPDATE
+                products = products.map(p => p.id === id ? { ...p, name, category, price, stock, imageUrl: finalImage } : p);
+                showToast('ပစ္စည်းအချက်အလက်များ ပြင်ဆင်ပြီးပါပြီ');
+            } else {
+                // CREATE
+                const newProduct = {
+                    id: Date.now().toString(),
+                    name,
+                    category,
+                    price,
+                    stock,
+                    imageUrl: finalImage
+                };
+                products.unshift(newProduct);
+                showToast('ပစ္စည်းအသစ် ထည့်သွင်းပြီးပါပြီ');
+            }
+
+            saveProductsToStorage();
+            closeProductModal();
+            renderAdminTable();
+            renderCatalog();
+        }
+
+        function editProduct(id) {
+            const p = products.find(prod => prod.id === id);
+            if (!p) return;
+
+            openProductModal(true);
+            document.getElementById('editProductId').value = p.id;
+            document.getElementById('inputName').value = p.name;
+            document.getElementById('inputCategory').value = p.category;
+            document.getElementById('inputPrice').value = p.price;
+            document.getElementById('inputStock').value = p.stock;
+
+            if (p.imageUrl) {
+                if (p.imageUrl.startsWith('data:image')) {
+                    currentUploadedBase64 = p.imageUrl;
+                    document.getElementById('imagePreview').src = p.imageUrl;
+                    document.getElementById('imagePreviewContainer').classList.remove('hidden');
+                } else {
+                    document.getElementById('inputImageUrl').value = p.imageUrl;
+                }
+            }
+        }
+
+        function deleteProduct(id) {
+            if (confirm('ဤပစ္စည်းကို စာရင်းထဲမှ အပြီးဖျက်ရန် သေချာပါသလား?')) {
+                products = products.filter(p => p.id !== id);
+                saveProductsToStorage();
+                renderAdminTable();
+                renderCatalog();
+                showToast('ပစ္စည်းဖျက်ပစ်ပြီးပါပြီ', 'fa-circle-xmark text-red-500');
+            }
+        }
+
+        function clearAllData() {
+            if (confirm('သတိပေးချက်: ပစ္စည်းစာရင်း အားလုံးကို လုံးဝ ဖျက်ပစ်မည်မှာ သေချာပါသလား?')) {
+                products = [];
+                saveProductsToStorage();
+                renderAdminTable();
+                renderCatalog();
+                showToast('စာရင်းများ အားလုံးရှင်းလင်းပြီးပါပြီ');
+            }
+        }
+
+        // --- BACKUP (IMPORT / EXPORT) ---
+        function exportBackupData() {
+            const jsonStr = JSON.stringify(products, null, 2);
+            const blob = new Blob([jsonStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `ArigatoJapanCollection_Backup_${new Date().toISOString().slice(0,10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Backup File ဒေါင်းလုဒ်ဆွဲပြီးပါပြီ');
+        }
+
+        function importBackupData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (Array.isArray(imported)) {
+                        products = imported;
+                        saveProductsToStorage();
+                        renderAdminTable();
+                        renderCatalog();
+                        showToast('Backup Data များ ပြန်လည်သွင်းယူပြီးပါပြီ');
+                    } else {
+                        alert('မှားယွင်းသော Backup File ပုံစံဖြစ်နေပါသည်။');
+                    }
+                } catch (err) {
+                    alert('File ဖတ်ရှု၍ မရပါ။ JSON File သာ သုံးပေးပါ။');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // --- UTILS & TOAST ---
+        function quickOrder(itemName) {
+            showToast(`'${itemName}' ကို ခြင်းထဲထည့်ပြီးပါပြီ`);
+        }
+
+        function showToast(msg, iconClass = 'fa-circle-check text-green-400') {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+
+            toastMsg.innerText = msg;
+            toastIcon.className = `fa-solid ${iconClass} text-lg`;
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/[&<>"']/g, function(m) {
+                return {
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#039;'
+                }[m];
+            });
+        }
+    </script>
+</body>
+</html>
