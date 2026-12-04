@@ -104,12 +104,12 @@
             <div class="bg-gradient-to-br from-brand-primary via-blue-600 to-indigo-700 text-white rounded-3xl p-4 shadow-sm relative overflow-hidden">
                 <div class="relative z-10 flex items-center justify-between gap-2">
                     <div class="space-y-1">
-                        <div class="flex items-center gap-1.5">
+                        <div class="flex items-center gap-1.5 flex-wrap">
                             <span class="inline-block bg-white/20 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">All-in-One Marketplace</span>
                             <span class="inline-block bg-amber-400/90 text-slate-950 text-[10px] font-bold px-2 py-0.5 rounded-full">Seller Fee 2%</span>
                         </div>
                         <h2 class="text-base font-bold leading-snug">ပစ္စည်းမျိုးစုံ ရောင်းဝယ်ရာ</h2>
-                        <p class="text-[11px] text-blue-100">ဖုန်း၊ ဖုန်းအပိုပစ္စည်း၊ ကားနှင့် အထွေထွေပစ္စည်းစုံ</p>
+                        <p class="text-[11px] text-blue-100">ရန်ကုန်ပို့ဆောင်ခ 4,000 - 6,000 MMK · ပစ္စည်းစုံလင်</p>
                     </div>
                     <button onclick="openSellerModal()" class="px-3 py-2 bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold text-[11px] rounded-2xl flex-shrink-0 transition shadow-xs">
                         ပစ္စည်းတင်ရောင်းမည်
@@ -142,7 +142,7 @@
             <div class="flex items-center justify-between bg-white p-3.5 rounded-3xl border border-slate-200/80 shadow-2xs">
                 <div>
                     <h2 class="text-sm font-bold text-slate-900">အမှာစာ စာရင်းများ</h2>
-                    <p class="text-[10px] text-slate-400">Google Sheet မှ အမှာစာများ (Platform 2% Commission)</p>
+                    <p class="text-[10px] text-slate-400">Google Sheet မှ အမှာစာများ (Delivery + 2% Fee)</p>
                 </div>
                 <button id="ajcRefreshOrdersBtn" type="button" onclick="loadOrders()" class="px-3.5 py-2 bg-brand-primary hover:bg-blue-700 text-white text-xs font-bold rounded-2xl transition">
                     <i class="fa-solid fa-rotate mr-1"></i> ပြန်ဆွဲမည်
@@ -157,7 +157,7 @@
                 <div class="flex items-center justify-between gap-2">
                     <div>
                         <h2 class="text-sm font-bold text-slate-900">Marketplace Admin</h2>
-                        <p class="text-[11px] text-slate-500">ရောင်းသူပစ္စည်းများနှင့် 2% ကော်မရှင် စီမံခြင်း</p>
+                        <p class="text-[11px] text-slate-500">ရောင်းသူပစ္စည်းများ၊ ပို့ဆောင်ခနှင့် 2% ကော်မရှင်</p>
                     </div>
                     <div class="flex items-center gap-1.5">
                         <button onclick="goToCustomerView()" class="px-2.5 py-2 bg-blue-50 hover:bg-blue-100 text-brand-primary text-xs font-bold rounded-2xl transition">
@@ -252,7 +252,7 @@
                     <span id="cartBadgeCount" class="absolute -top-1.5 -right-1.5 bg-brand-danger text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
                 </div>
                 <div>
-                    <span class="text-[10px] text-slate-400 block">စုစုပေါင်း</span>
+                    <span class="text-[10px] text-slate-400 block">ပစ္စည်းဖိုး စုစုပေါင်း</span>
                     <span id="cartTotalSum" class="text-xs font-bold">0 MMK</span>
                 </div>
             </div>
@@ -382,7 +382,15 @@
             <div id="checkoutCartItems" class="space-y-2 max-h-40 overflow-y-auto pr-1"></div>
 
             <div class="bg-slate-50 p-2.5 rounded-2xl space-y-1 text-xs border border-slate-100">
-                <div class="flex items-center justify-between font-bold">
+                <div class="flex items-center justify-between text-slate-600">
+                    <span>ပစ္စည်းဖိုး:</span>
+                    <span id="checkoutSubtotalText" class="font-semibold">0 MMK</span>
+                </div>
+                <div class="flex items-center justify-between text-slate-600">
+                    <span>ရန်ကုန် ပို့ဆောင်ခ:</span>
+                    <span id="checkoutDeliveryText" class="font-semibold text-brand-primary">4,000 MMK</span>
+                </div>
+                <div class="flex items-center justify-between font-bold pt-1 border-t border-slate-200/70">
                     <span>ကျသင့်ငွေ စုစုပေါင်း:</span>
                     <span id="checkoutTotalText" class="text-brand-danger text-sm font-extrabold">0 MMK</span>
                 </div>
@@ -404,6 +412,14 @@
                 <div>
                     <label class="block font-semibold text-slate-700 mb-1">ပို့ဆောင်ရမည့် လိပ်စာ *</label>
                     <input type="text" id="custAddress" required placeholder="မြို့နယ် / လမ်းအမည်" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary">
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">ရန်ကုန် ပို့ဆောင်ခ နှုန်းထား (4,000 - 6,000 MMK) *</label>
+                    <select id="custDeliveryZone" onchange="renderCheckoutItems()" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-brand-primary">
+                        <option value="4000">ရန်ကုန်မြို့တွင်း (Standard) - 4,000 MMK</option>
+                        <option value="5000">ရန်ကုန်မြို့တွင်း (Express / အလေးချိန်) - 5,000 MMK</option>
+                        <option value="6000">ရန်ကုန်မြို့ပြင် / ဝေးသောမြို့နယ် - 6,000 MMK</option>
+                    </select>
                 </div>
                 <div>
                     <label class="block font-semibold text-slate-700 mb-1">ငွေချေစနစ် *</label>
@@ -480,7 +496,7 @@
     </div>
 
     <script>
-        const STORAGE_KEY = 'ArigatoJapanCollection_Market_V3';
+        const STORAGE_KEY = 'ArigatoJapanCollection_Market_V4';
         const PLATFORM_COMMISSION_RATE = 0.02; // 2%
         const ADMIN_PASSWORD = 'admin@nyeinchan2026@agjp';
         const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/145niHhn58VKekaje-q8ykIYQ6SbP62ezuNt7aI8UHUM/export?format=csv&sheet=Sheet1';
@@ -525,11 +541,23 @@
             renderAdminTable();
             renderNotis();
             loadOrders();
-            pushNoti('Marketplace အဆင်သင့်ပါပြီ', 'ရောင်းသူများ ပစ္စည်းတင်နိုင်ပြီး 2% Commission စနစ် ပါဝင်ပါသည်။');
+            pushNoti('Marketplace အဆင်သင့်ပါပြီ', 'ရန်ကုန်ပို့ဆောင်ခ 4,000-6,000 MMK နှင့် 2% Commission စနစ် ပါဝင်ပါသည်။');
         };
 
         function calculateCommission2Percent(amount) {
             return Math.round((Number(amount) || 0) * PLATFORM_COMMISSION_RATE);
+        }
+
+        function getSelectedDeliveryFee() {
+            const el = document.getElementById('custDeliveryZone');
+            const val = el ? Number(el.value) : 4000;
+            if (![4000, 5000, 6000].includes(val)) return 4000;
+            return val;
+        }
+
+        function getSelectedDeliveryLabel() {
+            const el = document.getElementById('custDeliveryZone');
+            return el && el.options[el.selectedIndex] ? el.options[el.selectedIndex].text : 'ရန်ကုန်မြို့တွင်း (4,000 MMK)';
         }
 
         function toggleCustomCategory(mode) {
@@ -647,26 +675,26 @@
         function updateCartUI() {
             const bar = document.getElementById('floatingCartBar');
             const totalCount = Object.values(cart).reduce((a, b) => a + b, 0);
-            let totalPrice = 0;
+            let subtotal = 0;
             for (const [id, qty] of Object.entries(cart)) {
                 const p = products.find(prod => prod.id === id);
-                if (p) totalPrice += p.price * qty;
+                if (p) subtotal += p.price * qty;
             }
             if (totalCount > 0) {
                 bar.classList.remove('hidden');
                 document.getElementById('cartBadgeCount').innerText = totalCount;
-                document.getElementById('cartTotalSum').innerText = `${totalPrice.toLocaleString()} MMK`;
+                document.getElementById('cartTotalSum').innerText = `${subtotal.toLocaleString()} MMK`;
             } else { bar.classList.add('hidden'); }
         }
         function openCheckoutModal() { renderCheckoutItems(); document.getElementById('checkoutModal').classList.remove('hidden'); }
         function closeCheckoutModal() { document.getElementById('checkoutModal').classList.add('hidden'); }
         function renderCheckoutItems() {
             const container = document.getElementById('checkoutCartItems');
-            let totalPrice = 0;
+            let subtotal = 0;
             const items = Object.entries(cart).map(([id, qty]) => {
                 const p = products.find(prod => prod.id === id);
                 if (!p) return '';
-                const sub = p.price * qty; totalPrice += sub;
+                const sub = p.price * qty; subtotal += sub;
                 return `
                     <div class="flex items-center justify-between bg-slate-50 p-2 rounded-xl text-xs">
                         <div class="min-w-0 flex-1 pr-2">
@@ -685,9 +713,15 @@
                     </div>
                 `;
             }).join('');
-            const commission2 = calculateCommission2Percent(totalPrice);
+
+            const deliveryFee = subtotal > 0 ? getSelectedDeliveryFee() : 0;
+            const grandTotal = subtotal + deliveryFee;
+            const commission2 = calculateCommission2Percent(subtotal);
+
             container.innerHTML = items || '<p class="text-slate-400 text-center py-4">ခြင်းတောင်းထဲ ပစ္စည်းမရှိပါ။</p>';
-            document.getElementById('checkoutTotalText').innerText = `${totalPrice.toLocaleString()} MMK`;
+            document.getElementById('checkoutSubtotalText').innerText = `${subtotal.toLocaleString()} MMK`;
+            document.getElementById('checkoutDeliveryText').innerText = `${deliveryFee.toLocaleString()} MMK`;
+            document.getElementById('checkoutTotalText').innerText = `${grandTotal.toLocaleString()} MMK`;
             document.getElementById('checkoutCommissionText').innerText = `${commission2.toLocaleString()} MMK`;
         }
 
@@ -709,19 +743,26 @@
                 return p ? (p.seller || 'Official') : '';
             }).filter(Boolean))].join(', ');
 
-            let totalPrice = 0;
+            let subtotal = 0;
             for (const [id, qty] of Object.entries(cart)) {
                 const p = products.find(prod => prod.id === id);
-                if (p) totalPrice += p.price * qty;
+                if (p) subtotal += p.price * qty;
             }
 
-            const platformFee2Percent = calculateCommission2Percent(totalPrice);
+            const deliveryFee = subtotal > 0 ? getSelectedDeliveryFee() : 0;
+            const deliveryZone = getSelectedDeliveryLabel();
+            const totalPrice = subtotal + deliveryFee;
+            const platformFee2Percent = calculateCommission2Percent(subtotal);
             const ordercode = 'AJC-' + Math.floor(100000 + Math.random() * 900000);
+
             const payload = {
                 ordercode,
                 customerName: name,
                 phone,
                 address,
+                deliveryZone,
+                deliveryFee,
+                subtotal,
                 payment,
                 items: itemSummary,
                 sellers: sellersList,
@@ -733,7 +774,7 @@
             btn.disabled = true; btn.innerText = 'မှာယူနေပါသည်...';
             try {
                 await fetch(ORDERS_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-                pushNoti('Order တင်ပြီးပါပြီ', `Order ID: ${ordercode} (2% Fee: ${platformFee2Percent.toLocaleString()} MMK)`);
+                pushNoti('Order တင်ပြီးပါပြီ', `Order ID: ${ordercode} (ပို့ဆောင်ခ ${deliveryFee.toLocaleString()} MMK)`);
                 cart = {}; updateCartUI(); closeCheckoutModal(); switchTab('orders');
             } catch (err) { alert('Order တင်ရခက်ခဲနေပါသည်။'); }
             finally { btn.disabled = false; btn.innerText = 'မှာယူမည် အတည်ပြုပါ'; }
@@ -971,7 +1012,9 @@
                 if (!orders.length) { listEl.innerHTML = '<div class="py-6 text-center text-slate-400 bg-white rounded-3xl border border-dashed border-slate-200">အမှာစာ မရှိသေးပါ။</div>'; return; }
                 listEl.innerHTML = orders.map(o => {
                     const totalVal = Number(o.total || 0);
-                    const fee2 = Number(o.platformFee2Percent || calculateCommission2Percent(totalVal));
+                    const deliveryVal = Number(o.deliveryFee || 0);
+                    const baseVal = o.subtotal !== undefined ? Number(o.subtotal || 0) : Math.max(0, totalVal - deliveryVal);
+                    const fee2 = Number(o.platformFee2Percent || calculateCommission2Percent(baseVal));
                     return `
                     <div class="border border-slate-200/80 rounded-3xl p-3.5 bg-white shadow-2xs space-y-1">
                         <div class="flex items-center justify-between border-b border-slate-100 pb-1.5 mb-1.5">
@@ -980,6 +1023,7 @@
                         </div>
                         <div>ဝယ်သူ: <strong class="text-slate-900">${escapeHtml(o.customerName || '-')}</strong> | ဖုန်း: ${escapeHtml(o.phone || '-')}</div>
                         <div class="text-slate-500">လိပ်စာ: ${escapeHtml(o.address || '-')}</div>
+                        ${deliveryVal > 0 ? `<div class="text-brand-primary font-semibold">ပို့ဆောင်ခ: ${deliveryVal.toLocaleString()} MMK ${o.deliveryZone ? `(${escapeHtml(o.deliveryZone)})` : ''}</div>` : ''}
                         <div class="text-slate-500">ငွေချေမှု: <span class="text-slate-700 font-semibold">${escapeHtml(o.payment || '-')}</span></div>
                         ${o.agentRef && o.agentRef !== '-' ? `<div class="text-amber-700 font-semibold">Agent ကိုယ်စားလှယ်: ${escapeHtml(o.agentRef)}</div>` : ''}
                         <div class="pt-1">ပစ္စည်း: <strong class="text-slate-800">${escapeHtml(o.items || '-')}</strong></div>
