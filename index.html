@@ -148,10 +148,13 @@
                         <p class="text-[11px] text-slate-500">ပစ္စည်းထည့်/ပြင်/ဖျက်နှင့် Sheet Sync</p>
                     </div>
                     <div class="flex items-center gap-1.5">
+                        <button onclick="goToCustomerView()" class="px-2.5 py-2 bg-blue-50 hover:bg-blue-100 text-brand-primary text-xs font-bold rounded-2xl transition">
+                            <i class="fa-solid fa-store mr-1"></i> ဝယ်သူ View
+                        </button>
                         <button onclick="lockAdminSession()" title="Lock Admin" class="px-2.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-2xl transition">
                             <i class="fa-solid fa-lock"></i>
                         </button>
-                        <button onclick="openProductModal()" class="px-3.5 py-2 bg-brand-primary hover:bg-blue-700 text-white text-xs font-bold rounded-2xl transition">
+                        <button onclick="openProductModal()" class="px-3 py-2 bg-brand-primary hover:bg-blue-700 text-white text-xs font-bold rounded-2xl transition">
                             <i class="fa-solid fa-plus mr-1"></i> ပစ္စည်းသစ်
                         </button>
                     </div>
@@ -473,6 +476,11 @@
             } else {
                 document.getElementById('adminPinError').classList.remove('hidden');
             }
+        }
+
+        function goToCustomerView() {
+            switchTab('catalog');
+            showToast('ဝယ်သူ View သို့ ပြောင်းလိုက်ပါပြီ');
         }
 
         function lockAdminSession() {
