@@ -39,10 +39,9 @@
     <header class="bg-white/95 backdrop-blur sticky top-0 z-30 border-b border-slate-200/80 px-4 py-3">
         <div class="max-w-md mx-auto flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0 cursor-pointer" onclick="switchTab('catalog')">
-                <div id="headerLogoContainer" class="w-10 h-10 bg-white text-slate-900 rounded-full flex items-center justify-center font-bold text-xs shadow-xs overflow-hidden border border-slate-200 flex-shrink-0">
-                    <span id="headerLogoFallback" class="hidden w-full h-full items-center justify-center bg-brand-primary text-white font-extrabold">AJ</span>
-                    <img id="headerLogoImg" src="logo.jpg" alt="Arigato Japan Collection Logo" class="w-full h-full object-cover"
-                         onerror="this.classList.add('hidden'); document.getElementById('headerLogoFallback').classList.remove('hidden'); document.getElementById('headerLogoFallback').classList.add('flex');">
+                <div id="headerLogoContainer" class="w-10 h-10 bg-gradient-to-br from-brand-primary to-indigo-700 text-white rounded-2xl flex items-center justify-center font-bold text-xs shadow-xs overflow-hidden border border-slate-100 flex-shrink-0">
+                    <span id="headerLogoFallback" class="w-full h-full flex items-center justify-center font-extrabold tracking-tight">AJ</span>
+                    <img id="headerLogoImg" src="" alt="Shop Logo" class="w-full h-full object-cover hidden">
                 </div>
                 <div class="min-w-0">
                     <p class="text-[10px] font-semibold text-brand-primary tracking-wide">
@@ -166,10 +165,9 @@
             <!-- Logo Box -->
             <div class="bg-white p-3.5 rounded-3xl border border-slate-200/80 shadow-2xs flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
-                    <div id="adminLogoPreviewBox" class="w-10 h-10 bg-slate-100 border border-slate-200 rounded-full flex items-center justify-center overflow-hidden flex-shrink-0">
-                        <span id="adminLogoFallback" class="hidden w-full h-full items-center justify-center bg-brand-primary text-white text-xs font-extrabold">AJ</span>
-                        <img id="adminLogoImg" src="logo.jpg" alt="Logo Preview" class="w-full h-full object-cover"
-                             onerror="this.classList.add('hidden'); document.getElementById('adminLogoFallback').classList.remove('hidden'); document.getElementById('adminLogoFallback').classList.add('flex');">
+                    <div id="adminLogoPreviewBox" class="w-10 h-10 bg-slate-100 border border-slate-200 rounded-2xl flex items-center justify-center overflow-hidden flex-shrink-0">
+                        <span id="adminLogoFallback" class="text-xs font-extrabold text-brand-primary">AJ</span>
+                        <img id="adminLogoImg" src="" alt="Logo Preview" class="w-full h-full object-cover hidden">
                     </div>
                     <div>
                         <h3 class="text-xs font-bold text-slate-900">ဆိုင် Logo</h3>
@@ -368,7 +366,6 @@
     <script>
         const STORAGE_KEY = 'ArigatoJapanCollection_Products_V1';
         const LOGO_STORAGE_KEY = 'ArigatoJapanCollection_Logo_V1';
-        const DEFAULT_LOGO_URL = 'logo.jpg';
         const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/145niHhn58VKekaje-q8ykIYQ6SbP62ezuNt7aI8UHUM/export?format=csv&sheet=Sheet1';
         const ORDERS_URL = 'https://script.google.com/macros/s/AKfycbw4LY_sKFfEBy05ixryeRZ7M4tIYkQqmq8RxsTZ39-NE5lG_Nv5ewQRp2SWAwNgtTIPOQ/exec';
         const DEFAULT_CATEGORIES = ['အားလုံး', 'လူသုံးကုန်', 'ကလေးကစားစရာ', 'ဂျပန်အိုးခွက်ပန်ကန်'];
@@ -644,17 +641,13 @@
         function updateLogoUI(logoBase64) {
             const hImg = document.getElementById('headerLogoImg'), hFb = document.getElementById('headerLogoFallback');
             const aImg = document.getElementById('adminLogoImg'), aFb = document.getElementById('adminLogoFallback');
-            const srcToUse = logoBase64 || DEFAULT_LOGO_URL;
-
-            hFb.classList.add('hidden');
-            hFb.classList.remove('flex');
-            hImg.src = srcToUse;
-            hImg.classList.remove('hidden');
-
-            aFb.classList.add('hidden');
-            aFb.classList.remove('flex');
-            aImg.src = srcToUse;
-            aImg.classList.remove('hidden');
+            if (logoBase64) {
+                hImg.src = logoBase64; hImg.classList.remove('hidden'); hFb.classList.add('hidden');
+                aImg.src = logoBase64; aImg.classList.remove('hidden'); aFb.classList.add('hidden');
+            } else {
+                hImg.src = ''; hImg.classList.add('hidden'); hFb.classList.remove('hidden');
+                aImg.src = ''; aImg.classList.add('hidden'); aFb.classList.remove('hidden');
+            }
         }
 
         // --- STORAGE ---
