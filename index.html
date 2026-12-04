@@ -42,7 +42,7 @@
         <div class="bg-white rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl border border-slate-100">
             <div class="bg-gradient-to-br from-brand-primary via-blue-600 to-indigo-700 text-white p-5 relative">
                 <div class="flex items-center justify-between gap-2 mb-4">
-                    <span class="text-[10px] font-bold bg-white/20 px-2.5 py-0.5 rounded-full">
+                    <span id="welcomeLocationBadge" class="text-[10px] font-bold bg-white/20 px-2.5 py-0.5 rounded-full">
                         <i class="fa-solid fa-location-dot mr-1"></i>ရန်ကုန် · 09-690331581
                     </span>
                     <button type="button" onclick="skipWelcomeScreen()" class="px-3 py-1 bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold rounded-full transition">
@@ -57,9 +57,9 @@
                              onerror="this.classList.add('hidden'); document.getElementById('welcomeLogoFallback').classList.remove('hidden'); document.getElementById('welcomeLogoFallback').classList.add('flex');">
                     </div>
                     <div>
-                        <p class="text-[10px] text-blue-100 font-semibold">ကြိုဆိုပါသည်</p>
+                        <p id="welcomeGreetingText" class="text-[10px] text-blue-100 font-semibold">ကြိုဆိုပါသည်</p>
                         <h2 class="text-base font-bold leading-snug">ArigatoJapanCollection</h2>
-                        <p class="text-[11px] text-blue-100">ကိုယ်ပိုင်စတော့၊ ရောင်းသူပစ္စည်းနှင့် KPay ဝန်ဆောင်မှု</p>
+                        <p id="welcomeSubtitleText" class="text-[11px] text-blue-100">ကိုယ်ပိုင်စတော့၊ ရောင်းသူပစ္စည်းနှင့် KPay ဝန်ဆောင်မှု</p>
                     </div>
                 </div>
             </div>
@@ -68,24 +68,24 @@
                 <div class="grid grid-cols-3 gap-2 text-center">
                     <div class="bg-slate-50 border border-slate-100 rounded-2xl p-2">
                         <i class="fa-solid fa-truck-fast text-brand-primary text-sm mb-1 block"></i>
-                        <span class="text-[10px] font-bold text-slate-700 block">ရန်ကုန်ပို့ဆောင်ခ</span>
+                        <span id="featDeliveryTitle" class="text-[10px] font-bold text-slate-700 block">ရန်ကုန်ပို့ဆောင်ခ</span>
                         <span class="text-[9px] text-slate-500">4,000 - 6,000</span>
                     </div>
                     <div class="bg-slate-50 border border-slate-100 rounded-2xl p-2">
                         <i class="fa-solid fa-wallet text-emerald-600 text-sm mb-1 block"></i>
                         <span class="text-[10px] font-bold text-slate-700 block">KPay Slip</span>
-                        <span class="text-[9px] text-slate-500">လွယ်ကူစွာ ပို့နိုင်</span>
+                        <span id="featKpaySub" class="text-[9px] text-slate-500">လွယ်ကူစွာ ပို့နိုင်</span>
                     </div>
                     <div class="bg-slate-50 border border-slate-100 rounded-2xl p-2">
                         <i class="fa-solid fa-store text-amber-500 text-sm mb-1 block"></i>
-                        <span class="text-[10px] font-bold text-slate-700 block">ရောင်း/ဝယ်</span>
-                        <span class="text-[9px] text-slate-500">စုံလင်သော ပစ္စည်း</span>
+                        <span id="featMarketTitle" class="text-[10px] font-bold text-slate-700 block">ရောင်း/ဝယ်</span>
+                        <span id="featMarketSub" class="text-[9px] text-slate-500">စုံလင်သော ပစ္စည်း</span>
                     </div>
                 </div>
 
                 <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 space-y-2.5">
                     <div class="flex items-center justify-between">
-                        <span class="font-bold text-slate-800 text-[11px]">ဝယ်သူအချက်အလက် ထည့်သွင်းရန်</span>
+                        <span id="welcomeProfileLabel" class="font-bold text-slate-800 text-[11px]">ဝယ်သူအချက်အလက် ထည့်သွင်းရန်</span>
                         <span id="welcomeMethodBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-brand-primary">Guest / Quick</span>
                     </div>
 
@@ -108,10 +108,10 @@
                 </div>
 
                 <div class="space-y-2 pt-0.5">
-                    <button type="button" onclick="continueFromWelcome()" class="w-full py-2.5 bg-brand-primary hover:bg-blue-700 text-white font-bold rounded-2xl transition shadow-xs">
+                    <button type="button" onclick="continueFromWelcome()" id="welcomeStartBtn" class="w-full py-2.5 bg-brand-primary hover:bg-blue-700 text-white font-bold rounded-2xl transition shadow-xs">
                         ဈေးဝယ်စတင်မည် <i class="fa-solid fa-arrow-right ml-1 text-[11px]"></i>
                     </button>
-                    <button type="button" onclick="skipWelcomeScreen()" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-2xl transition">
+                    <button type="button" onclick="skipWelcomeScreen()" id="welcomeSkipBtn" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-2xl transition">
                         Skip — ချက်ချင်း ဝင်ရောက်မည်
                     </button>
                 </div>
@@ -119,7 +119,7 @@
         </div>
     </div>
 
-    <!-- App Header (11825 Style Brand + Actions + Search Pill) -->
+    <!-- App Header (11825 Style Brand + Actions + Language Toggle + Search Pill) -->
     <header class="bg-white/95 backdrop-blur sticky top-0 z-30 border-b border-slate-200/80 px-4 pt-2.5 pb-3">
         <div class="max-w-md mx-auto space-y-2.5">
             <div class="flex items-center justify-between gap-2">
@@ -131,14 +131,17 @@
                     </div>
                     <div class="min-w-0">
                         <h1 class="text-base font-extrabold text-slate-900 leading-none truncate tracking-tight">ArigatoJapanCollection</h1>
-                        <p class="text-[9px] font-semibold text-brand-primary mt-0.5 truncate">
+                        <p id="headerLocationSub" class="text-[9px] font-semibold text-brand-primary mt-0.5 truncate">
                             <i class="fa-solid fa-location-dot mr-0.5"></i>ရန်ကုန် · 09-690331581
                         </p>
                     </div>
                 </div>
 
-                <div class="flex items-center gap-1.5 flex-shrink-0">
-                    <button onclick="openSellerModal()" class="px-2.5 py-1 bg-amber-500 hover:bg-amber-600 text-white text-[10px] font-bold rounded-full transition">
+                <div class="flex items-center gap-1 flex-shrink-0">
+                    <button type="button" onclick="toggleAppLanguage()" id="langToggleBtn" title="Switch Language" class="px-2 py-1 bg-blue-50 hover:bg-blue-100 text-brand-primary border border-blue-200/80 text-[10px] font-extrabold rounded-full transition">
+                        EN
+                    </button>
+                    <button onclick="openSellerModal()" id="headerSellBtn" class="px-2.5 py-1 bg-amber-500 hover:bg-amber-600 text-white text-[10px] font-bold rounded-full transition">
                         <i class="fa-solid fa-plus mr-0.5"></i> ရောင်းမည်
                     </button>
                     <button onclick="syncFromGoogleSheet(true)" title="Sheet Sync" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-emerald-600 flex items-center justify-center transition">
@@ -156,7 +159,7 @@
                 <i class="fa-solid fa-magnifying-glass absolute left-3.5 text-slate-400 text-xs pointer-events-none"></i>
                 <input type="text" id="searchInput" oninput="renderCatalog()" placeholder="ဖုန်း၊ ကား၊ ပစ္စည်း သို့မဟုတ် ဆိုင်အမည် ရှာရန်..."
                        class="w-full pl-9 pr-16 py-2 bg-slate-100/90 border border-slate-200/80 rounded-full text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-primary transition">
-                <button type="button" onclick="openWelcomeScreen()" title="Welcome / Profile" class="absolute right-1.5 px-2.5 py-1 bg-slate-900 text-white text-[10px] font-bold rounded-full hover:bg-slate-800 transition">
+                <button type="button" onclick="openWelcomeScreen()" id="headerSignBtn" title="Welcome / Profile" class="absolute right-1.5 px-2.5 py-1 bg-slate-900 text-white text-[10px] font-bold rounded-full hover:bg-slate-800 transition">
                     <i class="fa-solid fa-user text-[9px] mr-0.5"></i> ဝင်ရန်
                 </button>
             </div>
@@ -166,9 +169,9 @@
     <!-- Notification Panel -->
     <div id="notiPanel" class="hidden fixed top-16 right-4 left-4 max-w-md mx-auto bg-white rounded-3xl shadow-2xl border border-slate-200 z-50 overflow-hidden">
         <div class="px-4 py-3 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-900"><i class="fa-solid fa-bell text-brand-primary mr-1.5"></i> အသိပေးချက်များ</span>
+            <span id="notiPanelTitle" class="text-xs font-bold text-slate-900"><i class="fa-solid fa-bell text-brand-primary mr-1.5"></i> အသိပေးချက်များ</span>
             <div class="flex items-center gap-2 text-[11px]">
-                <button onclick="clearNotis()" class="text-rose-600 font-semibold">ရှင်းမည်</button>
+                <button onclick="clearNotis()" id="notiClearBtn" class="text-rose-600 font-semibold">ရှင်းမည်</button>
             </div>
         </div>
         <div id="notiList" class="max-h-64 overflow-y-auto divide-y divide-slate-100 text-xs"></div>
@@ -178,7 +181,7 @@
     <!-- Agent Banner -->
     <div id="agentRefBanner" class="hidden max-w-md mx-auto w-full px-3.5 pt-2">
         <div class="bg-amber-50 border border-amber-200 text-amber-900 px-3 py-2 rounded-2xl text-[11px] flex items-center justify-between">
-            <span><i class="fa-solid fa-user-check text-amber-600 mr-1.5"></i> ကိုယ်စားလှယ်: <strong id="agentRefNameDisplay">-</strong> ရဲ့ Link မှတစ်ဆင့် ဝင်ရောက်ထားပါသည်။</span>
+            <span><i class="fa-solid fa-user-check text-amber-600 mr-1.5"></i> <span id="agentRefPrefix">ကိုယ်စားလှယ်:</span> <strong id="agentRefNameDisplay">-</strong></span>
         </div>
     </div>
 
@@ -192,11 +195,11 @@
                 <div class="space-y-0.5">
                     <div class="flex items-center gap-1.5 flex-wrap">
                         <span class="bg-amber-300 text-slate-950 text-[9px] font-extrabold px-2 py-0.5 rounded-full uppercase">Featured Deals</span>
-                        <span class="text-[10px] font-semibold text-blue-100">ရန်ကုန် ပို့ဆောင်ခ 4,000 - 6,000 MMK</span>
+                        <span id="bannerDeliveryText" class="text-[10px] font-semibold text-blue-100">ရန်ကုန် ပို့ဆောင်ခ 4,000 - 6,000 MMK</span>
                     </div>
-                    <h2 class="text-sm font-extrabold leading-snug">ပစ္စည်းမျိုးစုံ ဈေးဝယ်စင်တာ · KPay Slip</h2>
+                    <h2 id="bannerMainTitle" class="text-sm font-extrabold leading-snug">ပစ္စည်းမျိုးစုံ ဈေးဝယ်စင်တာ · KPay Slip</h2>
                 </div>
-                <button onclick="openSellerModal()" class="px-3 py-1.5 bg-white text-slate-900 hover:bg-amber-50 font-extrabold text-[10px] rounded-xl flex-shrink-0 transition shadow-2xs">
+                <button onclick="openSellerModal()" id="bannerActionBtn" class="px-3 py-1.5 bg-white text-slate-900 hover:bg-amber-50 font-extrabold text-[10px] rounded-xl flex-shrink-0 transition shadow-2xs">
                     တင်ရန်
                 </button>
             </div>
@@ -205,10 +208,10 @@
             <div class="bg-gradient-to-b from-rose-500 to-red-600 rounded-2xl p-2.5 shadow-2xs space-y-2">
                 <div class="flex items-center justify-between px-1 text-white">
                     <div class="flex items-center gap-1.5">
-                        <span class="text-xs font-extrabold tracking-tight">အထူးရွေးချယ်စရာ ပစ္စည်းများ</span>
+                        <span id="dealsSectionTitle" class="text-xs font-extrabold tracking-tight">အထူးရွေးချယ်စရာ ပစ္စည်းများ</span>
                         <span class="bg-white/20 text-[9px] font-bold px-2 py-0.5 rounded-full">Top Picks</span>
                     </div>
-                    <span id="featuredCountBadge" class="text-[10px] font-semibold text-rose-100">0 items</span>
+                    <span id="featuredCountBadge" class="text-[10px] font-semibold text-rose-100">0 deals</span>
                 </div>
                 <div id="featuredDealsRow" class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
             </div>
@@ -216,7 +219,7 @@
             <!-- Icon Category Strip (11825 Style) -->
             <div class="bg-white rounded-2xl p-2.5 border border-slate-200/70 shadow-2xs">
                 <div class="flex items-center justify-between px-1 mb-2">
-                    <h3 class="text-xs font-bold text-slate-800">ကဏ္ဍများ</h3>
+                    <h3 id="categoriesHeading" class="text-xs font-bold text-slate-800">ကဏ္ဍများ</h3>
                     <span id="catalogCountBadge" class="text-[10px] font-semibold text-slate-500">0 items</span>
                 </div>
                 <div class="overflow-x-auto no-scrollbar">
@@ -227,15 +230,15 @@
             <!-- More To Love / 2-Column Product Grid (11825 Style) -->
             <div class="space-y-2">
                 <div class="flex items-center justify-between px-1">
-                    <h3 class="text-sm font-extrabold text-slate-900">ပစ္စည်းစာရင်း</h3>
-                    <span class="text-[10px] font-semibold text-slate-400">နှိပ်၍ အသေးစိတ်ကြည့်ပါ</span>
+                    <h3 id="productGridHeading" class="text-sm font-extrabold text-slate-900">ပစ္စည်းစာရင်း</h3>
+                    <span id="productGridHint" class="text-[10px] font-semibold text-slate-400">နှိပ်၍ အသေးစိတ်ကြည့်ပါ</span>
                 </div>
                 <div id="productGrid" class="grid grid-cols-2 gap-2.5"></div>
             </div>
 
             <div id="emptyCatalogState" class="hidden text-center py-12 bg-white rounded-3xl border border-dashed border-slate-200">
                 <i class="fa-solid fa-box-open text-3xl text-slate-300 mb-2 block"></i>
-                <p class="text-xs font-semibold text-slate-500">ပစ္စည်းများ မရှိသေးပါ</p>
+                <p id="emptyCatalogText" class="text-xs font-semibold text-slate-500">ပစ္စည်းများ မရှိသေးပါ</p>
             </div>
         </section>
 
@@ -243,8 +246,8 @@
         <section id="ordersSection" class="hidden space-y-3">
             <div class="flex items-center justify-between bg-white p-3.5 rounded-3xl border border-slate-200/80 shadow-2xs">
                 <div>
-                    <h2 class="text-sm font-bold text-slate-900">အမှာစာ စာရင်းများ</h2>
-                    <p class="text-[10px] text-slate-400">Google Sheet မှ အမှာစာများ (Delivery + 2% Fee)</p>
+                    <h2 id="ordersHeading" class="text-sm font-bold text-slate-900">အမှာစာ စာရင်းများ</h2>
+                    <p id="ordersSubheading" class="text-[10px] text-slate-400">Google Sheet မှ အမှာစာများ (Delivery + 2% Fee)</p>
                 </div>
                 <button id="ajcRefreshOrdersBtn" type="button" onclick="loadOrders()" class="px-3.5 py-2 bg-brand-primary hover:bg-blue-700 text-white text-xs font-bold rounded-2xl transition">
                     <i class="fa-solid fa-rotate mr-1"></i> ပြန်ဆွဲမည်
@@ -259,22 +262,22 @@
                 <div class="flex items-center justify-between gap-2">
                     <div>
                         <h2 class="text-sm font-bold text-slate-900">Marketplace Admin</h2>
-                        <p class="text-[11px] text-slate-500">ကိုယ်ပိုင်စတော့၊ ရောင်းသူပစ္စည်းနှင့် 2% ကော်မရှင်</p>
+                        <p id="adminSubtitle" class="text-[11px] text-slate-500">ကိုယ်ပိုင်စတော့၊ ရောင်းသူပစ္စည်းနှင့် 2% ကော်မရှင်</p>
                     </div>
                     <div class="flex items-center gap-1.5">
-                        <button onclick="goToCustomerView()" class="px-2.5 py-2 bg-blue-50 hover:bg-blue-100 text-brand-primary text-xs font-bold rounded-2xl transition">
+                        <button onclick="goToCustomerView()" id="adminCustomerViewBtn" class="px-2.5 py-2 bg-blue-50 hover:bg-blue-100 text-brand-primary text-xs font-bold rounded-2xl transition">
                             <i class="fa-solid fa-store mr-1"></i> ဝယ်သူ View
                         </button>
                         <button onclick="lockAdminSession()" title="Lock Admin" class="px-2.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-2xl transition">
                             <i class="fa-solid fa-lock"></i>
                         </button>
-                        <button onclick="openProductModal()" class="px-3 py-2 bg-brand-primary hover:bg-blue-700 text-white text-xs font-bold rounded-2xl transition">
+                        <button onclick="openProductModal()" id="adminNewProductBtn" class="px-3 py-2 bg-brand-primary hover:bg-blue-700 text-white text-xs font-bold rounded-2xl transition">
                             <i class="fa-solid fa-plus mr-1"></i> ပစ္စည်းသစ်
                         </button>
                     </div>
                 </div>
                 <div class="flex items-center gap-2 pt-2.5 border-t border-slate-100">
-                    <button onclick="syncFromGoogleSheet(true)" class="flex-1 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold rounded-2xl border border-emerald-200 transition">
+                    <button onclick="syncFromGoogleSheet(true)" id="adminSyncSheetBtn" class="flex-1 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold rounded-2xl border border-emerald-200 transition">
                         <i class="fa-solid fa-rotate mr-1"></i> Sheet ဆွဲမည်
                     </button>
                 </div>
@@ -283,19 +286,19 @@
             <!-- Agent Link Generator Box -->
             <div class="bg-white p-3.5 rounded-3xl border border-slate-200/80 shadow-2xs space-y-2.5">
                 <div class="flex items-center justify-between">
-                    <h3 class="text-xs font-bold text-slate-900"><i class="fa-solid fa-users text-amber-500 mr-1.5"></i> Agent / Reseller Link ထုတ်ပေးရန်</h3>
+                    <h3 id="agentBoxTitle" class="text-xs font-bold text-slate-900"><i class="fa-solid fa-users text-amber-500 mr-1.5"></i> Agent / Reseller Link ထုတ်ပေးရန်</h3>
                     <span class="text-[10px] bg-amber-100 text-amber-800 font-semibold px-2 py-0.5 rounded-full">Agent Comm 5%</span>
                 </div>
                 <div class="flex items-center gap-2">
                     <input type="text" id="agentCodeInput" placeholder="Agent အမည် (ဥပမာ- AungAung)"
                            class="flex-1 px-3 py-2 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-brand-primary">
-                    <button onclick="generateAgentLink()" class="px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs rounded-xl transition">
+                    <button onclick="generateAgentLink()" id="agentGenBtn" class="px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs rounded-xl transition">
                         <i class="fa-solid fa-link mr-1"></i> Link ယူမည်
                     </button>
                 </div>
                 <div id="generatedLinkContainer" class="hidden p-2.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between gap-2">
                     <input type="text" id="generatedLinkText" readonly class="bg-transparent border-none text-[11px] text-slate-700 w-full focus:outline-none font-mono">
-                    <button onclick="copyGeneratedLink()" class="px-2.5 py-1 bg-brand-primary text-white text-[11px] font-bold rounded-lg whitespace-nowrap">
+                    <button onclick="copyGeneratedLink()" id="agentCopyBtn" class="px-2.5 py-1 bg-brand-primary text-white text-[11px] font-bold rounded-lg whitespace-nowrap">
                         <i class="fa-solid fa-copy mr-1"></i> ကူးမည်
                     </button>
                 </div>
@@ -304,15 +307,15 @@
             <!-- Summary Chips -->
             <div class="grid grid-cols-3 gap-2">
                 <div class="bg-white p-2.5 rounded-2xl border border-slate-200/80 text-center">
-                    <span class="text-[10px] text-slate-400 block">စုစုပေါင်း ပစ္စည်း</span>
+                    <span id="statTotalItemsLabel" class="text-[10px] text-slate-400 block">စုစုပေါင်း ပစ္စည်း</span>
                     <span id="totalItemsCount" class="text-sm font-bold text-slate-900">0</span>
                 </div>
                 <div class="bg-white p-2.5 rounded-2xl border border-slate-200/80 text-center">
-                    <span class="text-[10px] text-slate-400 block">အမျိုးအစား</span>
+                    <span id="statCategoriesLabel" class="text-[10px] text-slate-400 block">အမျိုးအစား</span>
                     <span id="totalCategoriesCount" class="text-sm font-bold text-slate-900">10</span>
                 </div>
                 <div class="bg-white p-2.5 rounded-2xl border border-slate-200/80 text-center">
-                    <span class="text-[10px] text-emerald-700 font-semibold block">2% Fee ခန့်မှန်း</span>
+                    <span id="statFeeLabel" class="text-[10px] text-emerald-700 font-semibold block">2% Fee ခန့်မှန်း</span>
                     <span id="estimatedPlatformFee" class="text-xs font-extrabold text-emerald-700">0</span>
                 </div>
             </div>
@@ -320,23 +323,23 @@
             <!-- Own vs Seller Commission & Payout Breakdown -->
             <div class="bg-white p-3.5 rounded-3xl border border-slate-200/80 shadow-2xs space-y-2 text-xs">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-1.5">
-                    <h3 class="font-bold text-slate-900"><i class="fa-solid fa-scale-balanced text-brand-primary mr-1"></i> ကိုယ်ပိုင်စတော့ vs ရောင်းသူ Payout</h3>
-                    <span class="text-[10px] text-slate-400">Stock တန်ဖိုးအလိုက် ခန့်မှန်း</span>
+                    <h3 id="payoutBoxTitle" class="font-bold text-slate-900"><i class="fa-solid fa-scale-balanced text-brand-primary mr-1"></i> ကိုယ်ပိုင်စတော့ vs ရောင်းသူ Payout</h3>
+                    <span id="payoutBoxHint" class="text-[10px] text-slate-400">Stock တန်ဖိုးအလိုက် ခန့်မှန်း</span>
                 </div>
                 <div class="flex items-center justify-between text-slate-600">
-                    <span>ကိုယ်ပိုင်ပစ္စည်း (Own Stock) တန်ဖိုး:</span>
+                    <span id="ownStockLabel">ကိုယ်ပိုင်ပစ္စည်း (Own Stock) တန်ဖိုး:</span>
                     <span id="ownStockValueText" class="font-bold text-brand-primary">0 MMK</span>
                 </div>
                 <div class="flex items-center justify-between text-slate-600">
-                    <span>ရောင်းသူပစ္စည်း (Seller Item) တန်ဖိုး:</span>
+                    <span id="sellerStockLabel">ရောင်းသူပစ္စည်း (Seller Item) တန်ဖိုး:</span>
                     <span id="sellerStockValueText" class="font-bold text-amber-700">0 MMK</span>
                 </div>
                 <div class="flex items-center justify-between text-slate-600">
-                    <span>ရောင်းသူပစ္စည်းမှ 2% Platform Fee:</span>
+                    <span id="sellerFeeLabel">ရောင်းသူပစ္စည်းမှ 2% Platform Fee:</span>
                     <span id="sellerCommissionText" class="font-bold text-emerald-700">0 MMK</span>
                 </div>
                 <div class="flex items-center justify-between font-bold pt-1.5 border-t border-slate-100">
-                    <span>ရောင်းသူကို ပေးချေရမယ့်ငွေ (Net Payout):</span>
+                    <span id="sellerPayoutLabel">ရောင်းသူကို ပေးချေရမယ့်ငွေ (Net Payout):</span>
                     <span id="sellerNetPayoutText" class="text-slate-900">0 MMK</span>
                 </div>
             </div>
@@ -344,8 +347,8 @@
             <!-- Admin Table -->
             <div class="bg-white rounded-3xl border border-slate-200/80 shadow-2xs overflow-hidden">
                 <div class="p-3.5 border-b border-slate-100 flex items-center justify-between">
-                    <h3 class="font-bold text-slate-800 text-xs">ပစ္စည်းနှင့် ရောင်းသူ စာရင်း</h3>
-                    <button onclick="clearAllData()" class="text-[11px] text-rose-600 hover:text-rose-800 font-semibold">
+                    <h3 id="adminTableHeading" class="font-bold text-slate-800 text-xs">ပစ္စည်းနှင့် ရောင်းသူ စာရင်း</h3>
+                    <button onclick="clearAllData()" id="adminClearAllBtn" class="text-[11px] text-rose-600 hover:text-rose-800 font-semibold">
                         <i class="fa-solid fa-trash mr-1"></i> အကုန်ရှင်း
                     </button>
                 </div>
@@ -353,9 +356,9 @@
                     <table class="w-full text-left border-collapse text-xs">
                         <thead>
                             <tr class="bg-slate-50 text-slate-400 uppercase text-[10px] border-b border-slate-100">
-                                <th class="py-2 px-3">ပုံ</th>
-                                <th class="py-2 px-3">ပစ္စည်း / ဆိုင်</th>
-                                <th class="py-2 px-3">ဈေးနှုန်း</th>
+                                <th id="thImg" class="py-2 px-3">ပုံ</th>
+                                <th id="thItemShop" class="py-2 px-3">ပစ္စည်း / ဆိုင်</th>
+                                <th id="thPrice" class="py-2 px-3">ဈေးနှုန်း</th>
                                 <th class="py-2 px-3 text-right">Action</th>
                             </tr>
                         </thead>
@@ -378,11 +381,11 @@
                     <span id="cartBadgeCount" class="absolute -top-1.5 -right-1.5 bg-brand-danger text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
                 </div>
                 <div>
-                    <span class="text-[10px] text-slate-400 block">ပစ္စည်းဖိုး စုစုပေါင်း</span>
+                    <span id="floatingCartLabel" class="text-[10px] text-slate-400 block">ပစ္စည်းဖိုး စုစုပေါင်း</span>
                     <span id="cartTotalSum" class="text-xs font-bold">0 MMK</span>
                 </div>
             </div>
-            <button class="px-3 py-1.5 bg-brand-primary text-white text-xs font-bold rounded-xl flex items-center gap-1">
+            <button id="floatingOrderBtn" class="px-3 py-1.5 bg-brand-primary text-white text-xs font-bold rounded-xl flex items-center gap-1">
                 မှာယူမည် <i class="fa-solid fa-arrow-right text-[10px]"></i>
             </button>
         </div>
@@ -393,11 +396,11 @@
         <div class="max-w-md mx-auto px-8 flex items-center justify-between">
             <button id="navHome" onclick="switchTab('catalog')" class="flex flex-col items-center text-brand-primary font-bold text-[10px] gap-0.5">
                 <i class="fa-solid fa-house text-base"></i>
-                <span>Home</span>
+                <span id="navHomeLabel">Home</span>
             </button>
             <button id="navOrders" onclick="switchTab('orders')" class="flex flex-col items-center text-slate-400 hover:text-slate-700 text-[10px] gap-0.5">
                 <i class="fa-solid fa-receipt text-base"></i>
-                <span>Orders</span>
+                <span id="navOrdersLabel">Orders</span>
             </button>
             <button id="navAdmin" onclick="switchTab('admin')" class="flex flex-col items-center text-slate-400 hover:text-slate-700 text-[10px] gap-0.5">
                 <i class="fa-solid fa-lock text-base"></i>
@@ -432,7 +435,7 @@
             </div>
             <div class="flex items-center justify-between pt-2 border-t border-slate-100">
                 <div>
-                    <span class="text-[10px] text-slate-400 block">ဈေးနှုန်း</span>
+                    <span id="detailPriceLabel" class="text-[10px] text-slate-400 block">ဈေးနှုန်း</span>
                     <span id="detailPrice" class="text-base font-extrabold text-brand-primary"></span>
                 </div>
                 <button id="detailAddBtn" class="px-4 py-2.5 bg-brand-primary hover:bg-blue-700 text-white text-xs font-bold rounded-2xl transition">
@@ -447,20 +450,20 @@
         <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl relative space-y-3.5 max-h-[90vh] overflow-y-auto">
             <button onclick="closeSellerModal()" class="absolute right-4 top-4 text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-base"></i></button>
             <div class="border-b border-slate-100 pb-2">
-                <h3 class="text-sm font-bold text-slate-900"><i class="fa-solid fa-shop text-amber-500 mr-1"></i> ရောင်းသူ ပစ္စည်းတင်ရန်</h3>
-                <p class="text-[10px] text-slate-400">ရောင်းရသည့် ပမာဏပေါ်မှ Platform ကော်မရှင် 2% ဖြတ်ယူပါမည်</p>
+                <h3 id="sellerModalTitle" class="text-sm font-bold text-slate-900"><i class="fa-solid fa-shop text-amber-500 mr-1"></i> ရောင်းသူ ပစ္စည်းတင်ရန်</h3>
+                <p id="sellerModalSub" class="text-[10px] text-slate-400">ရောင်းရသည့် ပမာဏပေါ်မှ Platform ကော်မရှင် 2% ဖြတ်ယူပါမည်</p>
             </div>
             <form onsubmit="handleSellerProductSubmit(event)" class="space-y-3 text-xs">
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">ရောင်းသူ / ဆိုင်အမည် *</label>
+                    <label id="sellerShopLabel" class="block font-semibold text-slate-700 mb-1">ရောင်းသူ / ဆိုင်အမည် *</label>
                     <input type="text" id="sellerShopName" required placeholder="ဥပမာ - Ko Kyaw Mobile / Tokyo Auto" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary">
                 </div>
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">ပစ္စည်းအမည် *</label>
+                    <label id="sellerProdNameLabel" class="block font-semibold text-slate-700 mb-1">ပစ္စည်းအမည် *</label>
                     <input type="text" id="sellerProdName" required placeholder="ဥပမာ - iPhone Case / Toyota Wish / ဂျပန်ဓာတ်ဘူး" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary">
                 </div>
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">Catalog အမျိုးအစား *</label>
+                    <label id="sellerCatLabel" class="block font-semibold text-slate-700 mb-1">Catalog အမျိုးအစား *</label>
                     <select id="sellerProdCategory" onchange="toggleCustomCategory('seller')" required class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-brand-primary">
                         <option value="ဖုန်းနှင့် တက်ဘလက်">ဖုန်းနှင့် တက်ဘလက်</option>
                         <option value="ဖုန်းအပိုပစ္စည်းနှင့် ဆက်စပ်ပစ္စည်း">ဖုန်းအပိုပစ္စည်းနှင့် ဆက်စပ်ပစ္စည်း</option>
@@ -479,27 +482,27 @@
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="block font-semibold text-slate-700 mb-1">ဈေးနှုန်း (MMK) *</label>
+                        <label id="sellerPriceLabel" class="block font-semibold text-slate-700 mb-1">ဈေးနှုန်း (MMK) *</label>
                         <input type="number" id="sellerProdPrice" min="0" required placeholder="0" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary">
                     </div>
                     <div>
-                        <label class="block font-semibold text-slate-700 mb-1">လက်ကျန် *</label>
+                        <label id="sellerStockLabel" class="block font-semibold text-slate-700 mb-1">လက်ကျန် *</label>
                         <input type="number" id="sellerProdStock" min="1" required value="5" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary">
                     </div>
                 </div>
                 <div class="space-y-1.5">
-                    <label class="block font-semibold text-slate-700">ပစ္စည်းပုံ (Gallery / File မှ တိုက်ရိုက်ရွေးရန်)</label>
+                    <label id="sellerImgLabel" class="block font-semibold text-slate-700">ပစ္စည်းပုံ (Gallery / File မှ တိုက်ရိုက်ရွေးရန်)</label>
                     <input type="file" id="sellerProdFile" accept="image/*" onchange="handleSellerFileSelect(event)"
                            class="block w-full text-[11px] text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-[11px] file:font-bold file:bg-amber-50 file:text-amber-700 hover:file:bg-amber-100">
-                    <p class="text-[10px] text-slate-400">သို့မဟုတ် Image URL ရှိရင် ထည့်နိုင်ပါသည်:</p>
+                    <p id="sellerUrlHint" class="text-[10px] text-slate-400">သို့မဟုတ် Image URL ရှိရင် ထည့်နိုင်ပါသည်:</p>
                     <input type="url" id="sellerProdImg" oninput="handleSellerUrlInput()" placeholder="https://example.com/item.jpg (Optional)"
                            class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary">
                     <div id="sellerImagePreviewContainer" class="hidden mt-2 border border-slate-200 rounded-xl p-2 bg-slate-50 text-center relative">
-                        <button type="button" onclick="clearSellerImage()" class="text-[10px] text-rose-600 font-semibold float-right">ပုံဖျက်မည်</button>
+                        <button type="button" onclick="clearSellerImage()" class="text-[10px] text-rose-600 font-semibold float-right">Remove</button>
                         <img id="sellerImagePreview" src="" alt="Seller Preview" class="h-24 mx-auto object-contain rounded-lg clear-both">
                     </div>
                 </div>
-                <button type="submit" class="w-full py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl transition">
+                <button type="submit" id="sellerSubmitBtn" class="w-full py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl transition">
                     <i class="fa-solid fa-upload mr-1"></i> Marketplace တွင် တင်မည်
                 </button>
             </form>
@@ -514,12 +517,12 @@
                 <div class="w-10 h-10 rounded-2xl bg-brand-primary/10 text-brand-primary flex items-center justify-center mx-auto text-sm">
                     <i class="fa-solid fa-shield-halved"></i>
                 </div>
-                <h3 class="text-sm font-bold text-slate-900">Admin Password ထည့်ပါ</h3>
-                <p class="text-[11px] text-slate-400">Admin Panel ဝင်ရန် Password ရိုက်ထည့်ပါ</p>
+                <h3 id="adminPinTitle" class="text-sm font-bold text-slate-900">Admin Password ထည့်ပါ</h3>
+                <p id="adminPinSub" class="text-[11px] text-slate-400">Admin Panel ဝင်ရန် Password ရိုက်ထည့်ပါ</p>
             </div>
             <form onsubmit="verifyAdminPin(event)" class="space-y-3 text-xs">
                 <div class="relative">
-                    <input type="password" id="adminPinInput" required placeholder="Password ရိုက်ထည့်ပါ"
+                    <input type="password" id="adminPinInput" required placeholder="Password"
                            class="w-full pl-3.5 pr-10 py-2.5 border border-slate-200 rounded-xl font-semibold focus:outline-none focus:ring-2 focus:ring-brand-primary">
                     <button type="button" onclick="togglePasswordVisibility()" title="Show / Hide"
                             class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
@@ -527,7 +530,7 @@
                     </button>
                 </div>
                 <p id="adminPinError" class="hidden text-[11px] text-rose-600 text-center font-semibold">Password မှားယွင်းနေပါသည်။</p>
-                <button type="submit" class="w-full py-2.5 bg-brand-primary hover:bg-blue-700 text-white font-bold rounded-xl transition">
+                <button type="submit" id="adminPinSubmitBtn" class="w-full py-2.5 bg-brand-primary hover:bg-blue-700 text-white font-bold rounded-xl transition">
                     ဝင်ရောက်မည်
                 </button>
             </form>
@@ -538,7 +541,7 @@
     <div id="checkoutModal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-xs">
         <div class="bg-white rounded-t-3xl sm:rounded-3xl max-w-sm w-full p-5 shadow-2xl relative space-y-4 max-h-[85vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-                <h3 class="text-sm font-bold text-slate-900"><i class="fa-solid fa-bag-shopping text-brand-primary mr-1"></i> မှာယူမှု အသေးစိတ်</h3>
+                <h3 id="checkoutTitle" class="text-sm font-bold text-slate-900"><i class="fa-solid fa-bag-shopping text-brand-primary mr-1"></i> မှာယူမှု အသေးစိတ်</h3>
                 <button onclick="closeCheckoutModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-base"></i></button>
             </div>
 
@@ -546,46 +549,46 @@
 
             <div class="bg-slate-50 p-2.5 rounded-2xl space-y-1 text-xs border border-slate-100">
                 <div class="flex items-center justify-between text-slate-600">
-                    <span>ပစ္စည်းဖိုး:</span>
+                    <span id="checkoutSubLabel">ပစ္စည်းဖိုး:</span>
                     <span id="checkoutSubtotalText" class="font-semibold">0 MMK</span>
                 </div>
                 <div class="flex items-center justify-between text-slate-600">
-                    <span>ရန်ကုန် ပို့ဆောင်ခ:</span>
+                    <span id="checkoutDelivLabel">ရန်ကုန် ပို့ဆောင်ခ:</span>
                     <span id="checkoutDeliveryText" class="font-semibold text-brand-primary">4,000 MMK</span>
                 </div>
                 <div class="flex items-center justify-between font-bold pt-1 border-t border-slate-200/70">
-                    <span>ကျသင့်ငွေ စုစုပေါင်း:</span>
+                    <span id="checkoutTotalLabel">ကျသင့်ငွေ စုစုပေါင်း:</span>
                     <span id="checkoutTotalText" class="text-brand-danger text-sm font-extrabold">0 MMK</span>
                 </div>
                 <div class="flex items-center justify-between text-[11px] text-emerald-700 font-semibold">
-                    <span>Platform ကော်မရှင် (2%):</span>
+                    <span>Platform Fee (2%):</span>
                     <span id="checkoutCommissionText">0 MMK</span>
                 </div>
             </div>
 
             <form onsubmit="submitOrderToSheet(event)" class="space-y-3 text-xs pt-1">
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">ဝယ်သူအမည် *</label>
+                    <label id="custNameLabel" class="block font-semibold text-slate-700 mb-1">ဝယ်သူအမည် *</label>
                     <input type="text" id="custName" required placeholder="ဥပမာ - ဦးမောင်မောင်" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary">
                 </div>
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">ဖုန်းနံပါတ် *</label>
+                    <label id="custPhoneLabel" class="block font-semibold text-slate-700 mb-1">ဖုန်းနံပါတ် *</label>
                     <input type="tel" id="custPhone" required placeholder="09xxxxxxxxx" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary">
                 </div>
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">ပို့ဆောင်ရမည့် လိပ်စာ *</label>
+                    <label id="custAddrLabel" class="block font-semibold text-slate-700 mb-1">ပို့ဆောင်ရမည့် လိပ်စာ *</label>
                     <input type="text" id="custAddress" required placeholder="မြို့နယ် / လမ်းအမည်" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary">
                 </div>
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">ရန်ကုန် ပို့ဆောင်ခ နှုန်းထား (4,000 - 6,000 MMK) *</label>
+                    <label id="custZoneLabel" class="block font-semibold text-slate-700 mb-1">ရန်ကုန် ပို့ဆောင်ခ နှုန်းထား (4,000 - 6,000 MMK) *</label>
                     <select id="custDeliveryZone" onchange="renderCheckoutItems()" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-brand-primary">
                         <option value="4000">ရန်ကုန်မြို့တွင်း (Standard) - 4,000 MMK</option>
-                        <option value="5000">ရန်ကုန်မြို့တွင်း (Express / အလေးချိန်) - 5,000 MMK</option>
+                        <option value="5000">ရန်ကုန်မြို့တွင်း (Express) - 5,000 MMK</option>
                         <option value="6000">ရန်ကုန်မြို့ပြင် / ဝေးသောမြို့နယ် - 6,000 MMK</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">ငွေချေစနစ် *</label>
+                    <label id="custPayLabel" class="block font-semibold text-slate-700 mb-1">ငွေချေစနစ် *</label>
                     <select id="custPayment" onchange="toggleKpaySlipField()" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-brand-primary">
                         <option value="KPay အလွှဲငွေ (Slip ပို့မည်)">KPay အလွှဲငွေ (Slip ပို့မည်)</option>
                         <option value="Cash on Delivery (အိမ်ရောက်ငွေချေ)">Cash on Delivery (အိမ်ရောက်ငွေချေ)</option>
@@ -593,8 +596,8 @@
                 </div>
                 <div id="kpaySlipBox" class="space-y-1.5 bg-blue-50/60 border border-blue-100 p-2.5 rounded-2xl">
                     <div class="flex items-center justify-between">
-                        <label class="font-semibold text-slate-700">KPay ငွေလွှဲ Slip ပုံ (Optional)</label>
-                        <button type="button" onclick="clearKpaySlip()" class="text-[10px] text-rose-600 font-semibold">ဖျက်မည်</button>
+                        <label id="custSlipLabel" class="font-semibold text-slate-700">KPay ငွေလွှဲ Slip ပုံ (Optional)</label>
+                        <button type="button" onclick="clearKpaySlip()" id="custSlipClearBtn" class="text-[10px] text-rose-600 font-semibold">ဖျက်မည်</button>
                     </div>
                     <input type="file" id="custKpaySlipFile" accept="image/*" onchange="handleKpaySlipSelect(event)"
                            class="block w-full text-[11px] text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-xl file:border-0 file:text-[11px] file:font-bold file:bg-blue-100 file:text-brand-primary">
@@ -617,22 +620,22 @@
             <form id="productForm" onsubmit="handleProductSubmit(event)" class="space-y-3 text-xs">
                 <input type="hidden" id="editProductId">
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">ပစ္စည်းအမျိုးအစား (Own vs Seller) *</label>
+                    <label id="admStockTypeLabel" class="block font-semibold text-slate-700 mb-1">ပစ္စည်းအမျိုးအစား (Own vs Seller) *</label>
                     <select id="inputStockType" onchange="onAdminStockTypeChange()" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-brand-primary">
                         <option value="own">ကိုယ်ပိုင်စတော့ (Own Stock)</option>
                         <option value="seller">ရောင်းသူပစ္စည်း (Seller Item - 2% Comm)</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">ရောင်းသူ / ဆိုင်အမည်</label>
+                    <label id="admSellerLabel" class="block font-semibold text-slate-700 mb-1">ရောင်းသူ / ဆိုင်အမည်</label>
                     <input type="text" id="inputSeller" placeholder="Arigato Official" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary">
                 </div>
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">ပစ္စည်းအမည် *</label>
+                    <label id="admNameLabel" class="block font-semibold text-slate-700 mb-1">ပစ္စည်းအမည် *</label>
                     <input type="text" id="inputName" required placeholder="ဥပမာ - ဂျပန် ပန်းကန်ပြား" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary">
                 </div>
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">Catalog အမျိုးအစား *</label>
+                    <label id="admCatLabel" class="block font-semibold text-slate-700 mb-1">Catalog အမျိုးအစား *</label>
                     <select id="inputCategory" onchange="toggleCustomCategory('admin')" required class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-brand-primary">
                         <option value="ဖုန်းနှင့် တက်ဘလက်">ဖုန်းနှင့် တက်ဘလက်</option>
                         <option value="ဖုန်းအပိုပစ္စည်းနှင့် ဆက်စပ်ပစ္စည်း">ဖုန်းအပိုပစ္စည်းနှင့် ဆက်စပ်ပစ္စည်း</option>
@@ -644,23 +647,23 @@
                         <option value="လူသုံးကုန်နှင့် အလှကုန်">လူသုံးကုန်နှင့် အလှကုန်</option>
                         <option value="ကလေးကစားစရာ">ကလေးကစားစရာ</option>
                         <option value="ဖက်ရှင်နှင့် အဝတ်အထည်">ဖက်ရှင်နှင့် အဝတ်အထည်</option>
-                        <option value="__CUSTOM__">+ အခြားအမျိုးအစားသစ် ထည့်ရန်</option>
+                        <option value="__CUSTOM__">+ Custom Category</option>
                     </select>
-                    <input type="text" id="adminCustomCategory" placeholder="အမျိုးအစားသစ် အမည်ရိုက်ထည့်ပါ"
+                    <input type="text" id="adminCustomCategory" placeholder="Custom category name"
                            class="hidden mt-2 w-full px-3 py-2 border border-amber-300 bg-amber-50/40 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary">
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="block font-semibold text-slate-700 mb-1">ဈေးနှုန်း (MMK) *</label>
+                        <label id="admPriceLabel" class="block font-semibold text-slate-700 mb-1">ဈေးနှုန်း (MMK) *</label>
                         <input type="number" id="inputPrice" min="0" required placeholder="0" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary">
                     </div>
                     <div>
-                        <label class="block font-semibold text-slate-700 mb-1">လက်ကျန် *</label>
+                        <label id="admStockLabel" class="block font-semibold text-slate-700 mb-1">လက်ကျန် *</label>
                         <input type="number" id="inputStock" min="0" required placeholder="1" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary">
                     </div>
                 </div>
                 <div class="space-y-1.5">
-                    <label class="block font-semibold text-slate-700">ပစ္စည်းပုံ (URL/File)</label>
+                    <label id="admImgLabel" class="block font-semibold text-slate-700">ပစ္စည်းပုံ (URL/File)</label>
                     <input type="url" id="inputImageUrl" placeholder="https://example.com/photo.jpg" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary">
                     <input type="file" id="inputImageFile" accept="image/*" onchange="handleFileSelect(event)" class="block w-full text-[11px] text-slate-500 file:mr-2 file:py-1 file:px-2.5 file:rounded-xl file:border-0 file:text-[11px] file:font-semibold file:bg-slate-100 file:text-slate-700">
                     <div id="imagePreviewContainer" class="hidden mt-2 border rounded-xl p-2 bg-slate-50 text-center">
@@ -668,8 +671,8 @@
                     </div>
                 </div>
                 <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
-                    <button type="button" onclick="closeProductModal()" class="px-3 py-1.5 border border-slate-200 text-slate-600 font-semibold rounded-xl">မလုပ်တော့ပါ</button>
-                    <button type="submit" class="px-4 py-1.5 bg-brand-primary text-white font-bold rounded-xl">သိမ်းဆည်းမည်</button>
+                    <button type="button" onclick="closeProductModal()" id="admCancelBtn" class="px-3 py-1.5 border border-slate-200 text-slate-600 font-semibold rounded-xl">မလုပ်တော့ပါ</button>
+                    <button type="submit" id="admSaveBtn" class="px-4 py-1.5 bg-brand-primary text-white font-bold rounded-xl">သိမ်းဆည်းမည်</button>
                 </div>
             </form>
         </div>
@@ -679,6 +682,7 @@
         const STORAGE_KEY = 'ArigatoJapanCollection_Market_V6';
         const WELCOME_SEEN_KEY = 'ArigatoJapanCollection_WelcomeSeen_V1';
         const USER_PROFILE_KEY = 'ArigatoJapanCollection_UserProfile_V1';
+        const LANG_STORAGE_KEY = 'ArigatoJapanCollection_Lang_V1';
         const PREVIOUS_STORAGE_KEYS = [
             'ArigatoJapanCollection_Market_V5',
             'ArigatoJapanCollection_Market_V4',
@@ -688,6 +692,203 @@
         const ADMIN_PASSWORD = 'admin@nyeinchan2026@agjp';
         const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/145niHhn58VKekaje-q8ykIYQ6SbP62ezuNt7aI8UHUM/export?format=csv&sheet=Sheet1';
         const ORDERS_URL = 'https://script.google.com/macros/s/AKfycbw4LY_sKFfEBy05ixryeRZ7M4tIYkQqmq8RxsTZ39-NE5lG_Nv5ewQRp2SWAwNgtTIPOQ/exec';
+
+        const I18N = {
+            my: {
+                langBtn: 'EN',
+                locSub: '<i class="fa-solid fa-location-dot mr-0.5"></i>ရန်ကုန် · 09-690331581',
+                welcomeLocBadge: '<i class="fa-solid fa-location-dot mr-1"></i>ရန်ကုန် · 09-690331581',
+                sellBtn: '<i class="fa-solid fa-plus mr-0.5"></i> ရောင်းမည်',
+                searchPh: 'ဖုန်း၊ ကား၊ ပစ္စည်း သို့မဟုတ် ဆိုင်အမည် ရှာရန်...',
+                signBtn: '<i class="fa-solid fa-user text-[9px] mr-0.5"></i> ဝင်ရန်',
+                welcomeGreeting: 'ကြိုဆိုပါသည်',
+                welcomeSubtitle: 'ကိုယ်ပိုင်စတော့၊ ရောင်းသူပစ္စည်းနှင့် KPay ဝန်ဆောင်မှု',
+                featDeliveryTitle: 'ရန်ကုန်ပို့ဆောင်ခ',
+                featKpaySub: 'လွယ်ကူစွာ ပို့နိုင်',
+                featMarketTitle: 'ရောင်း/ဝယ်',
+                featMarketSub: 'စုံလင်သော ပစ္စည်း',
+                welcomeProfileLabel: 'ဝယ်သူအချက်အလက် ထည့်သွင်းရန်',
+                welcomeNamePh: 'ဝယ်သူအမည် (ဥပမာ - ကိုမင်း)',
+                welcomeContactPh: 'Gmail / Facebook Link သို့မဟုတ် 09xxxxxxxxx',
+                welcomeStartBtn: 'ဈေးဝယ်စတင်မည် <i class="fa-solid fa-arrow-right ml-1 text-[11px]"></i>',
+                welcomeSkipBtn: 'Skip — ချက်ချင်း ဝင်ရောက်မည်',
+                notiTitle: '<i class="fa-solid fa-bell text-brand-primary mr-1.5"></i> အသိပေးချက်များ',
+                notiClear: 'ရှင်းမည်',
+                notiEmpty: 'Notification မရှိသေးပါ။',
+                agentPrefix: 'ကိုယ်စားလှယ်:',
+                bannerDelivery: 'ရန်ကုန် ပို့ဆောင်ခ 4,000 - 6,000 MMK',
+                bannerTitle: 'ပစ္စည်းမျိုးစုံ ဈေးဝယ်စင်တာ · KPay Slip',
+                bannerBtn: 'တင်ရန်',
+                dealsTitle: 'အထူးရွေးချယ်စရာ ပစ္စည်းများ',
+                categoriesHeading: 'ကဏ္ဍများ',
+                gridHeading: 'ပစ္စည်းစာရင်း',
+                gridHint: 'နှိပ်၍ အသေးစိတ်ကြည့်ပါ',
+                emptyCatalog: 'ပစ္စည်းများ မရှိသေးပါ',
+                ordersHeading: 'အမှာစာ စာရင်းများ',
+                ordersSub: 'Google Sheet မှ အမှာစာများ (Delivery + 2% Fee)',
+                refreshBtn: '<i class="fa-solid fa-rotate mr-1"></i> ပြန်ဆွဲမည်',
+                adminSub: 'ကိုယ်ပိုင်စတော့၊ ရောင်းသူပစ္စည်းနှင့် 2% ကော်မရှင်',
+                customerViewBtn: '<i class="fa-solid fa-store mr-1"></i> ဝယ်သူ View',
+                newProdBtn: '<i class="fa-solid fa-plus mr-1"></i> ပစ္စည်းသစ်',
+                syncSheetBtn: '<i class="fa-solid fa-rotate mr-1"></i> Sheet ဆွဲမည်',
+                agentBoxTitle: '<i class="fa-solid fa-users text-amber-500 mr-1.5"></i> Agent / Reseller Link ထုတ်ပေးရန်',
+                agentGenBtn: '<i class="fa-solid fa-link mr-1"></i> Link ယူမည်',
+                agentCopyBtn: '<i class="fa-solid fa-copy mr-1"></i> ကူးမည်',
+                statItems: 'စုစုပေါင်း ပစ္စည်း',
+                statCats: 'အမျိုးအစား',
+                statFee: '2% Fee ခန့်မှန်း',
+                payoutTitle: '<i class="fa-solid fa-scale-balanced text-brand-primary mr-1"></i> ကိုယ်ပိုင်စတော့ vs ရောင်းသူ Payout',
+                payoutHint: 'Stock တန်ဖိုးအလိုက် ခန့်မှန်း',
+                ownStockLabel: 'ကိုယ်ပိုင်ပစ္စည်း (Own Stock) တန်ဖိုး:',
+                sellerStockLabel: 'ရောင်းသူပစ္စည်း (Seller Item) တန်ဖိုး:',
+                sellerFeeLabel: 'ရောင်းသူပစ္စည်းမှ 2% Platform Fee:',
+                sellerPayoutLabel: 'ရောင်းသူကို ပေးချေရမယ့်ငွေ (Net Payout):',
+                adminTableHeading: 'ပစ္စည်းနှင့် ရောင်းသူ စာရင်း',
+                clearAllBtn: '<i class="fa-solid fa-trash mr-1"></i> အကုန်ရှင်း',
+                thImg: 'ပုံ',
+                thItemShop: 'ပစ္စည်း / ဆိုင်',
+                thPrice: 'ဈေးနှုန်း',
+                floatingCartLabel: 'ပစ္စည်းဖိုး စုစုပေါင်း',
+                floatingOrderBtn: 'မှာယူမည် <i class="fa-solid fa-arrow-right text-[10px]"></i>',
+                navHome: 'Home',
+                navOrders: 'Orders',
+                detailPriceLabel: 'ဈေးနှုန်း',
+                detailAddBtn: '<i class="fa-solid fa-cart-plus mr-1"></i> ခြင်းထဲထည့်မည်',
+                sellerModalTitle: '<i class="fa-solid fa-shop text-amber-500 mr-1"></i> ရောင်းသူ ပစ္စည်းတင်ရန်',
+                sellerModalSub: 'ရောင်းရသည့် ပမာဏပေါ်မှ Platform ကော်မရှင် 2% ဖြတ်ယူပါမည်',
+                sellerShopLabel: 'ရောင်းသူ / ဆိုင်အမည် *',
+                sellerProdNameLabel: 'ပစ္စည်းအမည် *',
+                sellerCatLabel: 'Catalog အမျိုးအစား *',
+                sellerPriceLabel: 'ဈေးနှုန်း (MMK) *',
+                sellerStockLabel: 'လက်ကျန် *',
+                sellerImgLabel: 'ပစ္စည်းပုံ (Gallery / File မှ တိုက်ရိုက်ရွေးရန်)',
+                sellerUrlHint: 'သို့မဟုတ် Image URL ရှိရင် ထည့်နိုင်ပါသည်:',
+                sellerSubmitBtn: '<i class="fa-solid fa-upload mr-1"></i> Marketplace တွင် တင်မည်',
+                adminPinTitle: 'Admin Password ထည့်ပါ',
+                adminPinSub: 'Admin Panel ဝင်ရန် Password ရိုက်ထည့်ပါ',
+                adminPinSubmit: 'ဝင်ရောက်မည်',
+                checkoutTitle: '<i class="fa-solid fa-bag-shopping text-brand-primary mr-1"></i> မှာယူမှု အသေးစိတ်',
+                checkoutSubLabel: 'ပစ္စည်းဖိုး:',
+                checkoutDelivLabel: 'ရန်ကုန် ပို့ဆောင်ခ:',
+                checkoutTotalLabel: 'ကျသင့်ငွေ စုစုပေါင်း:',
+                custNameLabel: 'ဝယ်သူအမည် *',
+                custPhoneLabel: 'ဖုန်းနံပါတ် *',
+                custAddrLabel: 'ပို့ဆောင်ရမည့် လိပ်စာ *',
+                custZoneLabel: 'ရန်ကုန် ပို့ဆောင်ခ နှုန်းထား (4,000 - 6,000 MMK) *',
+                custPayLabel: 'ငွေချေစနစ် *',
+                custSlipLabel: 'KPay ငွေလွှဲ Slip ပုံ (Optional)',
+                custSlipClear: 'ဖျက်မည်',
+                submitOrderBtn: '<i class="fa-solid fa-paper-plane mr-1"></i> မှာယူမည် အတည်ပြုပါ',
+                admNewTitle: 'ပစ္စည်းအသစ် ထည့်ရန်',
+                admEditTitle: 'ပစ္စည်းပြင်ဆင်ရန်',
+                admStockTypeLabel: 'ပစ္စည်းအမျိုးအစား (Own vs Seller) *',
+                admSellerLabel: 'ရောင်းသူ / ဆိုင်အမည်',
+                admNameLabel: 'ပစ္စည်းအမည် *',
+                admCatLabel: 'Catalog အမျိုးအစား *',
+                admPriceLabel: 'ဈေးနှုန်း (MMK) *',
+                admStockLabel: 'လက်ကျန် *',
+                admImgLabel: 'ပစ္စည်းပုံ (URL/File)',
+                admCancelBtn: 'မလုပ်တော့ပါ',
+                admSaveBtn: 'သိမ်းဆည်းမည်'
+            },
+            en: {
+                langBtn: 'မြန်မာ',
+                locSub: '<i class="fa-solid fa-location-dot mr-0.5"></i>Yangon · 09-690331581',
+                welcomeLocBadge: '<i class="fa-solid fa-location-dot mr-1"></i>Yangon · 09-690331581',
+                sellBtn: '<i class="fa-solid fa-plus mr-0.5"></i> Sell',
+                searchPh: 'Search phones, cars, items, or shops...',
+                signBtn: '<i class="fa-solid fa-user text-[9px] mr-0.5"></i> Sign In',
+                welcomeGreeting: 'Welcome to',
+                welcomeSubtitle: 'Own stock, seller items & KPay support',
+                featDeliveryTitle: 'Yangon Delivery',
+                featKpaySub: 'Easy slip upload',
+                featMarketTitle: 'Buy & Sell',
+                featMarketSub: 'Wide catalog',
+                welcomeProfileLabel: 'Quick Buyer Profile',
+                welcomeNamePh: 'Buyer name (e.g. Ko Min)',
+                welcomeContactPh: 'Gmail / Facebook link or 09xxxxxxxxx',
+                welcomeStartBtn: 'Start Shopping <i class="fa-solid fa-arrow-right ml-1 text-[11px]"></i>',
+                welcomeSkipBtn: 'Skip — Enter Shop Now',
+                notiTitle: '<i class="fa-solid fa-bell text-brand-primary mr-1.5"></i> Notifications',
+                notiClear: 'Clear',
+                notiEmpty: 'No notifications yet.',
+                agentPrefix: 'Agent:',
+                bannerDelivery: 'Yangon Delivery 4,000 - 6,000 MMK',
+                bannerTitle: 'Multi-Category Storefront · KPay Slip',
+                bannerBtn: 'List Item',
+                dealsTitle: 'Top Picks & Deals',
+                categoriesHeading: 'Categories',
+                gridHeading: 'All Products',
+                gridHint: 'Tap item for details',
+                emptyCatalog: 'No products available',
+                ordersHeading: 'Orders',
+                ordersSub: 'Orders from Google Sheet (Delivery + 2% Fee)',
+                refreshBtn: '<i class="fa-solid fa-rotate mr-1"></i> Refresh',
+                adminSub: 'Own stock, seller items & 2% commission',
+                customerViewBtn: '<i class="fa-solid fa-store mr-1"></i> Buyer View',
+                newProdBtn: '<i class="fa-solid fa-plus mr-1"></i> Add Item',
+                syncSheetBtn: '<i class="fa-solid fa-rotate mr-1"></i> Sync Sheet',
+                agentBoxTitle: '<i class="fa-solid fa-users text-amber-500 mr-1.5"></i> Agent / Reseller Link Generator',
+                agentGenBtn: '<i class="fa-solid fa-link mr-1"></i> Get Link',
+                agentCopyBtn: '<i class="fa-solid fa-copy mr-1"></i> Copy',
+                statItems: 'Total Items',
+                statCats: 'Categories',
+                statFee: 'Est. 2% Fee',
+                payoutTitle: '<i class="fa-solid fa-scale-balanced text-brand-primary mr-1"></i> Own Stock vs Seller Payout',
+                payoutHint: 'Estimated by stock value',
+                ownStockLabel: 'Own Stock Value:',
+                sellerStockLabel: 'Seller Item Value:',
+                sellerFeeLabel: '2% Platform Fee (Seller):',
+                sellerPayoutLabel: 'Seller Net Payout:',
+                adminTableHeading: 'Products & Sellers List',
+                clearAllBtn: '<i class="fa-solid fa-trash mr-1"></i> Clear All',
+                thImg: 'Photo',
+                thItemShop: 'Item / Shop',
+                thPrice: 'Price',
+                floatingCartLabel: 'Items Subtotal',
+                floatingOrderBtn: 'Checkout <i class="fa-solid fa-arrow-right text-[10px]"></i>',
+                navHome: 'Home',
+                navOrders: 'Orders',
+                detailPriceLabel: 'Price',
+                detailAddBtn: '<i class="fa-solid fa-cart-plus mr-1"></i> Add to Cart',
+                sellerModalTitle: '<i class="fa-solid fa-shop text-amber-500 mr-1"></i> List Seller Product',
+                sellerModalSub: '2% platform commission applies to seller items',
+                sellerShopLabel: 'Seller / Shop Name *',
+                sellerProdNameLabel: 'Product Name *',
+                sellerCatLabel: 'Catalog Category *',
+                sellerPriceLabel: 'Price (MMK) *',
+                sellerStockLabel: 'Stock *',
+                sellerImgLabel: 'Product Photo (From Gallery / File)',
+                sellerUrlHint: 'Or paste an Image URL:',
+                sellerSubmitBtn: '<i class="fa-solid fa-upload mr-1"></i> Publish to Marketplace',
+                adminPinTitle: 'Enter Admin Password',
+                adminPinSub: 'Enter password to open Admin Panel',
+                adminPinSubmit: 'Unlock',
+                checkoutTitle: '<i class="fa-solid fa-bag-shopping text-brand-primary mr-1"></i> Order Details',
+                checkoutSubLabel: 'Subtotal:',
+                checkoutDelivLabel: 'Yangon Delivery:',
+                checkoutTotalLabel: 'Grand Total:',
+                custNameLabel: 'Customer Name *',
+                custPhoneLabel: 'Phone Number *',
+                custAddrLabel: 'Delivery Address *',
+                custZoneLabel: 'Yangon Delivery Fee (4,000 - 6,000 MMK) *',
+                custPayLabel: 'Payment Method *',
+                custSlipLabel: 'KPay Transfer Slip (Optional)',
+                custSlipClear: 'Clear',
+                submitOrderBtn: '<i class="fa-solid fa-paper-plane mr-1"></i> Confirm Order',
+                admNewTitle: 'Add New Product',
+                admEditTitle: 'Edit Product',
+                admStockTypeLabel: 'Stock Type (Own vs Seller) *',
+                admSellerLabel: 'Seller / Shop Name',
+                admNameLabel: 'Product Name *',
+                admCatLabel: 'Catalog Category *',
+                admPriceLabel: 'Price (MMK) *',
+                admStockLabel: 'Stock *',
+                admImgLabel: 'Product Image (URL/File)',
+                admCancelBtn: 'Cancel',
+                admSaveBtn: 'Save'
+            }
+        };
 
         const PLACEHOLDER_SVG_DATA_URI = `data:image/svg+xml;utf8,${encodeURIComponent(`
             <svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
@@ -703,7 +904,7 @@
                 <circle cx="182" cy="154" r="9" fill="#F59E0B"/>
                 <rect x="156" y="142" width="88" height="58" rx="12" fill="none" stroke="#3B82F6" stroke-width="4"/>
                 <text x="200" y="262" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#1E293B">Arigato Collection</text>
-                <text x="200" y="288" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#64748B">ပစ္စည်းပုံ မထည့်ရသေးပါ</text>
+                <text x="200" y="288" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#64748B">No Photo</text>
             </svg>
         `)}`;
 
@@ -742,17 +943,136 @@
         let isAdminUnlocked = false;
         let currentAgentRef = '';
         let selectedWelcomeMethod = 'Guest';
+        let currentLang = 'my';
 
-        window.onload = function() {
-            checkAgentRefParam();
-            loadProductsFromStorage();
-            prefillSavedUserProfile();
+        function applyLanguageUI() {
+            const t = I18N[currentLang] || I18N.my;
+            document.documentElement.lang = currentLang;
+            const setHtml = (id, val) => { const el = document.getElementById(id); if (el) el.innerHTML = val; };
+            const setText = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
+            const setPh = (id, val) => { const el = document.getElementById(id); if (el) el.placeholder = val; };
+
+            setText('langToggleBtn', t.langBtn);
+            setHtml('headerLocationSub', t.locSub);
+            setHtml('welcomeLocationBadge', t.welcomeLocBadge);
+            setHtml('headerSellBtn', t.sellBtn);
+            setPh('searchInput', t.searchPh);
+            setHtml('headerSignBtn', t.signBtn);
+            setText('welcomeGreetingText', t.welcomeGreeting);
+            setText('welcomeSubtitleText', t.welcomeSubtitle);
+            setText('featDeliveryTitle', t.featDeliveryTitle);
+            setText('featKpaySub', t.featKpaySub);
+            setText('featMarketTitle', t.featMarketTitle);
+            setText('featMarketSub', t.featMarketSub);
+            setText('welcomeProfileLabel', t.welcomeProfileLabel);
+            setPh('welcomeUserName', t.welcomeNamePh);
+            setPh('welcomeUserContact', t.welcomeContactPh);
+            setHtml('welcomeStartBtn', t.welcomeStartBtn);
+            setText('welcomeSkipBtn', t.welcomeSkipBtn);
+            setHtml('notiPanelTitle', t.notiTitle);
+            setText('notiClearBtn', t.notiClear);
+            setText('notiEmpty', t.notiEmpty);
+            setText('agentRefPrefix', t.agentPrefix);
+            setText('bannerDeliveryText', t.bannerDelivery);
+            setText('bannerMainTitle', t.bannerTitle);
+            setText('bannerActionBtn', t.bannerBtn);
+            setText('dealsSectionTitle', t.dealsTitle);
+            setText('categoriesHeading', t.categoriesHeading);
+            setText('productGridHeading', t.gridHeading);
+            setText('productGridHint', t.gridHint);
+            setText('emptyCatalogText', t.emptyCatalog);
+            setText('ordersHeading', t.ordersHeading);
+            setText('ordersSubheading', t.ordersSub);
+            setHtml('ajcRefreshOrdersBtn', t.refreshBtn);
+            setText('adminSubtitle', t.adminSub);
+            setHtml('adminCustomerViewBtn', t.customerViewBtn);
+            setHtml('adminNewProductBtn', t.newProdBtn);
+            setHtml('adminSyncSheetBtn', t.syncSheetBtn);
+            setHtml('agentBoxTitle', t.agentBoxTitle);
+            setHtml('agentGenBtn', t.agentGenBtn);
+            setHtml('agentCopyBtn', t.agentCopyBtn);
+            setText('statTotalItemsLabel', t.statItems);
+            setText('statCategoriesLabel', t.statCats);
+            setText('statFeeLabel', t.statFee);
+            setHtml('payoutBoxTitle', t.payoutTitle);
+            setText('payoutBoxHint', t.payoutHint);
+            setText('ownStockLabel', t.ownStockLabel);
+            setText('sellerStockLabel', t.sellerStockLabel);
+            setText('sellerFeeLabel', t.sellerFeeLabel);
+            setText('sellerPayoutLabel', t.sellerPayoutLabel);
+            setText('adminTableHeading', t.adminTableHeading);
+            setHtml('adminClearAllBtn', t.clearAllBtn);
+            setText('thImg', t.thImg);
+            setText('thItemShop', t.thItemShop);
+            setText('thPrice', t.thPrice);
+            setText('floatingCartLabel', t.floatingCartLabel);
+            setHtml('floatingOrderBtn', t.floatingOrderBtn);
+            setText('navHomeLabel', t.navHome);
+            setText('navOrdersLabel', t.navOrders);
+            setText('detailPriceLabel', t.detailPriceLabel);
+            setHtml('detailAddBtn', t.detailAddBtn);
+            setHtml('sellerModalTitle', t.sellerModalTitle);
+            setText('sellerModalSub', t.sellerModalSub);
+            setText('sellerShopLabel', t.sellerShopLabel);
+            setText('sellerProdNameLabel', t.sellerProdNameLabel);
+            setText('sellerCatLabel', t.sellerCatLabel);
+            setText('sellerPriceLabel', t.sellerPriceLabel);
+            setText('sellerStockLabel', t.sellerStockLabel);
+            setText('sellerImgLabel', t.sellerImgLabel);
+            setText('sellerUrlHint', t.sellerUrlHint);
+            setHtml('sellerSubmitBtn', t.sellerSubmitBtn);
+            setText('adminPinTitle', t.adminPinTitle);
+            setText('adminPinSub', t.adminPinSub);
+            setText('adminPinSubmitBtn', t.adminPinSubmit);
+            setHtml('checkoutTitle', t.checkoutTitle);
+            setText('checkoutSubLabel', t.checkoutSubLabel);
+            setText('checkoutDelivLabel', t.checkoutDelivLabel);
+            setText('checkoutTotalLabel', t.checkoutTotalLabel);
+            setText('custNameLabel', t.custNameLabel);
+            setText('custPhoneLabel', t.custPhoneLabel);
+            setText('custAddrLabel', t.custAddrLabel);
+            setText('custZoneLabel', t.custZoneLabel);
+            setText('custPayLabel', t.custPayLabel);
+            setText('custSlipLabel', t.custSlipLabel);
+            setText('custSlipClearBtn', t.custSlipClear);
+            setHtml('submitOrderBtn', t.submitOrderBtn);
+            setText('admStockTypeLabel', t.admStockTypeLabel);
+            setText('admSellerLabel', t.admSellerLabel);
+            setText('admNameLabel', t.admNameLabel);
+            setText('admCatLabel', t.admCatLabel);
+            setText('admPriceLabel', t.admPriceLabel);
+            setText('admStockLabel', t.admStockLabel);
+            setText('admImgLabel', t.admImgLabel);
+            setText('admCancelBtn', t.admCancelBtn);
+            setText('admSaveBtn', t.admSaveBtn);
+
             renderCategoryFilters();
             renderCatalog();
             renderAdminTable();
+            if (!document.getElementById('checkoutModal').classList.contains('hidden')) {
+                renderCheckoutItems();
+            }
+        }
+
+        function toggleAppLanguage() {
+            currentLang = currentLang === 'my' ? 'en' : 'my';
+            try { localStorage.setItem(LANG_STORAGE_KEY, currentLang); } catch (_) {}
+            applyLanguageUI();
+            showToast(currentLang === 'en' ? 'Switched to English' : 'မြန်မာဘာသာသို့ ပြောင်းလိုက်ပါပြီ');
+        }
+
+        window.onload = function() {
+            try {
+                const savedLang = localStorage.getItem(LANG_STORAGE_KEY);
+                if (savedLang === 'en' || savedLang === 'my') currentLang = savedLang;
+            } catch (_) {}
+            checkAgentRefParam();
+            loadProductsFromStorage();
+            prefillSavedUserProfile();
+            applyLanguageUI();
             renderNotis();
             loadOrders();
-            pushNoti('Marketplace အဆင်သင့်ပါပြီ', 'ပစ္စည်းများ ကြည့်ရှုမှာယူနိုင်ပါပြီ။');
+            pushNoti('Marketplace', currentLang === 'en' ? 'Ready for shopping.' : 'ပစ္စည်းများ ကြည့်ရှုမှာယူနိုင်ပါပြီ။');
             if (localStorage.getItem(WELCOME_SEEN_KEY) !== '1') {
                 openWelcomeScreen();
             }
@@ -772,7 +1092,7 @@
             if (badge) badge.innerText = method;
             if (contactInp) {
                 if (method === 'Gmail') contactInp.placeholder = 'example@gmail.com';
-                else if (method === 'Facebook') contactInp.placeholder = 'Facebook Profile အမည် / Link';
+                else if (method === 'Facebook') contactInp.placeholder = 'Facebook Profile / Link';
                 else if (method === 'Phone') contactInp.placeholder = '09xxxxxxxxx';
             }
             ['Gmail', 'Facebook', 'Phone'].forEach(m => {
@@ -798,7 +1118,7 @@
             } catch (_) {}
             prefillSavedUserProfile();
             closeWelcomeScreen();
-            showToast(nameVal ? `ကြိုဆိုပါတယ် ${nameVal}` : 'ဈေးဝယ်စတင်နိုင်ပါပြီ');
+            showToast(nameVal ? (currentLang === 'en' ? `Welcome, ${nameVal}` : `ကြိုဆိုပါတယ် ${nameVal}`) : (currentLang === 'en' ? 'Start shopping' : 'ဈေးဝယ်စတင်နိုင်ပါပြီ'));
         }
         function skipWelcomeScreen() {
             try {
@@ -888,7 +1208,7 @@
 
         function getSelectedDeliveryLabel() {
             const el = document.getElementById('custDeliveryZone');
-            return el && el.options[el.selectedIndex] ? el.options[el.selectedIndex].text : 'ရန်ကုန်မြို့တွင်း (4,000 MMK)';
+            return el && el.options[el.selectedIndex] ? el.options[el.selectedIndex].text : 'Yangon Standard (4,000 MMK)';
         }
 
         function toggleCustomCategory(mode) {
@@ -908,7 +1228,7 @@
         function resolveCategoryValue(selectId, customInputId) {
             const selVal = document.getElementById(selectId).value;
             if (selVal === '__CUSTOM__') {
-                return document.getElementById(customInputId).value.trim() || 'အခြား';
+                return document.getElementById(customInputId).value.trim() || 'Other';
             }
             return selVal;
         }
@@ -929,7 +1249,7 @@
                 document.getElementById('kpaySlipPreview').src = kpaySlipBase64;
                 document.getElementById('kpaySlipPreviewContainer').classList.remove('hidden');
             } catch (_) {
-                showToast('Slip ပုံဖတ်ရာတွင် အခက်အခဲရှိပါသည်။');
+                showToast(currentLang === 'en' ? 'Unable to read slip image.' : 'Slip ပုံဖတ်ရာတွင် အခက်အခဲရှိပါသည်။');
             }
         }
         function clearKpaySlip() {
@@ -955,22 +1275,22 @@
             const badge = document.getElementById('detailStockBadge');
             const addBtn = document.getElementById('detailAddBtn');
             if (stockCount > 0) {
-                badge.innerText = `လက်ကျန် ${stockCount} ခု`;
+                badge.innerText = currentLang === 'en' ? `In stock: ${stockCount}` : `လက်ကျန် ${stockCount} ခု`;
                 badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700';
                 addBtn.disabled = false;
                 addBtn.className = 'px-4 py-2.5 bg-brand-primary hover:bg-blue-700 text-white text-xs font-bold rounded-2xl transition';
-                addBtn.innerHTML = '<i class="fa-solid fa-cart-plus mr-1"></i> ခြင်းထဲထည့်မည်';
+                addBtn.innerHTML = currentLang === 'en' ? '<i class="fa-solid fa-cart-plus mr-1"></i> Add to Cart' : '<i class="fa-solid fa-cart-plus mr-1"></i> ခြင်းထဲထည့်မည်';
                 addBtn.onclick = function() {
                     addToCart(p.id);
                     closeProductDetailModal();
-                    showToast(`"${p.name}" ကို ခြင်းတောင်းထဲ ထည့်ပြီးပါပြီ`);
+                    showToast(currentLang === 'en' ? `Added "${p.name}" to cart` : `"${p.name}" ကို ခြင်းတောင်းထဲ ထည့်ပြီးပါပြီ`);
                 };
             } else {
-                badge.innerText = 'ပစ္စည်းပြတ်လပ်နေပါသည်';
+                badge.innerText = currentLang === 'en' ? 'Out of stock' : 'ပစ္စည်းပြတ်လပ်နေပါသည်';
                 badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-600';
                 addBtn.disabled = true;
                 addBtn.className = 'px-4 py-2.5 bg-slate-200 text-slate-400 text-xs font-bold rounded-2xl cursor-not-allowed';
-                addBtn.innerText = 'လက်ကျန်မရှိပါ';
+                addBtn.innerText = currentLang === 'en' ? 'Out of stock' : 'လက်ကျန်မရှိပါ';
                 addBtn.onclick = null;
             }
 
@@ -1003,7 +1323,7 @@
                 document.getElementById('sellerImagePreview').src = sellerUploadedBase64;
                 document.getElementById('sellerImagePreviewContainer').classList.remove('hidden');
             } catch (_) {
-                showToast('ပုံဖတ်ရာတွင် အခက်အခဲရှိပါသည်။');
+                showToast(currentLang === 'en' ? 'Unable to read image.' : 'ပုံဖတ်ရာတွင် အခက်အခဲရှိပါသည်။');
             }
         }
         function handleSellerUrlInput() {
@@ -1049,7 +1369,7 @@
             renderCategoryFilters();
             renderCatalog();
             renderAdminTable();
-            pushNoti('ပစ္စည်းသစ် တင်ပြီးပါပြီ', `${seller} (${category}) မှ "${name}" ကို ထည့်သွင်းပြီးပါပြီ။`);
+            pushNoti(currentLang === 'en' ? 'Item Listed' : 'ပစ္စည်းသစ် တင်ပြီးပါပြီ', `${seller} (${category}) — "${name}"`);
         }
 
         // --- AGENT / RESELLER SYSTEM ---
@@ -1064,7 +1384,7 @@
         }
         function generateAgentLink() {
             const code = document.getElementById('agentCodeInput').value.trim();
-            if (!code) { alert('Agent အမည် ရိုက်ထည့်ပါ'); return; }
+            if (!code) { alert(currentLang === 'en' ? 'Enter agent name' : 'Agent အမည် ရိုက်ထည့်ပါ'); return; }
             const baseUrl = window.location.origin + window.location.pathname;
             document.getElementById('generatedLinkText').value = `${baseUrl}?ref=${encodeURIComponent(code)}`;
             document.getElementById('generatedLinkContainer').classList.remove('hidden');
@@ -1073,7 +1393,7 @@
             const copyText = document.getElementById('generatedLinkText');
             copyText.select();
             navigator.clipboard.writeText(copyText.value);
-            showToast('Agent Link ကို Copy ကူးပြီးပါပြီ');
+            showToast(currentLang === 'en' ? 'Agent link copied' : 'Agent Link ကို Copy ကူးပြီးပါပြီ');
         }
 
         // --- ADMIN PASSWORD ---
@@ -1093,22 +1413,22 @@
         function verifyAdminPin(e) {
             e.preventDefault();
             if (document.getElementById('adminPinInput').value === ADMIN_PASSWORD) {
-                isAdminUnlocked = true; closeAdminPinModal(); switchTab('admin', true); showToast('Admin Panel ဖွင့်ပြီးပါပြီ');
+                isAdminUnlocked = true; closeAdminPinModal(); switchTab('admin', true); showToast(currentLang === 'en' ? 'Admin unlocked' : 'Admin Panel ဖွင့်ပြီးပါပြီ');
             } else { document.getElementById('adminPinError').classList.remove('hidden'); }
         }
-        function goToCustomerView() { switchTab('catalog'); showToast('ဝယ်သူ View သို့ ပြောင်းလိုက်ပါပြီ'); }
-        function lockAdminSession() { isAdminUnlocked = false; switchTab('catalog'); showToast('Admin Panel ကို Lock ပိတ်လိုက်ပါပြီ'); }
+        function goToCustomerView() { switchTab('catalog'); showToast(currentLang === 'en' ? 'Switched to Buyer View' : 'ဝယ်သူ View သို့ ပြောင်းလိုက်ပါပြီ'); }
+        function lockAdminSession() { isAdminUnlocked = false; switchTab('catalog'); showToast(currentLang === 'en' ? 'Admin locked' : 'Admin Panel ကို Lock ပိတ်လိုက်ပါပြီ'); }
 
         // --- CART & ORDER ---
         function addToCart(id) {
             const p = products.find(prod => prod.id === id);
             if (!p || (Number(p.stock) || 0) <= 0) {
-                showToast('လက်ကျန်ပစ္စည်း မရှိတော့ပါ။');
+                showToast(currentLang === 'en' ? 'Out of stock.' : 'လက်ကျန်ပစ္စည်း မရှိတော့ပါ။');
                 return;
             }
             const currentQty = cart[id] || 0;
             if (currentQty >= Number(p.stock)) {
-                showToast(`လက်ကျန် ${p.stock} ခုသာ ရှိပါသည်။`);
+                showToast(currentLang === 'en' ? `Only ${p.stock} left.` : `လက်ကျန် ${p.stock} ခုသာ ရှိပါသည်။`);
                 return;
             }
             cart[id] = currentQty + 1;
@@ -1121,7 +1441,7 @@
             const maxStock = p ? (Number(p.stock) || 0) : 0;
             const nextQty = cart[id] + delta;
             if (delta > 0 && nextQty > maxStock) {
-                showToast(`လက်ကျန် ${maxStock} ခုသာ ရှိပါသည်။`);
+                showToast(currentLang === 'en' ? `Only ${maxStock} left.` : `လက်ကျန် ${maxStock} ခုသာ ရှိပါသည်။`);
                 return;
             }
             cart[id] = nextQty;
@@ -1161,7 +1481,7 @@
                     <div class="flex items-center justify-between bg-slate-50 p-2 rounded-xl text-xs">
                         <div class="min-w-0 flex-1 pr-2">
                             <p class="font-bold text-slate-900 truncate">${escapeHtml(p.name)}</p>
-                            <p class="text-[10px] text-amber-700 font-semibold">ဆိုင်: ${escapeHtml(p.seller || 'Official')}</p>
+                            <p class="text-[10px] text-amber-700 font-semibold">${escapeHtml(p.seller || 'Official')}</p>
                             <p class="text-[10px] text-slate-400">${p.price.toLocaleString()} MMK x ${qty}</p>
                         </div>
                         <div class="flex items-center gap-2 flex-shrink-0">
@@ -1180,7 +1500,7 @@
             const grandTotal = subtotal + deliveryFee;
             const commission2 = calculateCommission2Percent(subtotal);
 
-            container.innerHTML = items || '<p class="text-slate-400 text-center py-4">ခြင်းတောင်းထဲ ပစ္စည်းမရှိပါ။</p>';
+            container.innerHTML = items || `<p class="text-slate-400 text-center py-4">${currentLang === 'en' ? 'Cart is empty.' : 'ခြင်းတောင်းထဲ ပစ္စည်းမရှိပါ။'}</p>`;
             document.getElementById('checkoutSubtotalText').innerText = `${subtotal.toLocaleString()} MMK`;
             document.getElementById('checkoutDeliveryText').innerText = `${deliveryFee.toLocaleString()} MMK`;
             document.getElementById('checkoutTotalText').innerText = `${grandTotal.toLocaleString()} MMK`;
@@ -1246,19 +1566,19 @@
                 agentRef: currentAgentRef || '-'
             };
 
-            btn.disabled = true; btn.innerText = 'မှာယူနေပါသည်...';
+            btn.disabled = true; btn.innerText = currentLang === 'en' ? 'Submitting...' : 'မှာယူနေပါသည်...';
             try {
                 await fetch(ORDERS_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
                 deductCartStock();
-                pushNoti('Order တင်ပြီးပါပြီ', `Order ID: ${ordercode} (${payment})`);
+                pushNoti(currentLang === 'en' ? 'Order Placed' : 'Order တင်ပြီးပါပြီ', `Order ID: ${ordercode}`);
                 cart = {}; clearKpaySlip(); updateCartUI(); closeCheckoutModal(); switchTab('orders');
-            } catch (err) { alert('Order တင်ရခက်ခဲနေပါသည်။'); }
-            finally { btn.disabled = false; btn.innerText = 'မှာယူမည် အတည်ပြုပါ'; }
+            } catch (err) { alert(currentLang === 'en' ? 'Failed to submit order.' : 'Order တင်ရခက်ခဲနေပါသည်။'); }
+            finally { btn.disabled = false; applyLanguageUI(); }
         }
 
         // --- NOTIFICATIONS & SHEET SYNC ---
         function pushNoti(title, body) {
-            const time = new Date().toLocaleTimeString('my-MM', { hour: '2-digit', minute: '2-digit' });
+            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
             notifications.unshift({ title, body, time });
             if (notifications.length > 25) notifications.pop();
             unreadCount += 1; renderNotis(); showToast(`${title}: ${body}`);
@@ -1327,9 +1647,9 @@
                     const sheetNames = new Set(sheetItems.map(s => s.name.toLowerCase()));
                     products = [...sheetItems, ...localManual.filter(l => !sheetNames.has(l.name.toLowerCase()))];
                     saveProductsToStorage(); renderCategoryFilters(); renderCatalog(); renderAdminTable();
-                    if (showNotification) pushNoti('Sheet Sync', `ပစ္စည်း ${products.length} မျိုး Update ဖြစ်ပါပြီ။`);
+                    if (showNotification) pushNoti('Sheet Sync', `${products.length} items`);
                 }
-            } catch (e) { if (showNotification) pushNoti('Sheet Error', 'Google Sheet ချိတ်မရသေးပါ။'); }
+            } catch (e) { if (showNotification) pushNoti('Sheet Error', currentLang === 'en' ? 'Sheet sync failed.' : 'Google Sheet ချိတ်မရသေးပါ။'); }
         }
 
         function migrateFromPreviousStorage() {
@@ -1381,7 +1701,7 @@
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
             } catch (_) {
-                showToast('ပုံဆိုဒ် များနေသဖြင့် ယာယီသာ ပြသထားပါသည်။');
+                showToast(currentLang === 'en' ? 'Image size large; shown temporarily.' : 'ပုံဆိုဒ် များနေသဖြင့် ယာယီသာ ပြသထားပါသည်။');
             }
             updateSummaryCounters();
         }
@@ -1411,7 +1731,7 @@
             container.innerHTML = cats.map(cat => {
                 const isActive = activeCategory === cat;
                 const meta = getCategoryMeta(cat);
-                const shortLabel = cat === 'အားလုံး' ? 'အားလုံး' : cat.split('နှင့်')[0].trim();
+                const shortLabel = cat === 'အားလုံး' ? (currentLang === 'en' ? 'All' : 'အားလုံး') : cat.split('နှင့်')[0].trim();
                 return `
                     <li class="flex-shrink-0 w-16">
                         <button type="button" onclick="setCategory('${escapeAttr(cat)}')" class="w-full flex flex-col items-center gap-1 group">
@@ -1433,7 +1753,7 @@
             const deals = filtered.slice(0, 6);
             badge.innerText = `${deals.length} deals`;
             if (!deals.length) {
-                row.innerHTML = '<div class="text-[11px] text-white/90 py-3 px-2">ကိုက်ညီသော ပစ္စည်းမရှိပါ။</div>';
+                row.innerHTML = `<div class="text-[11px] text-white/90 py-3 px-2">${currentLang === 'en' ? 'No matching items.' : 'ကိုက်ညီသော ပစ္စည်းမရှိပါ။'}</div>`;
                 return;
             }
             row.innerHTML = deals.map(p => {
@@ -1471,17 +1791,19 @@
                 const qty = cart[p.id] || 0;
                 const stockCount = Number(p.stock) || 0;
                 const isOwn = isOwnStockItem(p);
+                const badgeText = isOwn ? (currentLang === 'en' ? 'Own' : 'ကိုယ်ပိုင်') : (currentLang === 'en' ? 'Seller' : 'ရောင်းသူ');
+                const stockText = stockCount > 0 ? (currentLang === 'en' ? `Left ${stockCount}` : `ကျန် ${stockCount}`) : (currentLang === 'en' ? 'Sold out' : 'ကုန်ပြီ');
                 return `
                     <div class="bg-white border border-slate-200/70 rounded-2xl overflow-hidden shadow-2xs flex flex-col justify-between">
                         <div onclick="openProductDetailModal('${escapeAttr(p.id)}')" class="aspect-square bg-slate-50 relative overflow-hidden flex items-center justify-center p-1.5 cursor-pointer">
                             <img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(p.name)}" class="w-full h-full object-cover rounded-xl">
-                            <span class="absolute top-2.5 left-2.5 text-[9px] font-bold px-2 py-0.5 rounded-full ${isOwn ? 'bg-blue-600 text-white' : 'bg-amber-400 text-slate-950'}">${isOwn ? 'ကိုယ်ပိုင်' : 'ရောင်းသူ'}</span>
+                            <span class="absolute top-2.5 left-2.5 text-[9px] font-bold px-2 py-0.5 rounded-full ${isOwn ? 'bg-blue-600 text-white' : 'bg-amber-400 text-slate-950'}">${badgeText}</span>
                         </div>
                         <div class="p-2.5 pt-1.5 space-y-1.5 flex flex-col flex-grow justify-between">
                             <div onclick="openProductDetailModal('${escapeAttr(p.id)}')" class="cursor-pointer">
                                 <div class="flex items-center justify-between gap-1">
                                     <span class="text-[10px] font-bold text-amber-600 truncate"><i class="fa-solid fa-store mr-0.5"></i> ${escapeHtml(p.seller || 'Official')}</span>
-                                    <span class="text-[9px] font-semibold ${stockCount > 0 ? 'text-emerald-700' : 'text-rose-600'} flex-shrink-0">${stockCount > 0 ? `ကျန် ${stockCount}` : 'ကုန်ပြီ'}</span>
+                                    <span class="text-[9px] font-semibold ${stockCount > 0 ? 'text-emerald-700' : 'text-rose-600'} flex-shrink-0">${stockText}</span>
                                 </div>
                                 <span class="text-[9px] text-slate-400 block truncate">${escapeHtml(p.category || '')}</span>
                                 <h3 class="text-xs font-bold text-slate-900 line-clamp-2 mt-0.5 leading-snug">${escapeHtml(p.name)}</h3>
@@ -1514,12 +1836,15 @@
                 const isOwn = isOwnStockItem(p);
                 const fee2 = isOwn ? 0 : calculateCommission2Percent(Number(p.price) || 0);
                 const imgSrc = getProductImageSrc(p.imageUrl);
+                const subText = isOwn
+                    ? (currentLang === 'en' ? `Own Stock · Left ${Number(p.stock) || 0}` : `ကိုယ်ပိုင်စတော့ · ကျန် ${Number(p.stock) || 0}`)
+                    : `${escapeHtml(p.seller || 'Seller')} · ${Number(p.stock) || 0} · 2% Fee: ${fee2.toLocaleString()}`;
                 return `
                 <tr class="hover:bg-slate-50">
                     <td class="py-2.5 px-3"><div class="w-8 h-8 rounded-xl bg-slate-100 overflow-hidden flex items-center justify-center text-slate-400"><img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(p.name)}" class="w-full h-full object-cover"></div></td>
                     <td class="py-2.5 px-3">
                         <div class="font-semibold text-slate-900">${escapeHtml(p.name)}</div>
-                        <div class="text-[10px] ${isOwn ? 'text-brand-primary' : 'text-amber-700'}">${isOwn ? 'ကိုယ်ပိုင်စတော့' : escapeHtml(p.seller || 'Seller')} · ကျန် ${Number(p.stock) || 0}${!isOwn ? ` · 2% Fee: ${fee2.toLocaleString()}` : ''}</div>
+                        <div class="text-[10px] ${isOwn ? 'text-brand-primary' : 'text-amber-700'}">${subText}</div>
                     </td>
                     <td class="py-2.5 px-3 font-bold text-slate-800">${Number(p.price).toLocaleString()}</td>
                     <td class="py-2.5 px-3 text-right whitespace-nowrap space-x-1">
@@ -1558,12 +1883,13 @@
             }
         }
         function openProductModal(isEdit = false) {
+            const t = I18N[currentLang] || I18N.my;
             document.getElementById('productForm').reset(); document.getElementById('editProductId').value = '';
             document.getElementById('inputStockType').value = 'own';
             document.getElementById('inputSeller').value = 'Arigato Official';
             document.getElementById('adminCustomCategory').classList.add('hidden'); document.getElementById('adminCustomCategory').value = '';
             document.getElementById('imagePreviewContainer').classList.add('hidden'); currentUploadedBase64 = '';
-            document.getElementById('modalTitle').innerText = isEdit ? 'ပစ္စည်းပြင်ဆင်ရန်' : 'ပစ္စည်းအသစ် ထည့်ရန်';
+            document.getElementById('modalTitle').innerText = isEdit ? t.admEditTitle : t.admNewTitle;
             document.getElementById('productModal').classList.remove('hidden');
         }
         function closeProductModal() { document.getElementById('productModal').classList.add('hidden'); }
@@ -1575,7 +1901,7 @@
                 document.getElementById('imagePreview').src = currentUploadedBase64;
                 document.getElementById('imagePreviewContainer').classList.remove('hidden');
             } catch (_) {
-                showToast('ပုံဖတ်ရာတွင် အခက်အခဲရှိပါသည်။');
+                showToast(currentLang === 'en' ? 'Unable to read image.' : 'ပုံဖတ်ရာတွင် အခက်အခဲရှိပါသည်။');
             }
         }
         function handleProductSubmit(e) {
@@ -1610,17 +1936,17 @@
                 else { document.getElementById('inputImageUrl').value = p.imageUrl; }
             }
         }
-        function deleteProduct(id) { if (!confirm('ဖျက်ရန် သေချာပါသလား?')) return; products = products.filter(p => p.id !== id); saveProductsToStorage(); renderCatalog(); renderAdminTable(); }
-        function clearAllData() { if (!confirm('အကုန်ရှင်းရန် သေချာပါသလား?')) return; products = []; saveProductsToStorage(); renderCatalog(); renderAdminTable(); }
+        function deleteProduct(id) { if (!confirm(currentLang === 'en' ? 'Delete this item?' : 'ဖျက်ရန် သေချာပါသလား?')) return; products = products.filter(p => p.id !== id); saveProductsToStorage(); renderCatalog(); renderAdminTable(); }
+        function clearAllData() { if (!confirm(currentLang === 'en' ? 'Clear all items?' : 'အကုန်ရှင်းရန် သေချာပါသလား?')) return; products = []; saveProductsToStorage(); renderCatalog(); renderAdminTable(); }
 
         async function loadOrders() {
             const listEl = document.getElementById('ajcOrdersList'); if (!listEl) return;
-            listEl.innerHTML = '<div class="py-4 text-center text-slate-400">Order များ ဆွဲယူနေပါသည်...</div>';
+            listEl.innerHTML = `<div class="py-4 text-center text-slate-400">${currentLang === 'en' ? 'Loading orders...' : 'Order များ ဆွဲယူနေပါသည်...'}</div>`;
             try {
                 const res = await fetch(ORDERS_URL + '?t=' + Date.now());
                 const json = await res.json();
                 const orders = (json && json.orders) ? json.orders : [];
-                if (!orders.length) { listEl.innerHTML = '<div class="py-6 text-center text-slate-400 bg-white rounded-3xl border border-dashed border-slate-200">အမှာစာ မရှိသေးပါ။</div>'; return; }
+                if (!orders.length) { listEl.innerHTML = `<div class="py-6 text-center text-slate-400 bg-white rounded-3xl border border-dashed border-slate-200">${currentLang === 'en' ? 'No orders yet.' : 'အမှာစာ မရှိသေးပါ။'}</div>`; return; }
                 listEl.innerHTML = orders.map(o => {
                     const totalVal = Number(o.total || 0);
                     const deliveryVal = Number(o.deliveryFee || 0);
@@ -1632,19 +1958,19 @@
                             <strong class="text-brand-primary text-xs font-bold">${escapeHtml(o.ordercode || '')}</strong>
                             <span class="text-[10px] text-slate-400">${escapeHtml(o.time || '')}</span>
                         </div>
-                        <div>ဝယ်သူ: <strong class="text-slate-900">${escapeHtml(o.customerName || '-')}</strong> | ဖုန်း: ${escapeHtml(o.phone || '-')}</div>
-                        <div class="text-slate-500">လိပ်စာ: ${escapeHtml(o.address || '-')}</div>
-                        ${deliveryVal > 0 ? `<div class="text-brand-primary font-semibold">ပို့ဆောင်ခ: ${deliveryVal.toLocaleString()} MMK ${o.deliveryZone ? `(${escapeHtml(o.deliveryZone)})` : ''}</div>` : ''}
-                        <div class="text-slate-500">ငွေချေမှု: <span class="text-slate-700 font-semibold">${escapeHtml(o.payment || '-')}</span></div>
-                        ${o.hasKpaySlip === 'Yes' ? `<div class="text-blue-700 font-semibold">KPay Slip: ထည့်သွင်းပြီး</div>` : ''}
-                        ${o.agentRef && o.agentRef !== '-' ? `<div class="text-amber-700 font-semibold">Agent ကိုယ်စားလှယ်: ${escapeHtml(o.agentRef)}</div>` : ''}
-                        <div class="pt-1">ပစ္စည်း: <strong class="text-slate-800">${escapeHtml(o.items || '-')}</strong></div>
+                        <div>${currentLang === 'en' ? 'Buyer' : 'ဝယ်သူ'}: <strong class="text-slate-900">${escapeHtml(o.customerName || '-')}</strong> | ${currentLang === 'en' ? 'Phone' : 'ဖုန်း'}: ${escapeHtml(o.phone || '-')}</div>
+                        <div class="text-slate-500">${currentLang === 'en' ? 'Address' : 'လိပ်စာ'}: ${escapeHtml(o.address || '-')}</div>
+                        ${deliveryVal > 0 ? `<div class="text-brand-primary font-semibold">${currentLang === 'en' ? 'Delivery' : 'ပို့ဆောင်ခ'}: ${deliveryVal.toLocaleString()} MMK ${o.deliveryZone ? `(${escapeHtml(o.deliveryZone)})` : ''}</div>` : ''}
+                        <div class="text-slate-500">${currentLang === 'en' ? 'Payment' : 'ငွေချေမှု'}: <span class="text-slate-700 font-semibold">${escapeHtml(o.payment || '-')}</span></div>
+                        ${o.hasKpaySlip === 'Yes' ? `<div class="text-blue-700 font-semibold">KPay Slip: ${currentLang === 'en' ? 'Attached' : 'ထည့်သွင်းပြီး'}</div>` : ''}
+                        ${o.agentRef && o.agentRef !== '-' ? `<div class="text-amber-700 font-semibold">Agent: ${escapeHtml(o.agentRef)}</div>` : ''}
+                        <div class="pt-1">${currentLang === 'en' ? 'Items' : 'ပစ္စည်း'}: <strong class="text-slate-800">${escapeHtml(o.items || '-')}</strong></div>
                         <div class="text-[11px] text-emerald-700 font-semibold pt-1">Platform 2% Commission: ${fee2.toLocaleString()} MMK</div>
-                        <div class="text-brand-danger font-extrabold text-right pt-1.5 border-t border-slate-100">စုစုပေါင်း: ${totalVal.toLocaleString()} MMK</div>
+                        <div class="text-brand-danger font-extrabold text-right pt-1.5 border-t border-slate-100">${currentLang === 'en' ? 'Total' : 'စုစုပေါင်း'}: ${totalVal.toLocaleString()} MMK</div>
                     </div>
                 `;
                 }).join('');
-            } catch (e) { listEl.innerHTML = '<div class="py-4 text-center text-rose-500">Order စာရင်း ဖတ်မရပါ။</div>'; }
+            } catch (e) { listEl.innerHTML = `<div class="py-4 text-center text-rose-500">${currentLang === 'en' ? 'Failed to load orders.' : 'Order စာရင်း ဖတ်မရပါ။'}</div>`; }
         }
 
         function showToast(msg) {
