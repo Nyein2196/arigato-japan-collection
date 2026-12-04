@@ -105,14 +105,14 @@
                 <div class="relative z-10 flex items-center justify-between gap-2">
                     <div class="space-y-1">
                         <div class="flex items-center gap-1.5 flex-wrap">
-                            <span class="inline-block bg-white/20 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">All-in-One Marketplace</span>
-                            <span class="inline-block bg-amber-400/90 text-slate-950 text-[10px] font-bold px-2 py-0.5 rounded-full">Seller Fee 2%</span>
+                            <span class="inline-block bg-white/20 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">ရန်ကုန် ပို့ဆောင်ခ 4,000 - 6,000 MMK</span>
+                            <span class="inline-block bg-emerald-400/95 text-slate-950 text-[10px] font-bold px-2 py-0.5 rounded-full">အရည်အသွေး စစ်ဆေးပြီး</span>
                         </div>
-                        <h2 class="text-base font-bold leading-snug">ပစ္စည်းမျိုးစုံ ရောင်းဝယ်ရာ</h2>
-                        <p class="text-[11px] text-blue-100">ရန်ကုန်ပို့ဆောင်ခ 4,000 - 6,000 MMK · ပစ္စည်းစုံလင်</p>
+                        <h2 class="text-base font-bold leading-snug">ပစ္စည်းမျိုးစုံ ဈေးဝယ်စင်တာ</h2>
+                        <p class="text-[11px] text-blue-100">ဖုန်း၊ ကား၊ ဂျပန်ပစ္စည်းနှင့် အိမ်သုံးပစ္စည်းစုံ</p>
                     </div>
                     <button onclick="openSellerModal()" class="px-3 py-2 bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold text-[11px] rounded-2xl flex-shrink-0 transition shadow-xs">
-                        ပစ္စည်းတင်ရောင်းမည်
+                        ပစ္စည်းတင်မည်
                     </button>
                 </div>
             </div>
@@ -120,7 +120,7 @@
             <!-- Categories -->
             <div class="space-y-2">
                 <div class="flex items-center justify-between px-1">
-                    <h3 class="text-xs font-bold text-slate-800">Catalog အမျိုးအစားများ</h3>
+                    <h3 class="text-xs font-bold text-slate-800">ကဏ္ဍများ</h3>
                     <span id="catalogCountBadge" class="text-[11px] font-semibold text-slate-500">0 items</span>
                 </div>
                 <div class="overflow-x-auto no-scrollbar pb-1">
@@ -504,11 +504,29 @@
     </div>
 
     <script>
-        const STORAGE_KEY = 'ArigatoJapanCollection_Market_V5';
+        const STORAGE_KEY = 'ArigatoJapanCollection_Market_V6';
         const PLATFORM_COMMISSION_RATE = 0.02; // 2%
         const ADMIN_PASSWORD = 'admin@nyeinchan2026@agjp';
         const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/145niHhn58VKekaje-q8ykIYQ6SbP62ezuNt7aI8UHUM/export?format=csv&sheet=Sheet1';
         const ORDERS_URL = 'https://script.google.com/macros/s/AKfycbw4LY_sKFfEBy05ixryeRZ7M4tIYkQqmq8RxsTZ39-NE5lG_Nv5ewQRp2SWAwNgtTIPOQ/exec';
+
+        const PLACEHOLDER_SVG_DATA_URI = `data:image/svg+xml;utf8,${encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+                <defs>
+                    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#EFF6FF"/>
+                        <stop offset="100%" stop-color="#E2E8F0"/>
+                    </linearGradient>
+                </defs>
+                <rect width="400" height="400" rx="32" fill="url(#bg)"/>
+                <circle cx="200" cy="175" r="64" fill="#DBEAFE"/>
+                <path d="M168 188 L188 164 L204 182 L218 168 L234 188 Z" fill="#2563EB"/>
+                <circle cx="182" cy="154" r="9" fill="#F59E0B"/>
+                <rect x="156" y="142" width="88" height="58" rx="12" fill="none" stroke="#3B82F6" stroke-width="4"/>
+                <text x="200" y="262" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#1E293B">Arigato Collection</text>
+                <text x="200" y="288" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#64748B">ပစ္စည်းပုံ မထည့်ရသေးပါ</text>
+            </svg>
+        `)}`;
 
         const DEFAULT_CATEGORIES = [
             'အားလုံး',
@@ -550,8 +568,16 @@
             renderAdminTable();
             renderNotis();
             loadOrders();
-            pushNoti('Marketplace အဆင်သင့်ပါပြီ', 'ရောင်းသူများ Gallery ထဲမှ ပုံတိုက်ရိုက်တင်နိုင်ပါပြီ။');
+            pushNoti('Marketplace အဆင်သင့်ပါပြီ', 'ပစ္စည်းများ ကြည့်ရှုမှာယူနိုင်ပါပြီ။');
         };
+
+        function getProductImageSrc(imageUrl) {
+            const val = String(imageUrl || '').trim();
+            if (/^https?:\/\//i.test(val) || val.startsWith('data:image')) {
+                return val;
+            }
+            return PLACEHOLDER_SVG_DATA_URI;
+        }
 
         function compressImageFile(file, maxSize = 640, quality = 0.72) {
             return new Promise((resolve, reject) => {
@@ -980,12 +1006,12 @@
             empty.classList.add('hidden');
 
             grid.innerHTML = filtered.map(p => {
-                const hasImg = /^https?:\/\//i.test(p.imageUrl || '') || String(p.imageUrl || '').startsWith('data:image');
+                const imgSrc = getProductImageSrc(p.imageUrl);
                 const qty = cart[p.id] || 0;
                 return `
                     <div class="bg-white border border-slate-200/70 rounded-3xl overflow-hidden shadow-2xs flex flex-col justify-between">
                         <div class="aspect-square bg-slate-50 relative overflow-hidden flex items-center justify-center p-2">
-                            ${hasImg ? `<img src="${escapeAttr(p.imageUrl)}" class="w-full h-full object-cover rounded-2xl">` : `<div class="text-slate-300 text-center"><i class="fa-solid fa-image text-3xl"></i></div>`}
+                            <img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(p.name)}" class="w-full h-full object-cover rounded-2xl">
                         </div>
                         <div class="p-3 pt-1.5 space-y-2 flex flex-col flex-grow justify-between">
                             <div>
@@ -1019,9 +1045,10 @@
             empty.classList.add('hidden');
             tbody.innerHTML = products.map(p => {
                 const fee2 = calculateCommission2Percent(Number(p.price) || 0);
+                const imgSrc = getProductImageSrc(p.imageUrl);
                 return `
                 <tr class="hover:bg-slate-50">
-                    <td class="py-2.5 px-3"><div class="w-8 h-8 rounded-xl bg-slate-100 overflow-hidden flex items-center justify-center text-slate-400">${p.imageUrl ? `<img src="${escapeAttr(p.imageUrl)}" class="w-full h-full object-cover">` : `<i class="fa-solid fa-image text-xs"></i>`}</div></td>
+                    <td class="py-2.5 px-3"><div class="w-8 h-8 rounded-xl bg-slate-100 overflow-hidden flex items-center justify-center text-slate-400"><img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(p.name)}" class="w-full h-full object-cover"></div></td>
                     <td class="py-2.5 px-3"><div class="font-semibold text-slate-900">${escapeHtml(p.name)}</div><div class="text-[10px] text-amber-700">${escapeHtml(p.seller || 'Official')} · 2% Fee: ${fee2.toLocaleString()}</div></td>
                     <td class="py-2.5 px-3 font-bold text-slate-800">${Number(p.price).toLocaleString()}</td>
                     <td class="py-2.5 px-3 text-right whitespace-nowrap space-x-1">
