@@ -505,6 +505,11 @@
 
     <script>
         const STORAGE_KEY = 'ArigatoJapanCollection_Market_V6';
+        const PREVIOUS_STORAGE_KEYS = [
+            'ArigatoJapanCollection_Market_V5',
+            'ArigatoJapanCollection_Market_V4',
+            'ArigatoJapanCollection_Market_V3'
+        ];
         const PLATFORM_COMMISSION_RATE = 0.02; // 2%
         const ADMIN_PASSWORD = 'admin@nyeinchan2026@agjp';
         const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/145niHhn58VKekaje-q8ykIYQ6SbP62ezuNt7aI8UHUM/export?format=csv&sheet=Sheet1';
@@ -956,10 +961,50 @@
             } catch (e) { if (showNotification) pushNoti('Sheet Error', 'Google Sheet ချိတ်မရသေးပါ။'); }
         }
 
+        function migrateFromPreviousStorage() {
+            const merged = [];
+            const seenKeys = new Set();
+            for (const key of PREVIOUS_STORAGE_KEYS) {
+                const raw = localStorage.getItem(key);
+                if (!raw) continue;
+                try {
+                    const parsed = JSON.parse(raw);
+                    if (!Array.isArray(parsed)) continue;
+                    for (const item of parsed) {
+                        if (!item || !item.name) continue;
+                        const dedupeKey = `${String(item.name).toLowerCase()}__${String(item.seller || '').toLowerCase()}__${String(item.price || 0)}`;
+                        if (!seenKeys.has(dedupeKey)) {
+                            seenKeys.add(dedupeKey);
+                            merged.push(item);
+                        }
+                    }
+                } catch (_) {}
+            }
+            return merged;
+        }
+
         function loadProductsFromStorage() {
             const raw = localStorage.getItem(STORAGE_KEY);
-            if (raw) { try { products = JSON.parse(raw); } catch (_) { products = [...DEFAULT_PRODUCTS]; } }
-            else { products = [...DEFAULT_PRODUCTS]; saveProductsToStorage(); }
+            if (raw) {
+                try {
+                    products = JSON.parse(raw);
+                    const migrated = migrateFromPreviousStorage();
+                    if (migrated.length > 0) {
+                        const existingKeys = new Set(products.map(p => `${String(p.name || '').toLowerCase()}__${String(p.seller || '').toLowerCase()}__${String(p.price || 0)}`));
+                        const extraItems = migrated.filter(m => !existingKeys.has(`${String(m.name || '').toLowerCase()}__${String(m.seller || '').toLowerCase()}__${String(m.price || 0)}`));
+                        if (extraItems.length > 0) {
+                            products = [...extraItems, ...products];
+                            saveProductsToStorage();
+                        }
+                    }
+                } catch (_) {
+                    products = [...DEFAULT_PRODUCTS];
+                }
+            } else {
+                const migrated = migrateFromPreviousStorage();
+                products = migrated.length > 0 ? migrated : [...DEFAULT_PRODUCTS];
+                saveProductsToStorage();
+            }
         }
         function saveProductsToStorage() {
             try {
