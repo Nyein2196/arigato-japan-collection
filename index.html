@@ -73,8 +73,8 @@
                     </div>
                     <div class="bg-slate-50 border border-slate-100 rounded-2xl p-2">
                         <i class="fa-solid fa-wallet text-emerald-600 text-sm mb-1 block"></i>
-                        <span class="text-[10px] font-bold text-slate-700 block">KPay Slip</span>
-                        <span id="featKpaySub" class="text-[9px] text-slate-500">လွယ်ကူစွာ ပို့နိုင်</span>
+                        <span id="featKpaySub" class="text-[10px] font-bold text-slate-700 block">KPay Slip</span>
+                        <span id="featKpaySub2" class="text-[9px] text-slate-500">လွယ်ကူစွာ ပို့နိုင်</span>
                     </div>
                     <div class="bg-slate-50 border border-slate-100 rounded-2xl p-2">
                         <i class="fa-solid fa-store text-amber-500 text-sm mb-1 block"></i>
@@ -119,7 +119,7 @@
         </div>
     </div>
 
-    <!-- App Header (11825 Style Brand + Actions + Language Toggle + Search Pill) -->
+    <!-- App Header -->
     <header class="bg-white/95 backdrop-blur sticky top-0 z-30 border-b border-slate-200/80 px-4 pt-2.5 pb-3">
         <div class="max-w-md mx-auto space-y-2.5">
             <div class="flex items-center justify-between gap-2">
@@ -154,7 +154,7 @@
                 </div>
             </div>
 
-            <!-- Search Pill (11825 Style) -->
+            <!-- Search Pill -->
             <div class="relative flex items-center">
                 <i class="fa-solid fa-magnifying-glass absolute left-3.5 text-slate-400 text-xs pointer-events-none"></i>
                 <input type="text" id="searchInput" oninput="renderCatalog()" placeholder="ဖုန်း၊ ကား၊ ပစ္စည်း သို့မဟုတ် ဆိုင်အမည် ရှာရန်..."
@@ -188,57 +188,63 @@
     <!-- Main Container -->
     <main class="max-w-md mx-auto w-full flex-grow px-3.5 pt-3 space-y-3.5">
 
-        <!-- ================= MARKETPLACE SHOP VIEW (11825 STYLE) ================= -->
-        <section id="catalogSection" class="space-y-3.5">
-            <!-- Hero Promo Banner (11825 Style) -->
-            <div class="bg-gradient-to-r from-rose-600 via-brand-primary to-indigo-700 text-white rounded-2xl px-4 py-3 shadow-xs flex items-center justify-between gap-2">
-                <div class="space-y-0.5">
-                    <div class="flex items-center gap-1.5 flex-wrap">
-                        <span class="bg-amber-300 text-slate-950 text-[9px] font-extrabold px-2 py-0.5 rounded-full uppercase">Featured Deals</span>
-                        <span id="bannerDeliveryText" class="text-[10px] font-semibold text-blue-100">ရန်ကုန် ပို့ဆောင်ခ 4,000 - 6,000 MMK</span>
+        <!-- ================= FULL SPLIT CATALOG VIEW (11826_2 / 11827_2 STYLE) ================= -->
+        <section id="catalogSection" class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-2xs">
+            <!-- Choice / Delivery Ribbon -->
+            <div class="bg-amber-100/90 text-amber-900 px-3 py-1.5 text-[10px] font-bold flex items-center justify-between">
+                <span><i class="fa-solid fa-truck-fast text-amber-700 mr-1"></i><span id="fullCatShipText">Free shipping on all Choice items · Yangon 4,000 - 6,000 MMK</span></span>
+                <span class="px-1.5 py-0.5 bg-amber-300 text-slate-950 rounded text-[9px] font-extrabold">Choice</span>
+            </div>
+
+            <!-- Split Area: Left Vertical Categories + Right Brand+ & Sub-Category Grid -->
+            <div class="flex min-h-[460px] max-h-[600px]">
+                <!-- Left Category Sidebar -->
+                <aside class="w-28 sm:w-32 bg-slate-100/85 border-r border-slate-200/80 overflow-y-auto no-scrollbar flex-shrink-0">
+                    <ul id="fullCatLeftList" class="divide-y divide-slate-200/50 text-[11px]"></ul>
+                </aside>
+
+                <!-- Right Sub-Category & Brand Panel -->
+                <div class="flex-1 p-2.5 overflow-y-auto no-scrollbar space-y-2.5">
+                    <!-- Brand+ Strip -->
+                    <div class="space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold text-slate-900">Brand<span class="text-rose-600 font-black">+</span></span>
+                            <span id="fullCatActiveTitle" class="text-[10px] font-bold text-slate-500">For you</span>
+                        </div>
+                        <div id="fullCatBrandStrip" class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
                     </div>
-                    <h2 id="bannerMainTitle" class="text-sm font-extrabold leading-snug">ပစ္စည်းမျိုးစုံ ဈေးဝယ်စင်တာ · KPay Slip</h2>
-                </div>
-                <button onclick="openSellerModal()" id="bannerActionBtn" class="px-3 py-1.5 bg-white text-slate-900 hover:bg-amber-50 font-extrabold text-[10px] rounded-xl flex-shrink-0 transition shadow-2xs">
-                    တင်ရန်
-                </button>
-            </div>
 
-            <!-- Top Deals Horizontal Card Strip (11825 Style) -->
-            <div class="bg-gradient-to-b from-rose-500 to-red-600 rounded-2xl p-2.5 shadow-2xs space-y-2">
-                <div class="flex items-center justify-between px-1 text-white">
-                    <div class="flex items-center gap-1.5">
-                        <span id="dealsSectionTitle" class="text-xs font-extrabold tracking-tight">အထူးရွေးချယ်စရာ ပစ္စည်းများ</span>
-                        <span class="bg-white/20 text-[9px] font-bold px-2 py-0.5 rounded-full">Top Picks</span>
+                    <!-- For you / Brand Filter Pills -->
+                    <div class="flex items-center justify-between gap-1.5 border-b border-slate-100 pb-2">
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" id="fullCatTabForYou" onclick="setFullCatTab('foryou')" class="px-3 py-1 rounded-full text-[10px] font-bold bg-rose-50 text-rose-600 border border-rose-200">For you</button>
+                            <button type="button" id="fullCatTabBrand" onclick="setFullCatTab('brand')" class="px-3 py-1 rounded-full text-[10px] font-bold bg-slate-50 text-slate-600 border border-slate-200">Brand</button>
+                        </div>
+                        <span id="catalogCountBadge" class="text-[10px] font-semibold text-slate-400">0 items</span>
                     </div>
-                    <span id="featuredCountBadge" class="text-[10px] font-semibold text-rose-100">0 deals</span>
-                </div>
-                <div id="featuredDealsRow" class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
-            </div>
 
-            <!-- Icon Category Strip (11825 Style) -->
-            <div class="bg-white rounded-2xl p-2.5 border border-slate-200/70 shadow-2xs">
-                <div class="flex items-center justify-between px-1 mb-2">
-                    <h3 id="categoriesHeading" class="text-xs font-bold text-slate-800">ကဏ္ဍများ</h3>
-                    <span id="catalogCountBadge" class="text-[10px] font-semibold text-slate-500">0 items</span>
-                </div>
-                <div class="overflow-x-auto no-scrollbar">
-                    <ul id="categoryFilters" class="flex items-start gap-2.5 text-center whitespace-nowrap"></ul>
-                </div>
-            </div>
+                    <!-- 3-Column Sub-Category Grid -->
+                    <div id="fullCatSubGrid" class="grid grid-cols-3 gap-2"></div>
 
-            <!-- More To Love / 2-Column Product Grid (11825 Style) -->
-            <div class="space-y-2">
-                <div class="flex items-center justify-between px-1">
-                    <h3 id="productGridHeading" class="text-sm font-extrabold text-slate-900">ပစ္စည်းစာရင်း</h3>
-                    <span id="productGridHint" class="text-[10px] font-semibold text-slate-400">နှိပ်၍ အသေးစိတ်ကြည့်ပါ</span>
-                </div>
-                <div id="productGrid" class="grid grid-cols-2 gap-2.5"></div>
-            </div>
+                    <div id="emptyCatalogState" class="hidden text-center py-8 text-slate-400 text-xs">
+                        <i class="fa-solid fa-box-open text-2xl text-slate-300 mb-1 block"></i>
+                        <p id="emptyCatalogText">ပစ္စည်းများ မရှိသေးပါ</p>
+                    </div>
 
-            <div id="emptyCatalogState" class="hidden text-center py-12 bg-white rounded-3xl border border-dashed border-slate-200">
-                <i class="fa-solid fa-box-open text-3xl text-slate-300 mb-2 block"></i>
-                <p id="emptyCatalogText" class="text-xs font-semibold text-slate-500">ပစ္စည်းများ မရှိသေးပါ</p>
+                    <!-- Bottom Dual Promo Box -->
+                    <div class="grid grid-cols-2 gap-1.5 pt-1">
+                        <div onclick="pickFullCategory('auto')" class="cursor-pointer bg-slate-900 text-white rounded-xl p-2 flex flex-col justify-between">
+                            <span class="text-[8px] font-bold bg-rose-600 px-1.5 py-0.5 rounded w-fit">OFFICIAL</span>
+                            <p class="text-[10px] font-extrabold leading-tight mt-1">365 Days Replacement</p>
+                            <span class="text-[8px] text-slate-300">Auto & Moto Gear</span>
+                        </div>
+                        <div onclick="pickFullCategory('electronics')" class="cursor-pointer bg-gradient-to-r from-rose-600 to-red-500 text-white rounded-xl p-2 flex flex-col justify-between">
+                            <span class="text-[8px] font-bold bg-amber-300 text-slate-950 px-1.5 py-0.5 rounded w-fit">HOT SALE</span>
+                            <p class="text-[10px] font-extrabold leading-tight mt-1">AI Smart Glasses · 1800MP</p>
+                            <span class="text-[8px] text-rose-100">Tap to view</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -312,7 +318,7 @@
                 </div>
                 <div class="bg-white p-2.5 rounded-2xl border border-slate-200/80 text-center">
                     <span id="statCategoriesLabel" class="text-[10px] text-slate-400 block">အမျိုးအစား</span>
-                    <span id="totalCategoriesCount" class="text-sm font-bold text-slate-900">10</span>
+                    <span id="totalCategoriesCount" class="text-sm font-bold text-slate-900">26</span>
                 </div>
                 <div class="bg-white p-2.5 rounded-2xl border border-slate-200/80 text-center">
                     <span id="statFeeLabel" class="text-[10px] text-emerald-700 font-semibold block">2% Fee ခန့်မှန်း</span>
@@ -465,16 +471,32 @@
                 <div>
                     <label id="sellerCatLabel" class="block font-semibold text-slate-700 mb-1">Catalog အမျိုးအစား *</label>
                     <select id="sellerProdCategory" onchange="toggleCustomCategory('seller')" required class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-brand-primary">
-                        <option value="ဖုန်းနှင့် တက်ဘလက်">ဖုန်းနှင့် တက်ဘလက်</option>
-                        <option value="ဖုန်းအပိုပစ္စည်းနှင့် ဆက်စပ်ပစ္စည်း">ဖုန်းအပိုပစ္စည်းနှင့် ဆက်စပ်ပစ္စည်း</option>
-                        <option value="ကားနှင့် မော်တော်ယာဉ်">ကားနှင့် မော်တော်ယာဉ်</option>
-                        <option value="ကားအပိုပစ္စည်းနှင့် ဆက်စပ်ပစ္စည်း">ကားအပိုပစ္စည်းနှင့် ဆက်စပ်ပစ္စည်း</option>
-                        <option value="လျှပ်စစ်နှင့် အီလက်ထရွန်းနစ်ပစ္စည်း">လျှပ်စစ်နှင့် အီလက်ထရွန်းနစ်ပစ္စည်း</option>
-                        <option value="အိမ်သုံးနှင့် မီးဖိုချောင်သုံးပစ္စည်း">အိမ်သုံးနှင့် မီးဖိုချောင်သုံးပစ္စည်း</option>
-                        <option value="ဂျပန်အိုးခွက်ပန်ကန်">ဂျပန်အိုးခွက်ပန်ကန်</option>
-                        <option value="လူသုံးကုန်နှင့် အလှကုန်">လူသုံးကုန်နှင့် အလှကုန်</option>
-                        <option value="ကလေးကစားစရာ">ကလေးကစားစရာ</option>
-                        <option value="ဖက်ရှင်နှင့် အဝတ်အထည်">ဖက်ရှင်နှင့် အဝတ်အထည်</option>
+                        <option value="For you">For you</option>
+                        <option value="Automotive">Automotive</option>
+                        <option value="Appliances">Appliances</option>
+                        <option value="Women's Clothing">Women's Clothing</option>
+                        <option value="Men's Clothing">Men's Clothing</option>
+                        <option value="Toys & Games">Toys & Games</option>
+                        <option value="Beauty & Health">Beauty & Health</option>
+                        <option value="Cell Phones & Accessories">Cell Phones & Accessories</option>
+                        <option value="Home & Living">Home & Living</option>
+                        <option value="Furniture">Furniture</option>
+                        <option value="Jewelry & Accessories">Jewelry & Accessories</option>
+                        <option value="Shoes">Shoes</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Tools & Home Improvement">Tools & Home Improvement</option>
+                        <option value="Sports & Outdoors">Sports & Outdoors</option>
+                        <option value="Pet Supplies">Pet Supplies</option>
+                        <option value="Hair Extensions & Wigs">Hair Extensions & Wigs</option>
+                        <option value="Office & School Supplies">Office & School Supplies</option>
+                        <option value="Bags & Luggage">Bags & Luggage</option>
+                        <option value="Baby & Maternity">Baby & Maternity</option>
+                        <option value="Food & Grocery">Food & Grocery</option>
+                        <option value="Novelty & Special Use">Novelty & Special Use</option>
+                        <option value="Motorcycles & Powersports">Motorcycles & Powersports</option>
+                        <option value="Business, Industry & Science">Business, Industry & Science</option>
+                        <option value="Arts, Crafts & Sewing">Arts, Crafts & Sewing</option>
+                        <option value="Books & Media">Books & Media</option>
                         <option value="__CUSTOM__">+ အခြားအမျိုးအစားသစ် ထည့်ရန်</option>
                     </select>
                     <input type="text" id="sellerCustomCategory" placeholder="အမျိုးအစားသစ် အမည်ရိုက်ထည့်ပါ"
@@ -637,16 +659,32 @@
                 <div>
                     <label id="admCatLabel" class="block font-semibold text-slate-700 mb-1">Catalog အမျိုးအစား *</label>
                     <select id="inputCategory" onchange="toggleCustomCategory('admin')" required class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-brand-primary">
-                        <option value="ဖုန်းနှင့် တက်ဘလက်">ဖုန်းနှင့် တက်ဘလက်</option>
-                        <option value="ဖုန်းအပိုပစ္စည်းနှင့် ဆက်စပ်ပစ္စည်း">ဖုန်းအပိုပစ္စည်းနှင့် ဆက်စပ်ပစ္စည်း</option>
-                        <option value="ကားနှင့် မော်တော်ယာဉ်">ကားနှင့် မော်တော်ယာဉ်</option>
-                        <option value="ကားအပိုပစ္စည်းနှင့် ဆက်စပ်ပစ္စည်း">ကားအပိုပစ္စည်းနှင့် ဆက်စပ်ပစ္စည်း</option>
-                        <option value="လျှပ်စစ်နှင့် အီလက်ထရွန်းနစ်ပစ္စည်း">လျှပ်စစ်နှင့် အီလက်ထရွန်းနစ်ပစ္စည်း</option>
-                        <option value="အိမ်သုံးနှင့် မီးဖိုချောင်သုံးပစ္စည်း">အိမ်သုံးနှင့် မီးဖိုချောင်သုံးပစ္စည်း</option>
-                        <option value="ဂျပန်အိုးခွက်ပန်ကန်">ဂျပန်အိုးခွက်ပန်ကန်</option>
-                        <option value="လူသုံးကုန်နှင့် အလှကုန်">လူသုံးကုန်နှင့် အလှကုန်</option>
-                        <option value="ကလေးကစားစရာ">ကလေးကစားစရာ</option>
-                        <option value="ဖက်ရှင်နှင့် အဝတ်အထည်">ဖက်ရှင်နှင့် အဝတ်အထည်</option>
+                        <option value="For you">For you</option>
+                        <option value="Automotive">Automotive</option>
+                        <option value="Appliances">Appliances</option>
+                        <option value="Women's Clothing">Women's Clothing</option>
+                        <option value="Men's Clothing">Men's Clothing</option>
+                        <option value="Toys & Games">Toys & Games</option>
+                        <option value="Beauty & Health">Beauty & Health</option>
+                        <option value="Cell Phones & Accessories">Cell Phones & Accessories</option>
+                        <option value="Home & Living">Home & Living</option>
+                        <option value="Furniture">Furniture</option>
+                        <option value="Jewelry & Accessories">Jewelry & Accessories</option>
+                        <option value="Shoes">Shoes</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Tools & Home Improvement">Tools & Home Improvement</option>
+                        <option value="Sports & Outdoors">Sports & Outdoors</option>
+                        <option value="Pet Supplies">Pet Supplies</option>
+                        <option value="Hair Extensions & Wigs">Hair Extensions & Wigs</option>
+                        <option value="Office & School Supplies">Office & School Supplies</option>
+                        <option value="Bags & Luggage">Bags & Luggage</option>
+                        <option value="Baby & Maternity">Baby & Maternity</option>
+                        <option value="Food & Grocery">Food & Grocery</option>
+                        <option value="Novelty & Special Use">Novelty & Special Use</option>
+                        <option value="Motorcycles & Powersports">Motorcycles & Powersports</option>
+                        <option value="Business, Industry & Science">Business, Industry & Science</option>
+                        <option value="Arts, Crafts & Sewing">Arts, Crafts & Sewing</option>
+                        <option value="Books & Media">Books & Media</option>
                         <option value="__CUSTOM__">+ Custom Category</option>
                     </select>
                     <input type="text" id="adminCustomCategory" placeholder="Custom category name"
@@ -679,19 +717,70 @@
     </div>
 
     <script>
-        const STORAGE_KEY = 'ArigatoJapanCollection_Market_V6';
+        const STORAGE_KEY = 'ArigatoJapanCollection_Market_V7';
         const WELCOME_SEEN_KEY = 'ArigatoJapanCollection_WelcomeSeen_V1';
         const USER_PROFILE_KEY = 'ArigatoJapanCollection_UserProfile_V1';
         const LANG_STORAGE_KEY = 'ArigatoJapanCollection_Lang_V1';
         const PREVIOUS_STORAGE_KEYS = [
+            'ArigatoJapanCollection_Market_V6',
             'ArigatoJapanCollection_Market_V5',
-            'ArigatoJapanCollection_Market_V4',
-            'ArigatoJapanCollection_Market_V3'
+            'ArigatoJapanCollection_Market_V4'
         ];
-        const PLATFORM_COMMISSION_RATE = 0.02; // 2%
+        const PLATFORM_COMMISSION_RATE = 0.02;
         const ADMIN_PASSWORD = 'admin@nyeinchan2026@agjp';
         const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/145niHhn58VKekaje-q8ykIYQ6SbP62ezuNt7aI8UHUM/export?format=csv&sheet=Sheet1';
         const ORDERS_URL = 'https://script.google.com/macros/s/AKfycbw4LY_sKFfEBy05ixryeRZ7M4tIYkQqmq8RxsTZ39-NE5lG_Nv5ewQRp2SWAwNgtTIPOQ/exec';
+
+        const FULL_CATEGORIES = [
+            { id: 'foryou', en: 'For you', my: 'သင့်အတွက်' },
+            { id: 'auto', en: 'Automotive', my: 'မော်တော်ယာဉ်' },
+            { id: 'appliances', en: 'Appliances', my: 'လျှပ်စစ်ပစ္စည်း' },
+            { id: 'women', en: "Women's Clothing", my: 'အမျိုးသမီးဝတ်' },
+            { id: 'men', en: "Men's Clothing", my: 'အမျိုးသားဝတ်' },
+            { id: 'toys', en: 'Toys & Games', my: 'ကစားစရာများ' },
+            { id: 'beauty', en: 'Beauty & Health', my: 'အလှကုန်နှင့်ကျန်းမာရေး' },
+            { id: 'phones', en: 'Cell Phones & Accessories', my: 'ဖုန်းနှင့် ဆက်စပ်ပစ္စည်း' },
+            { id: 'home', en: 'Home & Living', my: 'အိမ်သုံးပစ္စည်း' },
+            { id: 'furniture', en: 'Furniture', my: 'ပရိဘောဂ' },
+            { id: 'jewelry', en: 'Jewelry & Accessories', my: 'လက်ဝတ်ရတနာ' },
+            { id: 'shoes', en: 'Shoes', my: 'ဖိနပ်မျိုးစုံ' },
+            { id: 'electronics', en: 'Electronics', my: 'အီလက်ထရွန်းနစ်' },
+            { id: 'tools', en: 'Tools & Home Improvement', my: 'ကိရိယာတန်ဆာပလာ' },
+            { id: 'sports', en: 'Sports & Outdoors', my: 'အားကစားပစ္စည်း' },
+            { id: 'pets', en: 'Pet Supplies', my: 'အိမ်မွေးတိရစ္ဆာန်ပစ္စည်း' },
+            { id: 'hair', en: 'Hair Extensions & Wigs', my: 'ဆံပင်နှင့်ဝစ်ဂ်များ' },
+            { id: 'office', en: 'Office & School Supplies', my: 'ရုံးသုံးနှင့်ကျောင်းသုံး' },
+            { id: 'bags', en: 'Bags & Luggage', my: 'အိတ်မျိုးစုံ' },
+            { id: 'baby', en: 'Baby & Maternity', my: 'ကလေးနှင့်မိခင်သုံး' },
+            { id: 'food', en: 'Food & Grocery', my: 'စားသောက်ကုန်' },
+            { id: 'novelty', en: 'Novelty & Special Use', my: 'အထူးပစ္စည်းများ' },
+            { id: 'moto', en: 'Motorcycles & Powersports', my: 'ဆိုင်ကယ်နှင့်အပိုပစ္စည်း' },
+            { id: 'business', en: 'Business, Industry & Science', my: 'စီးပွားရေးနှင့်စက်မှု' },
+            { id: 'arts', en: 'Arts, Crafts & Sewing', my: 'အနုပညာနှင့်ချုပ်လုပ်မှု' },
+            { id: 'books', en: 'Books & Media', my: 'စာအုပ်နှင့်မီဒီယာ' }
+        ];
+
+        const BRANDS = [
+            { name: 'SucceBuy', cls: 'bg-rose-600 text-white' },
+            { name: 'podofo', cls: 'bg-slate-900 text-white' },
+            { name: 'KAYOU', cls: 'bg-amber-400 text-slate-950' },
+            { name: 'NICECNC', cls: 'bg-black text-white' },
+            { name: 'NIUXIA', cls: 'bg-cyan-800 text-white' }
+        ];
+
+        const BASE_SUB_ITEMS = [
+            { id: 'sub_moto', seller: 'Arigato Official', stockType: 'own', name: 'Motorcycles', myName: 'မော်တော်ဆိုင်ကယ်', category: 'Motorcycles & Powersports', price: 1250000, stock: 5, imageUrl: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=240&q=75' },
+            { id: 'sub_emoto', seller: 'Arigato Official', stockType: 'own', name: 'Electric Motorcycles', myName: 'လျှပ်စစ်ဆိုင်ကယ်', category: 'Motorcycles & Powersports', price: 1650000, stock: 4, imageUrl: 'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=240&q=75' },
+            { id: 'sub_air', seller: 'Japan Auto Myanmar', stockType: 'seller', name: 'Aircraft & Vehicles', myName: 'ယာဉ်နှင့်ဒရုန်း', category: 'Automotive', price: 850000, stock: 3, imageUrl: 'https://images.unsplash.com/photo-1527977966376-1c8408f9f108?w=240&q=75' },
+            { id: 'sub_apparel', seller: 'Arigato Official', stockType: 'own', name: 'Apparel & Clothing', myName: 'ဝတ်စုံနှင့်အဝတ်အထည်', category: "Men's Clothing", price: 85000, stock: 12, imageUrl: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=240&q=75' },
+            { id: 'sub_helmet', seller: 'Moto Gear Hub', stockType: 'seller', name: 'Helmets & Protection', myName: 'ဆောင်းဦးထုပ်နှင့်ကာကွယ်', category: 'Motorcycles & Powersports', price: 45000, stock: 10, imageUrl: 'https://images.unsplash.com/photo-1558611848-73f7eb4001a1?w=240&q=75' },
+            { id: 'sub_kart', seller: 'Arigato Official', stockType: 'own', name: 'Karts & Scooters', myName: 'စကူတာနှင့်ဂိုကတ်', category: 'Sports & Outdoors', price: 350000, stock: 6, imageUrl: 'https://images.unsplash.com/photo-1517649763962-0c623266010b?w=240&q=75' },
+            { id: 'sub_atv', seller: 'Japan Auto Myanmar', stockType: 'seller', name: 'ATV/UTV/SSV', myName: 'လေးဘီးဆိုင်ကယ်', category: 'Automotive', price: 2800000, stock: 2, imageUrl: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=240&q=75' },
+            { id: 'sub_tools', seller: 'Auto Parts Pro', stockType: 'seller', name: 'Diagnostic & Repair Tools', myName: 'ပြင်ဆင်ရေးကိရိယာ', category: 'Tools & Home Improvement', price: 65000, stock: 15, imageUrl: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=240&q=75' },
+            { id: 'sub_wheels', seller: 'Auto Parts Pro', stockType: 'seller', name: 'Wheels & Tires', myName: 'တာယာနှင့်ဘီး', category: 'Automotive', price: 120000, stock: 8, imageUrl: 'https://images.unsplash.com/photo-1578844251758-2f71da64c96f?w=240&q=75' },
+            { id: 'sub_guards', seller: 'Arigato Official', stockType: 'own', name: 'Protection & Guards', myName: 'အကာအကွယ်ပစ္စည်း', category: 'Tools & Home Improvement', price: 35000, stock: 20, imageUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=240&q=75' },
+            { id: 'sub_luggage', seller: 'Arigato Official', stockType: 'own', name: 'Luggage & Bags', myName: 'ခရီးဆောင်အိတ်', category: 'Bags & Luggage', price: 55000, stock: 9, imageUrl: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=240&q=75' }
+        ];
 
         const I18N = {
             my: {
@@ -704,7 +793,8 @@
                 welcomeGreeting: 'ကြိုဆိုပါသည်',
                 welcomeSubtitle: 'ကိုယ်ပိုင်စတော့၊ ရောင်းသူပစ္စည်းနှင့် KPay ဝန်ဆောင်မှု',
                 featDeliveryTitle: 'ရန်ကုန်ပို့ဆောင်ခ',
-                featKpaySub: 'လွယ်ကူစွာ ပို့နိုင်',
+                featKpaySub: 'KPay Slip',
+                featKpaySub2: 'လွယ်ကူစွာ ပို့နိုင်',
                 featMarketTitle: 'ရောင်း/ဝယ်',
                 featMarketSub: 'စုံလင်သော ပစ္စည်း',
                 welcomeProfileLabel: 'ဝယ်သူအချက်အလက် ထည့်သွင်းရန်',
@@ -716,13 +806,7 @@
                 notiClear: 'ရှင်းမည်',
                 notiEmpty: 'Notification မရှိသေးပါ။',
                 agentPrefix: 'ကိုယ်စားလှယ်:',
-                bannerDelivery: 'ရန်ကုန် ပို့ဆောင်ခ 4,000 - 6,000 MMK',
-                bannerTitle: 'ပစ္စည်းမျိုးစုံ ဈေးဝယ်စင်တာ · KPay Slip',
-                bannerBtn: 'တင်ရန်',
-                dealsTitle: 'အထူးရွေးချယ်စရာ ပစ္စည်းများ',
-                categoriesHeading: 'ကဏ္ဍများ',
-                gridHeading: 'ပစ္စည်းစာရင်း',
-                gridHint: 'နှိပ်၍ အသေးစိတ်ကြည့်ပါ',
+                fullCatShipText: 'ရန်ကုန် ပို့ဆောင်ခ 4,000 - 6,000 MMK · Choice ပစ္စည်းများ',
                 emptyCatalog: 'ပစ္စည်းများ မရှိသေးပါ',
                 ordersHeading: 'အမှာစာ စာရင်းများ',
                 ordersSub: 'Google Sheet မှ အမှာစာများ (Delivery + 2% Fee)',
@@ -796,12 +880,13 @@
                 locSub: '<i class="fa-solid fa-location-dot mr-0.5"></i>Yangon · 09-690331581',
                 welcomeLocBadge: '<i class="fa-solid fa-location-dot mr-1"></i>Yangon · 09-690331581',
                 sellBtn: '<i class="fa-solid fa-plus mr-0.5"></i> Sell',
-                searchPh: 'Search phones, cars, items, or shops...',
+                searchPh: 'Search Ear Buds, Helmets, Tools, Electronics...',
                 signBtn: '<i class="fa-solid fa-user text-[9px] mr-0.5"></i> Sign In',
                 welcomeGreeting: 'Welcome to',
                 welcomeSubtitle: 'Own stock, seller items & KPay support',
                 featDeliveryTitle: 'Yangon Delivery',
-                featKpaySub: 'Easy slip upload',
+                featKpaySub: 'KPay Slip',
+                featKpaySub2: 'Easy slip upload',
                 featMarketTitle: 'Buy & Sell',
                 featMarketSub: 'Wide catalog',
                 welcomeProfileLabel: 'Quick Buyer Profile',
@@ -813,13 +898,7 @@
                 notiClear: 'Clear',
                 notiEmpty: 'No notifications yet.',
                 agentPrefix: 'Agent:',
-                bannerDelivery: 'Yangon Delivery 4,000 - 6,000 MMK',
-                bannerTitle: 'Multi-Category Storefront · KPay Slip',
-                bannerBtn: 'List Item',
-                dealsTitle: 'Top Picks & Deals',
-                categoriesHeading: 'Categories',
-                gridHeading: 'All Products',
-                gridHint: 'Tap item for details',
+                fullCatShipText: 'Free shipping on all Choice items · Yangon 4,000 - 6,000 MMK',
                 emptyCatalog: 'No products available',
                 ordersHeading: 'Orders',
                 ordersSub: 'Orders from Google Sheet (Delivery + 2% Fee)',
@@ -908,33 +987,11 @@
             </svg>
         `)}`;
 
-        const CATEGORY_ICONS = {
-            'အားလုံး': { icon: 'fa-solid fa-border-all', bg: 'bg-rose-50 text-rose-600' },
-            'ဖုန်းနှင့် တက်ဘလက်': { icon: 'fa-solid fa-mobile-screen-button', bg: 'bg-blue-50 text-blue-600' },
-            'ဖုန်းအပိုပစ္စည်းနှင့် ဆက်စပ်ပစ္စည်း': { icon: 'fa-solid fa-charging-station', bg: 'bg-cyan-50 text-cyan-700' },
-            'ကားနှင့် မော်တော်ယာဉ်': { icon: 'fa-solid fa-car', bg: 'bg-indigo-50 text-indigo-600' },
-            'ကားအပိုပစ္စည်းနှင့် ဆက်စပ်ပစ္စည်း': { icon: 'fa-solid fa-gear', bg: 'bg-slate-100 text-slate-700' },
-            'လျှပ်စစ်နှင့် အီလက်ထရွန်းနစ်ပစ္စည်း': { icon: 'fa-solid fa-bolt', bg: 'bg-amber-50 text-amber-600' },
-            'အိမ်သုံးနှင့် မီးဖိုချောင်သုံးပစ္စည်း': { icon: 'fa-solid fa-couch', bg: 'bg-emerald-50 text-emerald-700' },
-            'ဂျပန်အိုးခွက်ပန်ကန်': { icon: 'fa-solid fa-utensils', bg: 'bg-orange-50 text-orange-600' },
-            'လူသုံးကုန်နှင့် အလှကုန်': { icon: 'fa-solid fa-sparkles', bg: 'bg-pink-50 text-pink-600' },
-            'ကလေးကစားစရာ': { icon: 'fa-solid fa-puzzle-piece', bg: 'bg-purple-50 text-purple-600' },
-            'ဖက်ရှင်နှင့် အဝတ်အထည်': { icon: 'fa-solid fa-shirt', bg: 'bg-teal-50 text-teal-700' }
-        };
-
-        const DEFAULT_CATEGORIES = Object.keys(CATEGORY_ICONS);
-
-        const DEFAULT_PRODUCTS = [
-            { id: '1', seller: 'Arigato Official', stockType: 'own', name: 'ဂျပန်အိုးခွက်ပန်ကန် A5 Set', category: 'ဂျပန်အိုးခွက်ပန်ကန်', price: 15000, stock: 10, imageUrl: '' },
-            { id: '2', seller: 'Yangon Mobile Hub', stockType: 'seller', name: 'iPhone 13 128GB (Used)', category: 'ဖုန်းနှင့် တက်ဘလက်', price: 950000, stock: 3, imageUrl: '' },
-            { id: '3', seller: 'Arigato Official', stockType: 'own', name: '20W Fast Charger & Cable Set', category: 'ဖုန်းအပိုပစ္စည်းနှင့် ဆက်စပ်ပစ္စည်း', price: 18000, stock: 30, imageUrl: '' },
-            { id: '4', seller: 'Japan Auto Myanmar', stockType: 'seller', name: 'Toyota Wish 2009 Model', category: 'ကားနှင့် မော်တော်ယာဉ်', price: 48000000, stock: 1, imageUrl: '' },
-            { id: '5', seller: 'Auto Parts Pro', stockType: 'seller', name: 'Car Dashcam Full HD + Wiper Set', category: 'ကားအပိုပစ္စည်းနှင့် ဆက်စပ်ပစ္စည်း', price: 65000, stock: 12, imageUrl: '' }
-        ];
-
         let products = [];
         let cart = {};
-        let activeCategory = 'အားလုံး';
+        let activeFullCategory = 'foryou';
+        let activeSubTab = 'foryou';
+        let expandedCatalogAll = false;
         let currentUploadedBase64 = '';
         let sellerUploadedBase64 = '';
         let kpaySlipBase64 = '';
@@ -962,6 +1019,7 @@
             setText('welcomeSubtitleText', t.welcomeSubtitle);
             setText('featDeliveryTitle', t.featDeliveryTitle);
             setText('featKpaySub', t.featKpaySub);
+            setText('featKpaySub2', t.featKpaySub2);
             setText('featMarketTitle', t.featMarketTitle);
             setText('featMarketSub', t.featMarketSub);
             setText('welcomeProfileLabel', t.welcomeProfileLabel);
@@ -973,13 +1031,7 @@
             setText('notiClearBtn', t.notiClear);
             setText('notiEmpty', t.notiEmpty);
             setText('agentRefPrefix', t.agentPrefix);
-            setText('bannerDeliveryText', t.bannerDelivery);
-            setText('bannerMainTitle', t.bannerTitle);
-            setText('bannerActionBtn', t.bannerBtn);
-            setText('dealsSectionTitle', t.dealsTitle);
-            setText('categoriesHeading', t.categoriesHeading);
-            setText('productGridHeading', t.gridHeading);
-            setText('productGridHint', t.gridHint);
+            setText('fullCatShipText', t.fullCatShipText);
             setText('emptyCatalogText', t.emptyCatalog);
             setText('ordersHeading', t.ordersHeading);
             setText('ordersSubheading', t.ordersSub);
@@ -1046,7 +1098,6 @@
             setText('admCancelBtn', t.admCancelBtn);
             setText('admSaveBtn', t.admSaveBtn);
 
-            renderCategoryFilters();
             renderCatalog();
             renderAdminTable();
             if (!document.getElementById('checkoutModal').classList.contains('hidden')) {
@@ -1079,12 +1130,8 @@
         };
 
         // --- WELCOME SCREEN & SKIP ---
-        function openWelcomeScreen() {
-            document.getElementById('welcomeOverlay').classList.remove('hidden');
-        }
-        function closeWelcomeScreen() {
-            document.getElementById('welcomeOverlay').classList.add('hidden');
-        }
+        function openWelcomeScreen() { document.getElementById('welcomeOverlay').classList.remove('hidden'); }
+        function closeWelcomeScreen() { document.getElementById('welcomeOverlay').classList.add('hidden'); }
         function selectWelcomeMethod(method) {
             selectedWelcomeMethod = method;
             const badge = document.getElementById('welcomeMethodBadge');
@@ -1098,11 +1145,9 @@
             ['Gmail', 'Facebook', 'Phone'].forEach(m => {
                 const btn = document.getElementById('methodBtn' + m);
                 if (!btn) return;
-                if (m === method) {
-                    btn.className = 'py-1.5 px-2 rounded-xl border border-brand-primary bg-blue-50 text-[10px] font-bold text-brand-primary flex items-center justify-center gap-1 transition';
-                } else {
-                    btn.className = 'py-1.5 px-2 rounded-xl border border-slate-200 bg-white hover:border-brand-primary text-[10px] font-bold text-slate-700 flex items-center justify-center gap-1 transition';
-                }
+                btn.className = m === method
+                    ? 'py-1.5 px-2 rounded-xl border border-brand-primary bg-blue-50 text-[10px] font-bold text-brand-primary flex items-center justify-center gap-1 transition'
+                    : 'py-1.5 px-2 rounded-xl border border-slate-200 bg-white hover:border-brand-primary text-[10px] font-bold text-slate-700 flex items-center justify-center gap-1 transition';
             });
         }
         function continueFromWelcome() {
@@ -1110,20 +1155,14 @@
             const contactVal = (document.getElementById('welcomeUserContact').value || '').trim();
             try {
                 localStorage.setItem(WELCOME_SEEN_KEY, '1');
-                localStorage.setItem(USER_PROFILE_KEY, JSON.stringify({
-                    method: selectedWelcomeMethod,
-                    name: nameVal,
-                    contact: contactVal
-                }));
+                localStorage.setItem(USER_PROFILE_KEY, JSON.stringify({ method: selectedWelcomeMethod, name: nameVal, contact: contactVal }));
             } catch (_) {}
             prefillSavedUserProfile();
             closeWelcomeScreen();
             showToast(nameVal ? (currentLang === 'en' ? `Welcome, ${nameVal}` : `ကြိုဆိုပါတယ် ${nameVal}`) : (currentLang === 'en' ? 'Start shopping' : 'ဈေးဝယ်စတင်နိုင်ပါပြီ'));
         }
         function skipWelcomeScreen() {
-            try {
-                localStorage.setItem(WELCOME_SEEN_KEY, '1');
-            } catch (_) {}
+            try { localStorage.setItem(WELCOME_SEEN_KEY, '1'); } catch (_) {}
             closeWelcomeScreen();
             switchTab('catalog');
         }
@@ -1132,26 +1171,16 @@
                 const raw = localStorage.getItem(USER_PROFILE_KEY);
                 if (!raw) return;
                 const prof = JSON.parse(raw);
-                if (prof.name && document.getElementById('welcomeUserName') && !document.getElementById('welcomeUserName').value) {
-                    document.getElementById('welcomeUserName').value = prof.name;
-                }
-                if (prof.contact && document.getElementById('welcomeUserContact') && !document.getElementById('welcomeUserContact').value) {
-                    document.getElementById('welcomeUserContact').value = prof.contact;
-                }
-                if (prof.name && document.getElementById('custName') && !document.getElementById('custName').value) {
-                    document.getElementById('custName').value = prof.name;
-                }
-                if (prof.contact && /^09\d{6,10}$/.test(prof.contact) && document.getElementById('custPhone') && !document.getElementById('custPhone').value) {
-                    document.getElementById('custPhone').value = prof.contact;
-                }
+                if (prof.name && document.getElementById('welcomeUserName') && !document.getElementById('welcomeUserName').value) document.getElementById('welcomeUserName').value = prof.name;
+                if (prof.contact && document.getElementById('welcomeUserContact') && !document.getElementById('welcomeUserContact').value) document.getElementById('welcomeUserContact').value = prof.contact;
+                if (prof.name && document.getElementById('custName') && !document.getElementById('custName').value) document.getElementById('custName').value = prof.name;
+                if (prof.contact && /^09\d{6,10}$/.test(prof.contact) && document.getElementById('custPhone') && !document.getElementById('custPhone').value) document.getElementById('custPhone').value = prof.contact;
             } catch (_) {}
         }
 
         function getProductImageSrc(imageUrl) {
             const val = String(imageUrl || '').trim();
-            if (/^https?:\/\//i.test(val) || val.startsWith('data:image')) {
-                return val;
-            }
+            if (/^https?:\/\//i.test(val) || val.startsWith('data:image')) return val;
             return PLACEHOLDER_SVG_DATA_URI;
         }
 
@@ -1169,22 +1198,14 @@
                 reader.onload = function(evt) {
                     const img = new Image();
                     img.onload = function() {
-                        let w = img.width;
-                        let h = img.height;
+                        let w = img.width, h = img.height;
                         if (w > maxSize || h > maxSize) {
-                            if (w > h) {
-                                h = Math.round((h * maxSize) / w);
-                                w = maxSize;
-                            } else {
-                                w = Math.round((w * maxSize) / h);
-                                h = maxSize;
-                            }
+                            if (w > h) { h = Math.round((h * maxSize) / w); w = maxSize; }
+                            else { w = Math.round((w * maxSize) / h); h = maxSize; }
                         }
                         const canvas = document.createElement('canvas');
-                        canvas.width = w;
-                        canvas.height = h;
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, w, h);
+                        canvas.width = w; canvas.height = h;
+                        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
                         resolve(canvas.toDataURL('image/jpeg', quality));
                     };
                     img.onerror = reject;
@@ -1195,17 +1216,11 @@
             });
         }
 
-        function calculateCommission2Percent(amount) {
-            return Math.round((Number(amount) || 0) * PLATFORM_COMMISSION_RATE);
-        }
-
+        function calculateCommission2Percent(amount) { return Math.round((Number(amount) || 0) * PLATFORM_COMMISSION_RATE); }
         function getSelectedDeliveryFee() {
-            const el = document.getElementById('custDeliveryZone');
-            const val = el ? Number(el.value) : 4000;
-            if (![4000, 5000, 6000].includes(val)) return 4000;
-            return val;
+            const val = Number(document.getElementById('custDeliveryZone')?.value || 4000);
+            return [4000, 5000, 6000].includes(val) ? val : 4000;
         }
-
         function getSelectedDeliveryLabel() {
             const el = document.getElementById('custDeliveryZone');
             return el && el.options[el.selectedIndex] ? el.options[el.selectedIndex].text : 'Yangon Standard (4,000 MMK)';
@@ -1224,21 +1239,15 @@
                 inp.required = (sel === '__CUSTOM__');
             }
         }
-
         function resolveCategoryValue(selectId, customInputId) {
             const selVal = document.getElementById(selectId).value;
-            if (selVal === '__CUSTOM__') {
-                return document.getElementById(customInputId).value.trim() || 'Other';
-            }
-            return selVal;
+            return selVal === '__CUSTOM__' ? (document.getElementById(customInputId).value.trim() || 'Other') : selVal;
         }
 
         // --- KPAY SLIP UPLOAD ---
         function toggleKpaySlipField() {
-            const payment = document.getElementById('custPayment').value;
-            const box = document.getElementById('kpaySlipBox');
-            const isKpay = payment.indexOf('KPay') !== -1;
-            box.classList.toggle('hidden', !isKpay);
+            const isKpay = (document.getElementById('custPayment').value || '').indexOf('KPay') !== -1;
+            document.getElementById('kpaySlipBox').classList.toggle('hidden', !isKpay);
             if (!isKpay) clearKpaySlip();
         }
         async function handleKpaySlipSelect(e) {
@@ -1248,9 +1257,7 @@
                 kpaySlipBase64 = await compressImageFile(file, 600, 0.7);
                 document.getElementById('kpaySlipPreview').src = kpaySlipBase64;
                 document.getElementById('kpaySlipPreviewContainer').classList.remove('hidden');
-            } catch (_) {
-                showToast(currentLang === 'en' ? 'Unable to read slip image.' : 'Slip ပုံဖတ်ရာတွင် အခက်အခဲရှိပါသည်။');
-            }
+            } catch (_) { showToast(currentLang === 'en' ? 'Unable to read slip image.' : 'Slip ပုံဖတ်ရာတွင် အခက်အခဲရှိပါသည်။'); }
         }
         function clearKpaySlip() {
             kpaySlipBase64 = '';
@@ -1265,11 +1272,12 @@
             const p = products.find(prod => prod.id === id);
             if (!p) return;
             const stockCount = Number(p.stock) || 0;
+            const title = currentLang === 'my' && p.myName ? p.myName : (p.name || '');
             document.getElementById('detailImg').src = getProductImageSrc(p.imageUrl);
-            document.getElementById('detailImg').alt = p.name || '';
+            document.getElementById('detailImg').alt = title;
             document.getElementById('detailSeller').innerText = p.seller || 'Official';
             document.getElementById('detailCategory').innerText = p.category || '';
-            document.getElementById('detailName').innerText = p.name || '';
+            document.getElementById('detailName').innerText = title;
             document.getElementById('detailPrice').innerText = `${Number(p.price).toLocaleString()} MMK`;
 
             const badge = document.getElementById('detailStockBadge');
@@ -1283,7 +1291,7 @@
                 addBtn.onclick = function() {
                     addToCart(p.id);
                     closeProductDetailModal();
-                    showToast(currentLang === 'en' ? `Added "${p.name}" to cart` : `"${p.name}" ကို ခြင်းတောင်းထဲ ထည့်ပြီးပါပြီ`);
+                    showToast(currentLang === 'en' ? `Added "${title}" to cart` : `"${title}" ကို ခြင်းတောင်းထဲ ထည့်ပြီးပါပြီ`);
                 };
             } else {
                 badge.innerText = currentLang === 'en' ? 'Out of stock' : 'ပစ္စည်းပြတ်လပ်နေပါသည်';
@@ -1293,15 +1301,11 @@
                 addBtn.innerText = currentLang === 'en' ? 'Out of stock' : 'လက်ကျန်မရှိပါ';
                 addBtn.onclick = null;
             }
-
             document.getElementById('productDetailModal').classList.remove('hidden');
         }
+        function closeProductDetailModal() { document.getElementById('productDetailModal').classList.add('hidden'); }
 
-        function closeProductDetailModal() {
-            document.getElementById('productDetailModal').classList.add('hidden');
-        }
-
-        // --- SELLER SUBMISSION + FILE UPLOAD ---
+        // --- SELLER SUBMISSION ---
         function openSellerModal() {
             document.getElementById('sellerCustomCategory').classList.add('hidden');
             document.getElementById('sellerCustomCategory').value = '';
@@ -1309,12 +1313,9 @@
             document.getElementById('sellerProdImg').value = '';
             sellerUploadedBase64 = '';
             document.getElementById('sellerImagePreviewContainer').classList.add('hidden');
-            document.getElementById('sellerImagePreview').src = '';
             document.getElementById('sellerModal').classList.remove('hidden');
         }
-        function closeSellerModal() {
-            document.getElementById('sellerModal').classList.add('hidden');
-        }
+        function closeSellerModal() { document.getElementById('sellerModal').classList.add('hidden'); }
         async function handleSellerFileSelect(e) {
             const file = e.target.files && e.target.files[0];
             if (!file) return;
@@ -1322,9 +1323,7 @@
                 sellerUploadedBase64 = await compressImageFile(file);
                 document.getElementById('sellerImagePreview').src = sellerUploadedBase64;
                 document.getElementById('sellerImagePreviewContainer').classList.remove('hidden');
-            } catch (_) {
-                showToast(currentLang === 'en' ? 'Unable to read image.' : 'ပုံဖတ်ရာတွင် အခက်အခဲရှိပါသည်။');
-            }
+            } catch (_) { showToast(currentLang === 'en' ? 'Unable to read image.' : 'ပုံဖတ်ရာတွင် အခက်အခဲရှိပါသည်။'); }
         }
         function handleSellerUrlInput() {
             const url = document.getElementById('sellerProdImg').value.trim();
@@ -1332,15 +1331,12 @@
             if (/^https?:\/\//i.test(url)) {
                 document.getElementById('sellerImagePreview').src = url;
                 document.getElementById('sellerImagePreviewContainer').classList.remove('hidden');
-            } else {
-                document.getElementById('sellerImagePreviewContainer').classList.add('hidden');
-            }
+            } else { document.getElementById('sellerImagePreviewContainer').classList.add('hidden'); }
         }
         function clearSellerImage() {
             sellerUploadedBase64 = '';
             document.getElementById('sellerProdFile').value = '';
             document.getElementById('sellerProdImg').value = '';
-            document.getElementById('sellerImagePreview').src = '';
             document.getElementById('sellerImagePreviewContainer').classList.add('hidden');
         }
         function handleSellerProductSubmit(e) {
@@ -1350,32 +1346,19 @@
             const category = resolveCategoryValue('sellerProdCategory', 'sellerCustomCategory');
             const price = Number(document.getElementById('sellerProdPrice').value) || 0;
             const stock = Number(document.getElementById('sellerProdStock').value) || 1;
-            const urlVal = document.getElementById('sellerProdImg').value.trim();
-            const finalImage = sellerUploadedBase64 || urlVal || '';
+            const finalImage = sellerUploadedBase64 || document.getElementById('sellerProdImg').value.trim() || '';
 
-            products.unshift({
-                id: 'seller_' + Date.now(),
-                seller,
-                stockType: 'seller',
-                name,
-                category,
-                price,
-                stock,
-                imageUrl: finalImage
-            });
-
+            products.unshift({ id: 'seller_' + Date.now(), seller, stockType: 'seller', name, category, price, stock, imageUrl: finalImage });
             saveProductsToStorage();
             closeSellerModal();
-            renderCategoryFilters();
             renderCatalog();
             renderAdminTable();
             pushNoti(currentLang === 'en' ? 'Item Listed' : 'ပစ္စည်းသစ် တင်ပြီးပါပြီ', `${seller} (${category}) — "${name}"`);
         }
 
-        // --- AGENT / RESELLER SYSTEM ---
+        // --- AGENT / RESELLER ---
         function checkAgentRefParam() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const ref = urlParams.get('ref');
+            const ref = new URLSearchParams(window.location.search).get('ref');
             if (ref) {
                 currentAgentRef = ref.trim();
                 document.getElementById('agentRefNameDisplay').innerText = currentAgentRef;
@@ -1385,8 +1368,7 @@
         function generateAgentLink() {
             const code = document.getElementById('agentCodeInput').value.trim();
             if (!code) { alert(currentLang === 'en' ? 'Enter agent name' : 'Agent အမည် ရိုက်ထည့်ပါ'); return; }
-            const baseUrl = window.location.origin + window.location.pathname;
-            document.getElementById('generatedLinkText').value = `${baseUrl}?ref=${encodeURIComponent(code)}`;
+            document.getElementById('generatedLinkText').value = `${window.location.origin}${window.location.pathname}?ref=${encodeURIComponent(code)}`;
             document.getElementById('generatedLinkContainer').classList.remove('hidden');
         }
         function copyGeneratedLink() {
@@ -1420,40 +1402,33 @@
         function lockAdminSession() { isAdminUnlocked = false; switchTab('catalog'); showToast(currentLang === 'en' ? 'Admin locked' : 'Admin Panel ကို Lock ပိတ်လိုက်ပါပြီ'); }
 
         // --- CART & ORDER ---
+        function findProductById(id) {
+            return products.find(p => p.id === id) || BASE_SUB_ITEMS.find(s => s.id === id) || null;
+        }
         function addToCart(id) {
-            const p = products.find(prod => prod.id === id);
-            if (!p || (Number(p.stock) || 0) <= 0) {
-                showToast(currentLang === 'en' ? 'Out of stock.' : 'လက်ကျန်ပစ္စည်း မရှိတော့ပါ။');
-                return;
-            }
+            const p = findProductById(id);
+            if (!p || (Number(p.stock) || 0) <= 0) { showToast(currentLang === 'en' ? 'Out of stock.' : 'လက်ကျန်ပစ္စည်း မရှိတော့ပါ။'); return; }
             const currentQty = cart[id] || 0;
-            if (currentQty >= Number(p.stock)) {
-                showToast(currentLang === 'en' ? `Only ${p.stock} left.` : `လက်ကျန် ${p.stock} ခုသာ ရှိပါသည်။`);
-                return;
-            }
+            if (currentQty >= Number(p.stock)) { showToast(currentLang === 'en' ? `Only ${p.stock} left.` : `လက်ကျန် ${p.stock} ခုသာ ရှိပါသည်။`); return; }
             cart[id] = currentQty + 1;
             updateCartUI();
-            renderCatalog();
         }
         function updateCartQty(id, delta) {
             if (!cart[id]) return;
-            const p = products.find(prod => prod.id === id);
-            const maxStock = p ? (Number(p.stock) || 0) : 0;
+            const p = findProductById(id);
+            const maxStock = p ? (Number(p.stock) || 0) : 99;
             const nextQty = cart[id] + delta;
-            if (delta > 0 && nextQty > maxStock) {
-                showToast(currentLang === 'en' ? `Only ${maxStock} left.` : `လက်ကျန် ${maxStock} ခုသာ ရှိပါသည်။`);
-                return;
-            }
+            if (delta > 0 && nextQty > maxStock) { showToast(currentLang === 'en' ? `Only ${maxStock} left.` : `လက်ကျန် ${maxStock} ခုသာ ရှိပါသည်။`); return; }
             cart[id] = nextQty;
             if (cart[id] <= 0) delete cart[id];
-            updateCartUI(); renderCatalog(); renderCheckoutItems();
+            updateCartUI(); renderCheckoutItems();
         }
         function updateCartUI() {
             const bar = document.getElementById('floatingCartBar');
             const totalCount = Object.values(cart).reduce((a, b) => a + b, 0);
             let subtotal = 0;
             for (const [id, qty] of Object.entries(cart)) {
-                const p = products.find(prod => prod.id === id);
+                const p = findProductById(id);
                 if (p) subtotal += p.price * qty;
             }
             if (totalCount > 0) {
@@ -1474,13 +1449,14 @@
             const container = document.getElementById('checkoutCartItems');
             let subtotal = 0;
             const items = Object.entries(cart).map(([id, qty]) => {
-                const p = products.find(prod => prod.id === id);
+                const p = findProductById(id);
                 if (!p) return '';
                 const sub = p.price * qty; subtotal += sub;
+                const title = currentLang === 'my' && p.myName ? p.myName : p.name;
                 return `
                     <div class="flex items-center justify-between bg-slate-50 p-2 rounded-xl text-xs">
                         <div class="min-w-0 flex-1 pr-2">
-                            <p class="font-bold text-slate-900 truncate">${escapeHtml(p.name)}</p>
+                            <p class="font-bold text-slate-900 truncate">${escapeHtml(title)}</p>
                             <p class="text-[10px] text-amber-700 font-semibold">${escapeHtml(p.seller || 'Official')}</p>
                             <p class="text-[10px] text-slate-400">${p.price.toLocaleString()} MMK x ${qty}</p>
                         </div>
@@ -1510,11 +1486,7 @@
         function deductCartStock() {
             products = products.map(p => {
                 const orderedQty = cart[p.id] || 0;
-                if (orderedQty > 0) {
-                    const nextStock = Math.max(0, (Number(p.stock) || 0) - orderedQty);
-                    return { ...p, stock: nextStock };
-                }
-                return p;
+                return orderedQty > 0 ? { ...p, stock: Math.max(0, (Number(p.stock) || 0) - orderedQty) } : p;
             });
             saveProductsToStorage();
         }
@@ -1528,18 +1500,15 @@
             const payment = document.getElementById('custPayment').value;
 
             const itemSummary = Object.entries(cart).map(([id, qty]) => {
-                const p = products.find(prod => prod.id === id);
+                const p = findProductById(id);
                 return p ? `${p.name} [${p.seller || 'Official'}] x${qty}` : '';
             }).filter(Boolean).join(', ');
 
-            const sellersList = [...new Set(Object.keys(cart).map(id => {
-                const p = products.find(prod => prod.id === id);
-                return p ? (p.seller || 'Official') : '';
-            }).filter(Boolean))].join(', ');
+            const sellersList = [...new Set(Object.keys(cart).map(id => findProductById(id)?.seller || '').filter(Boolean))].join(', ');
 
             let subtotal = 0;
             for (const [id, qty] of Object.entries(cart)) {
-                const p = products.find(prod => prod.id === id);
+                const p = findProductById(id);
                 if (p) subtotal += p.price * qty;
             }
 
@@ -1550,20 +1519,10 @@
             const ordercode = 'AJC-' + Math.floor(100000 + Math.random() * 900000);
 
             const payload = {
-                ordercode,
-                customerName: name,
-                phone,
-                address,
-                deliveryZone,
-                deliveryFee,
-                subtotal,
-                payment,
-                hasKpaySlip: kpaySlipBase64 ? 'Yes' : 'No',
-                items: itemSummary,
-                sellers: sellersList,
-                total: totalPrice,
-                platformFee2Percent,
-                agentRef: currentAgentRef || '-'
+                ordercode, customerName: name, phone, address, deliveryZone, deliveryFee,
+                subtotal, payment, hasKpaySlip: kpaySlipBase64 ? 'Yes' : 'No',
+                items: itemSummary, sellers: sellersList, total: totalPrice,
+                platformFee2Percent, agentRef: currentAgentRef || '-'
             };
 
             btn.disabled = true; btn.innerText = currentLang === 'en' ? 'Submitting...' : 'မှာယူနေပါသည်...';
@@ -1637,7 +1596,7 @@
                         name,
                         price: Number(String(pIdx !== -1 ? cols[pIdx] || '0' : '0').replace(/[^0-9.]/g, '')) || 0,
                         stock: Number(String(sIdx !== -1 ? cols[sIdx] || '0' : '0').replace(/[^0-9.]/g, '')) || 0,
-                        category: (cIdx !== -1 && cols[cIdx]) ? cols[cIdx].trim() : 'လူသုံးကုန်နှင့် အလှကုန်',
+                        category: (cIdx !== -1 && cols[cIdx]) ? cols[cIdx].trim() : 'Beauty & Health',
                         imageUrl: (iIdx !== -1 && cols[iIdx]) ? cols[iIdx].trim() : ''
                     };
                 }).filter(Boolean);
@@ -1646,15 +1605,14 @@
                     const localManual = products.filter(p => !String(p.id).startsWith('sheet_'));
                     const sheetNames = new Set(sheetItems.map(s => s.name.toLowerCase()));
                     products = [...sheetItems, ...localManual.filter(l => !sheetNames.has(l.name.toLowerCase()))];
-                    saveProductsToStorage(); renderCategoryFilters(); renderCatalog(); renderAdminTable();
+                    saveProductsToStorage(); renderCatalog(); renderAdminTable();
                     if (showNotification) pushNoti('Sheet Sync', `${products.length} items`);
                 }
             } catch (e) { if (showNotification) pushNoti('Sheet Error', currentLang === 'en' ? 'Sheet sync failed.' : 'Google Sheet ချိတ်မရသေးပါ။'); }
         }
 
         function migrateFromPreviousStorage() {
-            const merged = [];
-            const seenKeys = new Set();
+            const merged = [], seen = new Set();
             for (const key of PREVIOUS_STORAGE_KEYS) {
                 const raw = localStorage.getItem(key);
                 if (!raw) continue;
@@ -1663,11 +1621,8 @@
                     if (!Array.isArray(parsed)) continue;
                     for (const item of parsed) {
                         if (!item || !item.name) continue;
-                        const dedupeKey = `${String(item.name).toLowerCase()}__${String(item.seller || '').toLowerCase()}__${String(item.price || 0)}`;
-                        if (!seenKeys.has(dedupeKey)) {
-                            seenKeys.add(dedupeKey);
-                            merged.push(item);
-                        }
+                        const k = `${String(item.name).toLowerCase()}__${String(item.seller || '').toLowerCase()}__${String(item.price || 0)}`;
+                        if (!seen.has(k)) { seen.add(k); merged.push(item); }
                     }
                 } catch (_) {}
             }
@@ -1677,32 +1632,15 @@
         function loadProductsFromStorage() {
             const raw = localStorage.getItem(STORAGE_KEY);
             if (raw) {
-                try {
-                    products = JSON.parse(raw);
-                    const migrated = migrateFromPreviousStorage();
-                    if (migrated.length > 0) {
-                        const existingKeys = new Set(products.map(p => `${String(p.name || '').toLowerCase()}__${String(p.seller || '').toLowerCase()}__${String(p.price || 0)}`));
-                        const extraItems = migrated.filter(m => !existingKeys.has(`${String(m.name || '').toLowerCase()}__${String(m.seller || '').toLowerCase()}__${String(m.price || 0)}`));
-                        if (extraItems.length > 0) {
-                            products = [...extraItems, ...products];
-                            saveProductsToStorage();
-                        }
-                    }
-                } catch (_) {
-                    products = [...DEFAULT_PRODUCTS];
-                }
+                try { products = JSON.parse(raw); } catch (_) { products = []; }
             } else {
-                const migrated = migrateFromPreviousStorage();
-                products = migrated.length > 0 ? migrated : [...DEFAULT_PRODUCTS];
+                products = migrateFromPreviousStorage();
                 saveProductsToStorage();
             }
         }
         function saveProductsToStorage() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
-            } catch (_) {
-                showToast(currentLang === 'en' ? 'Image size large; shown temporarily.' : 'ပုံဆိုဒ် များနေသဖြင့် ယာယီသာ ပြသထားပါသည်။');
-            }
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(products)); }
+            catch (_) { showToast(currentLang === 'en' ? 'Image size large; shown temporarily.' : 'ပုံဆိုဒ် များနေသဖြင့် ယာယီသာ ပြသထားပါသည်။'); }
             updateSummaryCounters();
         }
 
@@ -1720,112 +1658,111 @@
             else { admSec.classList.remove('hidden'); navA.className = 'flex flex-col items-center text-brand-primary font-bold text-[10px] gap-0.5'; renderAdminTable(); }
         }
 
-        function getCategoryMeta(cat) {
-            return CATEGORY_ICONS[cat] || { icon: 'fa-solid fa-tag', bg: 'bg-blue-50 text-brand-primary' };
+        // --- SPLIT CATALOG RENDERER (11826_2 / 11827_2) ---
+        function pickFullCategory(catId) {
+            activeFullCategory = catId;
+            expandedCatalogAll = false;
+            renderCatalog();
         }
-
-        function renderCategoryFilters() {
-            const container = document.getElementById('categoryFilters');
-            const cats = [...new Set([...DEFAULT_CATEGORIES, ...products.map(p => p.category).filter(Boolean)])];
-            document.getElementById('totalCategoriesCount').innerText = Math.max(0, cats.length - 1);
-            container.innerHTML = cats.map(cat => {
-                const isActive = activeCategory === cat;
-                const meta = getCategoryMeta(cat);
-                const shortLabel = cat === 'အားလုံး' ? (currentLang === 'en' ? 'All' : 'အားလုံး') : cat.split('နှင့်')[0].trim();
-                return `
-                    <li class="flex-shrink-0 w-16">
-                        <button type="button" onclick="setCategory('${escapeAttr(cat)}')" class="w-full flex flex-col items-center gap-1 group">
-                            <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-sm transition ${isActive ? 'bg-brand-primary text-white shadow-xs ring-2 ring-brand-primary/30' : `${meta.bg} group-hover:scale-105`}">
-                                <i class="${meta.icon}"></i>
-                            </div>
-                            <span class="text-[10px] leading-tight line-clamp-2 ${isActive ? 'font-extrabold text-brand-primary' : 'font-semibold text-slate-600'}">${escapeHtml(shortLabel)}</span>
-                        </button>
-                    </li>
-                `;
-            }).join('');
+        function setFullCatTab(tab) {
+            activeSubTab = tab;
+            document.getElementById('fullCatTabForYou').className = `px-3 py-1 rounded-full text-[10px] font-bold border ${tab === 'foryou' ? 'bg-rose-50 text-rose-600 border-rose-200' : 'bg-slate-50 text-slate-600 border-slate-200'}`;
+            document.getElementById('fullCatTabBrand').className = `px-3 py-1 rounded-full text-[10px] font-bold border ${tab === 'brand' ? 'bg-rose-50 text-rose-600 border-rose-200' : 'bg-slate-50 text-slate-600 border-slate-200'}`;
+            renderCatalog();
         }
-        function setCategory(cat) { activeCategory = cat; renderCategoryFilters(); renderCatalog(); }
-
-        function renderFeaturedDeals(filtered) {
-            const row = document.getElementById('featuredDealsRow');
-            const badge = document.getElementById('featuredCountBadge');
-            if (!row || !badge) return;
-            const deals = filtered.slice(0, 6);
-            badge.innerText = `${deals.length} deals`;
-            if (!deals.length) {
-                row.innerHTML = `<div class="text-[11px] text-white/90 py-3 px-2">${currentLang === 'en' ? 'No matching items.' : 'ကိုက်ညီသော ပစ္စည်းမရှိပါ။'}</div>`;
-                return;
+        function pickBrandFilter(brandName) {
+            const inp = document.getElementById('searchInput');
+            if (inp) { inp.value = brandName; renderCatalog(); }
+        }
+        function toggleFullCatalogMore() {
+            expandedCatalogAll = !expandedCatalogAll;
+            renderCatalog();
+        }
+        function selectCatalogSubItem(subId) {
+            const existing = findProductById(subId);
+            if (!existing) return;
+            if (!products.some(p => p.id === existing.id)) {
+                products.push({ ...existing });
             }
-            row.innerHTML = deals.map(p => {
-                const imgSrc = getProductImageSrc(p.imageUrl);
-                const isOwn = isOwnStockItem(p);
-                return `
-                    <div onclick="openProductDetailModal('${escapeAttr(p.id)}')" class="w-28 flex-shrink-0 bg-white rounded-xl p-1.5 shadow-2xs cursor-pointer flex flex-col justify-between">
-                        <div class="aspect-square rounded-lg bg-slate-50 overflow-hidden relative mb-1.5">
-                            <img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(p.name)}" class="w-full h-full object-cover">
-                            <span class="absolute top-1 left-1 text-[8px] font-extrabold px-1.5 py-0.5 rounded-sm ${isOwn ? 'bg-blue-600 text-white' : 'bg-amber-300 text-slate-950'}">${isOwn ? 'OFFICIAL' : 'SELLER'}</span>
-                        </div>
-                        <div class="space-y-0.5">
-                            <p class="text-[10px] font-bold text-slate-800 truncate">${escapeHtml(p.name)}</p>
-                            <p class="text-[11px] font-extrabold text-rose-600 leading-tight">${Number(p.price).toLocaleString()} <span class="text-[8px] font-semibold">MMK</span></p>
-                        </div>
-                    </div>
-                `;
-            }).join('');
+            openProductDetailModal(existing.id);
         }
 
         function renderCatalog() {
-            const grid = document.getElementById('productGrid'), empty = document.getElementById('emptyCatalogState');
-            const q = document.getElementById('searchInput').value.toLowerCase().trim();
-            const filtered = products.filter(p =>
-                (activeCategory === 'အားလုံး' || p.category === activeCategory) &&
-                (!q || p.name.toLowerCase().includes(q) || (p.seller || '').toLowerCase().includes(q) || (p.category || '').toLowerCase().includes(q))
-            );
-            document.getElementById('catalogCountBadge').innerText = `${filtered.length} items`;
-            renderFeaturedDeals(filtered);
-            if (!filtered.length) { grid.innerHTML = ''; empty.classList.remove('hidden'); return; }
-            empty.classList.add('hidden');
+            const leftEl = document.getElementById('fullCatLeftList');
+            const brandEl = document.getElementById('fullCatBrandStrip');
+            const gridEl = document.getElementById('fullCatSubGrid');
+            const emptyEl = document.getElementById('emptyCatalogState');
+            if (!leftEl || !brandEl || !gridEl) return;
 
-            grid.innerHTML = filtered.map(p => {
-                const imgSrc = getProductImageSrc(p.imageUrl);
-                const qty = cart[p.id] || 0;
-                const stockCount = Number(p.stock) || 0;
-                const isOwn = isOwnStockItem(p);
-                const badgeText = isOwn ? (currentLang === 'en' ? 'Own' : 'ကိုယ်ပိုင်') : (currentLang === 'en' ? 'Seller' : 'ရောင်းသူ');
-                const stockText = stockCount > 0 ? (currentLang === 'en' ? `Left ${stockCount}` : `ကျန် ${stockCount}`) : (currentLang === 'en' ? 'Sold out' : 'ကုန်ပြီ');
+            const q = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
+
+            leftEl.innerHTML = FULL_CATEGORIES.map(c => {
+                const isAct = c.id === activeFullCategory;
+                const label = currentLang === 'my' ? c.my : c.en;
+                return `<li><button type="button" onclick="pickFullCategory('${escapeAttr(c.id)}')" class="w-full text-left px-2.5 py-2.5 leading-snug transition ${isAct ? 'bg-white text-rose-600 font-extrabold border-l-4 border-rose-600' : 'text-slate-700 hover:bg-slate-200/60 font-medium'}">${escapeHtml(label)}</button></li>`;
+            }).join('');
+
+            brandEl.innerHTML = BRANDS.map(b => `
+                <div onclick="pickBrandFilter('${escapeAttr(b.name)}')" class="w-12 flex-shrink-0 text-center cursor-pointer">
+                    <div class="w-11 h-11 mx-auto rounded-xl font-extrabold text-[9px] flex items-center justify-center shadow-2xs ${b.cls}">${escapeHtml(b.name)}</div>
+                    <span class="text-[9px] text-slate-600 font-semibold block truncate mt-0.5">${escapeHtml(b.name)}</span>
+                </div>
+            `).join('');
+
+            const curCatObj = FULL_CATEGORIES.find(c => c.id === activeFullCategory) || FULL_CATEGORIES[0];
+            document.getElementById('fullCatActiveTitle').innerText = currentLang === 'my' ? curCatObj.my : curCatObj.en;
+
+            const idx = Math.max(0, FULL_CATEGORIES.findIndex(c => c.id === activeFullCategory));
+            const rotatedSubs = [...BASE_SUB_ITEMS.slice(idx % BASE_SUB_ITEMS.length), ...BASE_SUB_ITEMS.slice(0, idx % BASE_SUB_ITEMS.length)];
+            const catMatchedProducts = activeFullCategory === 'foryou'
+                ? products
+                : products.filter(p => String(p.category || '').toLowerCase() === curCatObj.en.toLowerCase() || String(p.category || '') === curCatObj.my);
+
+            const combined = activeSubTab === 'brand'
+                ? BRANDS.map((b, i) => {
+                    const sample = rotatedSubs[i % rotatedSubs.length];
+                    return { ...sample, id: `brand_${b.name}_${sample.id}`, seller: b.name, name: `${b.name} ${sample.name}`, myName: `${b.name} ${sample.myName}` };
+                })
+                : [...catMatchedProducts, ...rotatedSubs];
+
+            const filtered = combined.filter(item => {
+                if (!q) return true;
+                const enN = String(item.name || '').toLowerCase();
+                const myN = String(item.myName || '').toLowerCase();
+                const slN = String(item.seller || '').toLowerCase();
+                return enN.includes(q) || myN.includes(q) || slN.includes(q);
+            });
+
+            document.getElementById('catalogCountBadge').innerText = `${filtered.length} items`;
+
+            if (!filtered.length) {
+                gridEl.innerHTML = '';
+                emptyEl.classList.remove('hidden');
+                return;
+            }
+            emptyEl.classList.add('hidden');
+
+            const visible = expandedCatalogAll ? filtered : filtered.slice(0, 8);
+            const cardsHtml = visible.map(item => {
+                const title = currentLang === 'my' && item.myName ? item.myName : (item.name || '');
+                const imgSrc = getProductImageSrc(item.imageUrl);
                 return `
-                    <div class="bg-white border border-slate-200/70 rounded-2xl overflow-hidden shadow-2xs flex flex-col justify-between">
-                        <div onclick="openProductDetailModal('${escapeAttr(p.id)}')" class="aspect-square bg-slate-50 relative overflow-hidden flex items-center justify-center p-1.5 cursor-pointer">
-                            <img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(p.name)}" class="w-full h-full object-cover rounded-xl">
-                            <span class="absolute top-2.5 left-2.5 text-[9px] font-bold px-2 py-0.5 rounded-full ${isOwn ? 'bg-blue-600 text-white' : 'bg-amber-400 text-slate-950'}">${badgeText}</span>
-                        </div>
-                        <div class="p-2.5 pt-1.5 space-y-1.5 flex flex-col flex-grow justify-between">
-                            <div onclick="openProductDetailModal('${escapeAttr(p.id)}')" class="cursor-pointer">
-                                <div class="flex items-center justify-between gap-1">
-                                    <span class="text-[10px] font-bold text-amber-600 truncate"><i class="fa-solid fa-store mr-0.5"></i> ${escapeHtml(p.seller || 'Official')}</span>
-                                    <span class="text-[9px] font-semibold ${stockCount > 0 ? 'text-emerald-700' : 'text-rose-600'} flex-shrink-0">${stockText}</span>
-                                </div>
-                                <span class="text-[9px] text-slate-400 block truncate">${escapeHtml(p.category || '')}</span>
-                                <h3 class="text-xs font-bold text-slate-900 line-clamp-2 mt-0.5 leading-snug">${escapeHtml(p.name)}</h3>
-                            </div>
-                            <div class="flex items-center justify-between pt-1.5 border-t border-slate-100">
-                                <span class="text-xs font-extrabold text-brand-primary">${Number(p.price).toLocaleString()} <span class="text-[9px] font-semibold">MMK</span></span>
-                                ${qty > 0 ? `
-                                    <div class="flex items-center gap-1">
-                                        <button onclick="updateCartQty('${p.id}', -1)" class="w-6 h-6 bg-slate-100 rounded-full font-bold text-slate-700 text-xs">-</button>
-                                        <span class="text-xs font-bold">${qty}</span>
-                                        <button onclick="updateCartQty('${p.id}', 1)" class="w-6 h-6 bg-brand-primary text-white rounded-full font-bold text-xs">+</button>
-                                    </div>
-                                ` : `
-                                    <button onclick="addToCart('${p.id}')" ${stockCount <= 0 ? 'disabled' : ''} class="w-7 h-7 rounded-full ${stockCount > 0 ? 'bg-brand-primary/10 hover:bg-brand-primary text-brand-primary hover:text-white' : 'bg-slate-100 text-slate-300 cursor-not-allowed'} flex items-center justify-center transition">
-                                        <i class="fa-solid fa-plus text-[11px]"></i>
-                                    </button>
-                                `}
-                            </div>
-                        </div>
+                    <div onclick="selectCatalogSubItem('${escapeAttr(item.id)}')" class="cursor-pointer bg-slate-50/80 hover:bg-rose-50/40 border border-slate-100 rounded-xl p-1.5 text-center flex flex-col justify-between transition">
+                        <img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(title)}" class="w-full aspect-square object-contain rounded-lg bg-white p-0.5">
+                        <p class="text-[10px] font-bold text-slate-800 line-clamp-2 mt-1 leading-tight">${escapeHtml(title)}</p>
+                        <p class="text-[9px] font-extrabold text-rose-600 mt-0.5">${Number(item.price || 0).toLocaleString()} MMK</p>
                     </div>
                 `;
             }).join('');
+
+            const moreBtn = filtered.length > 8 ? `
+                <button type="button" onclick="toggleFullCatalogMore()" class="bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-xl p-1.5 flex flex-col items-center justify-center text-center min-h-[96px]">
+                    <span class="text-xs font-extrabold text-slate-700 tracking-widest">•••</span>
+                    <span class="text-[10px] font-bold text-slate-600 mt-1">${expandedCatalogAll ? (currentLang === 'my' ? 'လျှော့ရန်' : 'Show Less') : (currentLang === 'my' ? 'ပိုကြည့်ရန်' : 'View More')}</span>
+                </button>
+            ` : '';
+
+            gridEl.innerHTML = cardsHtml + moreBtn;
         }
 
         function renderAdminTable() {
@@ -1858,8 +1795,7 @@
         }
         function updateSummaryCounters() {
             document.getElementById('totalItemsCount').innerText = products.length;
-            let ownValue = 0;
-            let sellerValue = 0;
+            let ownValue = 0, sellerValue = 0;
             for (const p of products) {
                 const val = (Number(p.price) || 0) * (Number(p.stock) || 0);
                 if (isOwnStockItem(p)) ownValue += val;
@@ -1878,9 +1814,7 @@
         function onAdminStockTypeChange() {
             const type = document.getElementById('inputStockType').value;
             const sellerInput = document.getElementById('inputSeller');
-            if (type === 'own' && (!sellerInput.value.trim() || sellerInput.value.trim() === 'Partner Seller')) {
-                sellerInput.value = 'Arigato Official';
-            }
+            if (type === 'own' && (!sellerInput.value.trim() || sellerInput.value.trim() === 'Partner Seller')) sellerInput.value = 'Arigato Official';
         }
         function openProductModal(isEdit = false) {
             const t = I18N[currentLang] || I18N.my;
@@ -1900,9 +1834,7 @@
                 currentUploadedBase64 = await compressImageFile(file);
                 document.getElementById('imagePreview').src = currentUploadedBase64;
                 document.getElementById('imagePreviewContainer').classList.remove('hidden');
-            } catch (_) {
-                showToast(currentLang === 'en' ? 'Unable to read image.' : 'ပုံဖတ်ရာတွင် အခက်အခဲရှိပါသည်။');
-            }
+            } catch (_) { showToast(currentLang === 'en' ? 'Unable to read image.' : 'ပုံဖတ်ရာတွင် အခက်အခဲရှိပါသည်။'); }
         }
         function handleProductSubmit(e) {
             e.preventDefault();
@@ -1914,7 +1846,7 @@
             const finalImage = currentUploadedBase64 || document.getElementById('inputImageUrl').value.trim() || '';
             if (id) { products = products.map(p => p.id === id ? { ...p, seller, stockType, name, category, price, stock, imageUrl: finalImage } : p); }
             else { products.unshift({ id: 'local_' + Date.now(), seller, stockType, name, category, price, stock, imageUrl: finalImage }); }
-            saveProductsToStorage(); closeProductModal(); renderCategoryFilters(); renderCatalog(); renderAdminTable();
+            saveProductsToStorage(); closeProductModal(); renderCatalog(); renderAdminTable();
         }
         function editProduct(id) {
             const p = products.find(prod => prod.id === id); if (!p) return;
@@ -1922,13 +1854,10 @@
             document.getElementById('inputStockType').value = isOwnStockItem(p) ? 'own' : 'seller';
             document.getElementById('inputSeller').value = p.seller || 'Arigato Official'; document.getElementById('inputName').value = p.name;
             const selectEl = document.getElementById('inputCategory');
-            const optionExists = [...selectEl.options].some(o => o.value === p.category);
-            if (optionExists) {
+            if ([...selectEl.options].some(o => o.value === p.category)) {
                 selectEl.value = p.category;
             } else {
-                selectEl.value = '__CUSTOM__';
-                toggleCustomCategory('admin');
-                document.getElementById('adminCustomCategory').value = p.category || '';
+                selectEl.value = '__CUSTOM__'; toggleCustomCategory('admin'); document.getElementById('adminCustomCategory').value = p.category || '';
             }
             document.getElementById('inputPrice').value = p.price; document.getElementById('inputStock').value = p.stock;
             if (p.imageUrl) {
