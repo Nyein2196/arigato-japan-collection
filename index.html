@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ArigatoJapanCollection - Storefront</title>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#1D4ED8">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -137,17 +139,22 @@
             <div id="ajcOrdersList" class="space-y-2.5 text-xs text-slate-700">Loading...</div>
         </section>
 
-        <!-- ================= ADMIN VIEW ================= -->
+        <!-- ================= ADMIN VIEW (PASSWORD PROTECTED) ================= -->
         <section id="adminSection" class="hidden space-y-4">
             <div class="bg-white p-4 rounded-3xl border border-slate-200/80 shadow-2xs space-y-3">
-                <div class="flex items-center justify-between">
+                <div class="flex items-center justify-between gap-2">
                     <div>
                         <h2 class="text-sm font-bold text-slate-900">Admin စီမံခန့်ခွဲမှု</h2>
                         <p class="text-[11px] text-slate-500">ပစ္စည်းထည့်/ပြင်/ဖျက်နှင့် Sheet Sync</p>
                     </div>
-                    <button onclick="openProductModal()" class="px-3.5 py-2 bg-brand-primary hover:bg-blue-700 text-white text-xs font-bold rounded-2xl transition">
-                        <i class="fa-solid fa-plus mr-1"></i> ပစ္စည်းသစ်
-                    </button>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="lockAdminSession()" title="Lock Admin" class="px-2.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-2xl transition">
+                            <i class="fa-solid fa-lock"></i>
+                        </button>
+                        <button onclick="openProductModal()" class="px-3.5 py-2 bg-brand-primary hover:bg-blue-700 text-white text-xs font-bold rounded-2xl transition">
+                            <i class="fa-solid fa-plus mr-1"></i> ပစ္စည်းသစ်
+                        </button>
+                    </div>
                 </div>
                 <div class="flex items-center gap-2 pt-2.5 border-t border-slate-100">
                     <button onclick="syncFromGoogleSheet(true)" class="flex-1 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold rounded-2xl border border-emerald-200 transition">
@@ -262,7 +269,7 @@
                 <span>Orders</span>
             </button>
             <button id="navAdmin" onclick="switchTab('admin')" class="flex flex-col items-center text-slate-400 hover:text-slate-700 text-[10px] gap-0.5">
-                <i class="fa-solid fa-sliders text-base"></i>
+                <i class="fa-solid fa-lock text-base"></i>
                 <span>Admin</span>
             </button>
         </div>
@@ -272,6 +279,34 @@
     <div id="toast" class="fixed bottom-24 right-4 left-4 max-w-md mx-auto z-50 transform translate-y-12 opacity-0 transition-all duration-300 pointer-events-none">
         <div class="bg-slate-900 text-white text-xs px-4 py-3 rounded-2xl shadow-xl text-center">
             <span id="toastMessage"></span>
+        </div>
+    </div>
+
+    <!-- Admin Password Modal -->
+    <div id="adminPinModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-xs w-full p-5 shadow-2xl relative space-y-3.5">
+            <button onclick="closeAdminPinModal()" class="absolute right-4 top-4 text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-base"></i></button>
+            <div class="text-center space-y-1 pt-1">
+                <div class="w-10 h-10 rounded-2xl bg-brand-primary/10 text-brand-primary flex items-center justify-center mx-auto text-sm">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3 class="text-sm font-bold text-slate-900">Admin Password ထည့်ပါ</h3>
+                <p class="text-[11px] text-slate-400">ရောင်းသူ Panel ဝင်ရန် Password ရိုက်ထည့်ပါ</p>
+            </div>
+            <form onsubmit="verifyAdminPin(event)" class="space-y-3 text-xs">
+                <div class="relative">
+                    <input type="password" id="adminPinInput" required placeholder="Password ရိုက်ထည့်ပါ"
+                           class="w-full pl-3.5 pr-10 py-2.5 border border-slate-200 rounded-xl font-semibold focus:outline-none focus:ring-2 focus:ring-brand-primary">
+                    <button type="button" onclick="togglePasswordVisibility()" title="Show / Hide"
+                            class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                        <i id="passwordEyeIcon" class="fa-regular fa-eye text-xs"></i>
+                    </button>
+                </div>
+                <p id="adminPinError" class="hidden text-[11px] text-rose-600 text-center font-semibold">Password မှားယွင်းနေပါသည်။</p>
+                <button type="submit" class="w-full py-2.5 bg-brand-primary hover:bg-blue-700 text-white font-bold rounded-xl transition">
+                    ဝင်ရောက်မည်
+                </button>
+            </form>
         </div>
     </div>
 
@@ -369,6 +404,7 @@
         const STORAGE_KEY = 'ArigatoJapanCollection_Products_V1';
         const LOGO_STORAGE_KEY = 'ArigatoJapanCollection_Logo_V1';
         const DEFAULT_LOGO_URL = 'logo.jpg';
+        const ADMIN_PASSWORD = 'admin@nyeinchan2026@agjp';
         const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/145niHhn58VKekaje-q8ykIYQ6SbP62ezuNt7aI8UHUM/export?format=csv&sheet=Sheet1';
         const ORDERS_URL = 'https://script.google.com/macros/s/AKfycbw4LY_sKFfEBy05ixryeRZ7M4tIYkQqmq8RxsTZ39-NE5lG_Nv5ewQRp2SWAwNgtTIPOQ/exec';
         const DEFAULT_CATEGORIES = ['အားလုံး', 'လူသုံးကုန်', 'ကလေးကစားစရာ', 'ဂျပန်အိုးခွက်ပန်ကန်'];
@@ -380,11 +416,12 @@
         ];
 
         let products = [];
-        let cart = {}; // { productId: quantity }
+        let cart = {};
         let activeCategory = 'အားလုံး';
         let currentUploadedBase64 = '';
         let notifications = [];
         let unreadCount = 0;
+        let isAdminUnlocked = false;
 
         window.onload = function() {
             localStorage.removeItem(LOGO_STORAGE_KEY);
@@ -397,6 +434,52 @@
             loadOrders();
             pushNoti('အသင့်ဖြစ်ပါပြီ', 'ArigatoJapanCollection စနစ် စတင်အလုပ်လုပ်နေပါသည်။', false);
         };
+
+        // --- ADMIN PASSWORD PROTECTION ---
+        function openAdminPinModal() {
+            const input = document.getElementById('adminPinInput');
+            input.type = 'password';
+            input.value = '';
+            document.getElementById('passwordEyeIcon').className = 'fa-regular fa-eye text-xs';
+            document.getElementById('adminPinError').classList.add('hidden');
+            document.getElementById('adminPinModal').classList.remove('hidden');
+            setTimeout(() => input.focus(), 50);
+        }
+
+        function closeAdminPinModal() {
+            document.getElementById('adminPinModal').classList.add('hidden');
+        }
+
+        function togglePasswordVisibility() {
+            const input = document.getElementById('adminPinInput');
+            const icon = document.getElementById('passwordEyeIcon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fa-regular fa-eye-slash text-xs';
+            } else {
+                input.type = 'password';
+                icon.className = 'fa-regular fa-eye text-xs';
+            }
+        }
+
+        function verifyAdminPin(e) {
+            e.preventDefault();
+            const entered = document.getElementById('adminPinInput').value;
+            if (entered === ADMIN_PASSWORD) {
+                isAdminUnlocked = true;
+                closeAdminPinModal();
+                switchTab('admin', true);
+                showToast('Admin Panel ဖွင့်ပြီးပါပြီ');
+            } else {
+                document.getElementById('adminPinError').classList.remove('hidden');
+            }
+        }
+
+        function lockAdminSession() {
+            isAdminUnlocked = false;
+            switchTab('catalog');
+            showToast('Admin Panel ကို Lock ပိတ်လိုက်ပါပြီ');
+        }
 
         // --- CART SYSTEM ---
         function addToCart(id) {
@@ -667,7 +750,12 @@
         function saveProductsToStorage() { localStorage.setItem(STORAGE_KEY, JSON.stringify(products)); updateSummaryCounters(); }
 
         // --- TABS ---
-        function switchTab(tab) {
+        function switchTab(tab, bypassPin = false) {
+            if (tab === 'admin' && !isAdminUnlocked && !bypassPin) {
+                openAdminPinModal();
+                return;
+            }
+
             const catSec = document.getElementById('catalogSection'), ordSec = document.getElementById('ordersSection'), admSec = document.getElementById('adminSection');
             const navH = document.getElementById('navHome'), navO = document.getElementById('navOrders'), navA = document.getElementById('navAdmin');
             catSec.classList.add('hidden'); ordSec.classList.add('hidden'); admSec.classList.add('hidden');
