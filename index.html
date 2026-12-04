@@ -3,118 +3,111 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ArigatoJapanCollection - Marketplace</title>
-    <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#1D4ED8">
+    <title>ArigatoJapanCollection</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563EB">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ArigatoJapanCollection">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
                         brand: {
-                            primary: '#1D4ED8',
-                            accent: '#FF6A00',
+                            primary: '#2563EB',
                             danger: '#DC2626',
-                            surface: '#F4F6FA'
+                            surface: '#F4F5F7'
                         }
-                    },
-                    fontFamily: { sans: ['Padauk', 'Inter', 'sans-serif'] }
+                    }
                 }
             }
         }
     </script>
     <style>
-        body { background-color: #F4F6FA; font-family: 'Padauk', 'Inter', sans-serif; padding-bottom: 90px; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body class="text-slate-800 flex flex-col min-h-screen">
+<body class="bg-brand-surface text-slate-900 min-h-screen flex flex-col pb-24">
 
-    <!-- Welcome / Onboarding Screen -->
-    <div id="welcomeOverlay" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl border border-slate-100">
-            <div class="bg-gradient-to-br from-brand-primary via-blue-600 to-indigo-700 text-white p-5 relative">
-                <div class="flex items-center justify-between gap-2 mb-4">
-                    <span id="welcomeLocationBadge" class="text-[10px] font-bold bg-white/20 px-2.5 py-0.5 rounded-full">
-                        <i class="fa-solid fa-location-dot mr-1"></i>ရန်ကုန် · 09-690331581
-                    </span>
-                    <button type="button" onclick="skipWelcomeScreen()" class="px-3 py-1 bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold rounded-full transition">
-                        Skip <i class="fa-solid fa-forward-step ml-0.5 text-[10px]"></i>
-                    </button>
+    <!-- Welcome / Sign-In Overlay -->
+    <div id="welcomeOverlay" class="fixed inset-0 bg-slate-950/75 z-50 hidden flex items-center justify-center p-4 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl relative space-y-4 max-h-[92vh] overflow-y-auto">
+            <button type="button" onclick="skipWelcomeScreen()" title="Skip"
+                    class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center float-right">
+                <i class="fa-solid fa-xmark text-xs"></i>
+            </button>
+
+            <div class="text-center space-y-1.5 pt-1 clear-both">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-white border border-slate-200 shadow-xs overflow-hidden flex items-center justify-center relative">
+                    <span id="welcomeLogoFallback" class="hidden w-full h-full items-center justify-center bg-brand-primary text-white font-extrabold text-lg">AJ</span>
+                    <img id="welcomeLogoImg" src="logo.jpg" alt="Arigato Japan Collection" class="w-full h-full object-cover"
+                         onerror="this.classList.add('hidden'); document.getElementById('welcomeLogoFallback').classList.remove('hidden'); document.getElementById('welcomeLogoFallback').classList.add('flex');">
                 </div>
+                <span id="welcomeLocationBadge" class="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 text-brand-primary text-[10px] font-bold">
+                    <i class="fa-solid fa-location-dot mr-1"></i>ရန်ကုန် · 09-690331581
+                </span>
+                <h2 class="text-base font-extrabold text-slate-900">
+                    <span id="welcomeGreetingText">ကြိုဆိုပါသည်</span> <span class="text-brand-primary">ArigatoJapanCollection</span>
+                </h2>
+                <p id="welcomeSubtitleText" class="text-[11px] text-slate-500">ကိုယ်ပိုင်စတော့၊ ရောင်းသူပစ္စည်းနှင့် KPay ဝန်ဆောင်မှု</p>
+            </div>
 
-                <div class="flex items-center gap-3">
-                    <div class="w-12 h-12 rounded-2xl bg-white text-brand-primary flex items-center justify-center font-extrabold text-sm shadow-sm overflow-hidden border border-white/40 flex-shrink-0">
-                        <span id="welcomeLogoFallback" class="hidden w-full h-full items-center justify-center bg-brand-primary text-white font-extrabold">AJ</span>
-                        <img src="logo.jpg" alt="ArigatoJapanCollection" class="w-full h-full object-cover"
-                             onerror="this.classList.add('hidden'); document.getElementById('welcomeLogoFallback').classList.remove('hidden'); document.getElementById('welcomeLogoFallback').classList.add('flex');">
-                    </div>
-                    <div>
-                        <p id="welcomeGreetingText" class="text-[10px] text-blue-100 font-semibold">ကြိုဆိုပါသည်</p>
-                        <h2 class="text-base font-bold leading-snug">ArigatoJapanCollection</h2>
-                        <p id="welcomeSubtitleText" class="text-[11px] text-blue-100">ကိုယ်ပိုင်စတော့၊ ရောင်းသူပစ္စည်းနှင့် KPay ဝန်ဆောင်မှု</p>
-                    </div>
+            <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="bg-slate-50 border border-slate-100 rounded-2xl p-2">
+                    <i class="fa-solid fa-truck-fast text-brand-primary text-xs mb-1 block"></i>
+                    <p id="featDeliveryTitle" class="text-[10px] font-bold text-slate-800">ရန်ကုန်ပို့ဆောင်ခ</p>
+                    <p class="text-[9px] text-slate-500">4,000 - 6,000 MMK</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-100 rounded-2xl p-2">
+                    <i class="fa-solid fa-receipt text-emerald-600 text-xs mb-1 block"></i>
+                    <p id="featKpaySub" class="text-[10px] font-bold text-slate-800">KPay Slip</p>
+                    <p id="featKpaySub2" class="text-[9px] text-slate-500">လွယ်ကူစွာ ပို့နိုင်</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-100 rounded-2xl p-2">
+                    <i class="fa-solid fa-store text-amber-500 text-xs mb-1 block"></i>
+                    <p id="featMarketTitle" class="text-[10px] font-bold text-slate-800">ရောင်း/ဝယ်</p>
+                    <p id="featMarketSub" class="text-[9px] text-slate-500">စုံလင်သော ပစ္စည်း</p>
                 </div>
             </div>
 
-            <div class="p-5 space-y-4 text-xs">
-                <div class="grid grid-cols-3 gap-2 text-center">
-                    <div class="bg-slate-50 border border-slate-100 rounded-2xl p-2">
-                        <i class="fa-solid fa-truck-fast text-brand-primary text-sm mb-1 block"></i>
-                        <span id="featDeliveryTitle" class="text-[10px] font-bold text-slate-700 block">ရန်ကုန်ပို့ဆောင်ခ</span>
-                        <span class="text-[9px] text-slate-500">4,000 - 6,000</span>
-                    </div>
-                    <div class="bg-slate-50 border border-slate-100 rounded-2xl p-2">
-                        <i class="fa-solid fa-wallet text-emerald-600 text-sm mb-1 block"></i>
-                        <span id="featKpaySub" class="text-[10px] font-bold text-slate-700 block">KPay Slip</span>
-                        <span id="featKpaySub2" class="text-[9px] text-slate-500">လွယ်ကူစွာ ပို့နိုင်</span>
-                    </div>
-                    <div class="bg-slate-50 border border-slate-100 rounded-2xl p-2">
-                        <i class="fa-solid fa-store text-amber-500 text-sm mb-1 block"></i>
-                        <span id="featMarketTitle" class="text-[10px] font-bold text-slate-700 block">ရောင်း/ဝယ်</span>
-                        <span id="featMarketSub" class="text-[9px] text-slate-500">စုံလင်သော ပစ္စည်း</span>
-                    </div>
+            <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 space-y-2.5 text-xs">
+                <div class="flex items-center justify-between">
+                    <span id="welcomeProfileLabel" class="font-bold text-slate-700 text-[11px]">ဝယ်သူအချက်အလက် ထည့်သွင်းရန်</span>
+                    <span id="welcomeMethodBadge" class="text-[10px] font-bold text-brand-primary bg-blue-50 px-2 py-0.5 rounded-full">Guest</span>
                 </div>
 
-                <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <span id="welcomeProfileLabel" class="font-bold text-slate-800 text-[11px]">ဝယ်သူအချက်အလက် ထည့်သွင်းရန်</span>
-                        <span id="welcomeMethodBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-brand-primary">Guest / Quick</span>
-                    </div>
-
-                    <div class="grid grid-cols-3 gap-1.5">
-                        <button type="button" onclick="selectWelcomeMethod('Gmail')" id="methodBtnGmail" class="py-1.5 px-2 rounded-xl border border-slate-200 bg-white hover:border-brand-primary text-[10px] font-bold text-slate-700 flex items-center justify-center gap-1 transition">
-                            <i class="fa-brands fa-google text-rose-500"></i> Gmail
-                        </button>
-                        <button type="button" onclick="selectWelcomeMethod('Facebook')" id="methodBtnFacebook" class="py-1.5 px-2 rounded-xl border border-slate-200 bg-white hover:border-brand-primary text-[10px] font-bold text-slate-700 flex items-center justify-center gap-1 transition">
-                            <i class="fa-brands fa-facebook text-blue-600"></i> Facebook
-                        </button>
-                        <button type="button" onclick="selectWelcomeMethod('Phone')" id="methodBtnPhone" class="py-1.5 px-2 rounded-xl border border-slate-200 bg-white hover:border-brand-primary text-[10px] font-bold text-slate-700 flex items-center justify-center gap-1 transition">
-                            <i class="fa-solid fa-phone text-emerald-600"></i> Phone
-                        </button>
-                    </div>
-
-                    <input type="text" id="welcomeUserName" placeholder="ဝယ်သူအမည် (ဥပမာ - ကိုမင်း)"
-                           class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-brand-primary">
-                    <input type="text" id="welcomeUserContact" placeholder="Gmail / Facebook Link သို့မဟုတ် 09xxxxxxxxx"
-                           class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-brand-primary">
-                </div>
-
-                <div class="space-y-2 pt-0.5">
-                    <button type="button" onclick="continueFromWelcome()" id="welcomeStartBtn" class="w-full py-2.5 bg-brand-primary hover:bg-blue-700 text-white font-bold rounded-2xl transition shadow-xs">
-                        ဈေးဝယ်စတင်မည် <i class="fa-solid fa-arrow-right ml-1 text-[11px]"></i>
+                <div class="grid grid-cols-3 gap-1.5">
+                    <button type="button" onclick="selectWelcomeMethod('Gmail')" id="methodBtnGmail"
+                            class="py-1.5 px-2 rounded-xl border border-slate-200 bg-white hover:border-brand-primary text-[10px] font-bold text-slate-700 flex items-center justify-center gap-1 transition">
+                        <i class="fa-solid fa-envelope text-rose-500"></i> Gmail
                     </button>
-                    <button type="button" onclick="skipWelcomeScreen()" id="welcomeSkipBtn" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-2xl transition">
-                        Skip — ချက်ချင်း ဝင်ရောက်မည်
+                    <button type="button" onclick="selectWelcomeMethod('Facebook')" id="methodBtnFacebook"
+                            class="py-1.5 px-2 rounded-xl border border-slate-200 bg-white hover:border-brand-primary text-[10px] font-bold text-slate-700 flex items-center justify-center gap-1 transition">
+                        <i class="fa-brands fa-facebook text-blue-600"></i> FB
+                    </button>
+                    <button type="button" onclick="selectWelcomeMethod('Phone')" id="methodBtnPhone"
+                            class="py-1.5 px-2 rounded-xl border border-slate-200 bg-white hover:border-brand-primary text-[10px] font-bold text-slate-700 flex items-center justify-center gap-1 transition">
+                        <i class="fa-solid fa-phone text-emerald-600"></i> Phone
                     </button>
                 </div>
+
+                <input type="text" id="welcomeUserName" placeholder="ဝယ်သူအမည် (ဥပမာ - ကိုမင်း)"
+                       class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-brand-primary">
+                <input type="text" id="welcomeUserContact" placeholder="Gmail / Facebook Link သို့မဟုတ် 09xxxxxxxxx"
+                       class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-brand-primary">
+            </div>
+
+            <div class="space-y-2 pt-0.5">
+                <button type="button" onclick="continueFromWelcome()" id="welcomeStartBtn" class="w-full py-2.5 bg-brand-primary hover:bg-blue-700 text-white font-bold rounded-2xl transition shadow-xs">
+                    ဈေးဝယ်စတင်မည် <i class="fa-solid fa-arrow-right ml-1 text-[11px]"></i>
+                </button>
+                <button type="button" onclick="skipWelcomeScreen()" id="welcomeSkipBtn" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-2xl transition">
+                    Skip — ချက်ချင်း ဝင်ရောက်မည်
+                </button>
             </div>
         </div>
     </div>
@@ -188,24 +181,19 @@
     <!-- Main Container -->
     <main class="max-w-md mx-auto w-full flex-grow px-3.5 pt-3 space-y-3.5">
 
-        <!-- ================= FULL SPLIT CATALOG VIEW (DYNAMIC BRANDS + CATEGORIES) ================= -->
+        <!-- ================= FULL SPLIT CATALOG VIEW ================= -->
         <section id="catalogSection" class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-2xs">
-            <!-- Choice / Delivery Ribbon -->
             <div class="bg-amber-100/90 text-amber-900 px-3 py-1.5 text-[10px] font-bold flex items-center justify-between">
                 <span><i class="fa-solid fa-truck-fast text-amber-700 mr-1"></i><span id="fullCatShipText">ရန်ကုန် ပို့ဆောင်ခ 4,000 - 6,000 MMK · Choice ပစ္စည်းများ</span></span>
                 <span class="px-1.5 py-0.5 bg-amber-300 text-slate-950 rounded text-[9px] font-extrabold">Choice</span>
             </div>
 
-            <!-- Split Area: Left Vertical Categories + Right Brand+ & Sub-Category Grid -->
             <div class="flex min-h-[460px] max-h-[600px]">
-                <!-- Left Category Sidebar -->
                 <aside class="w-28 sm:w-32 bg-slate-100/85 border-r border-slate-200/80 overflow-y-auto no-scrollbar flex-shrink-0">
                     <ul id="fullCatLeftList" class="divide-y divide-slate-200/50 text-[11px]"></ul>
                 </aside>
 
-                <!-- Right Sub-Category & Brand Panel -->
                 <div class="flex-1 p-2.5 overflow-y-auto no-scrollbar space-y-2.5">
-                    <!-- Dynamic Brand+ Strip (Add & Filter) -->
                     <div class="space-y-1.5">
                         <div class="flex items-center justify-between gap-1">
                             <span class="text-xs font-extrabold text-slate-900">Brand<span class="text-rose-600 font-black">+</span></span>
@@ -227,7 +215,6 @@
                         <div id="fullCatBrandStrip" class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5 items-center"></div>
                     </div>
 
-                    <!-- For you / Brand Filter Pills -->
                     <div class="flex items-center justify-between gap-1.5 border-b border-slate-100 pb-2">
                         <div class="flex items-center gap-1.5">
                             <button type="button" id="fullCatTabForYou" onclick="setFullCatTab('foryou')" class="px-3 py-1 rounded-full text-[10px] font-bold bg-rose-50 text-rose-600 border border-rose-200">For you</button>
@@ -236,7 +223,6 @@
                         <span id="catalogCountBadge" class="text-[10px] font-semibold text-slate-400">0 items</span>
                     </div>
 
-                    <!-- 3-Column Sub-Category Grid -->
                     <div id="fullCatSubGrid" class="grid grid-cols-3 gap-2"></div>
 
                     <div id="emptyCatalogState" class="hidden text-center py-8 text-slate-400 text-xs">
@@ -244,7 +230,6 @@
                         <p id="emptyCatalogText">ပစ္စည်းများ မရှိသေးပါ</p>
                     </div>
 
-                    <!-- Bottom Dual Promo Box (Seller & Yangon Delivery) -->
                     <div class="grid grid-cols-2 gap-1.5 pt-1">
                         <div onclick="openSellerModal()" class="cursor-pointer bg-slate-900 hover:bg-slate-800 text-white rounded-xl p-2 flex flex-col justify-between transition">
                             <span class="text-[8px] font-bold bg-amber-400 text-slate-950 px-1.5 py-0.5 rounded w-fit">SELLER</span>
@@ -272,10 +257,22 @@
                     <i class="fa-solid fa-rotate mr-1"></i> ပြန်ဆွဲမည်
                 </button>
             </div>
+
+            <div class="flex items-center justify-between gap-2 bg-white px-3 py-2 rounded-2xl border border-slate-200/80 text-[11px]">
+                <div class="flex items-center gap-1.5">
+                    <button type="button" id="ordFilterAll" onclick="setOrderStatusFilter('all')" class="px-2.5 py-1 rounded-full font-bold bg-brand-primary text-white">All</button>
+                    <button type="button" id="ordFilterPending" onclick="setOrderStatusFilter('pending')" class="px-2.5 py-1 rounded-full font-bold bg-slate-100 text-slate-700">Pending</button>
+                    <button type="button" id="ordFilterDelivered" onclick="setOrderStatusFilter('delivered')" class="px-2.5 py-1 rounded-full font-bold bg-slate-100 text-slate-700">ပို့ပြီး</button>
+                </div>
+                <button type="button" onclick="restoreDeletedOrders()" class="text-[10px] text-slate-500 hover:text-brand-primary font-semibold">
+                    ဖျက်ထားတာ ပြန်ဖော်မည်
+                </button>
+            </div>
+
             <div id="ajcOrdersList" class="space-y-2.5 text-xs text-slate-700">Loading...</div>
         </section>
 
-        <!-- ================= ADMIN VIEW (PASSWORD PROTECTED) ================= -->
+        <!-- ================= ADMIN VIEW ================= -->
         <section id="adminSection" class="hidden space-y-4">
             <div class="bg-white p-4 rounded-3xl border border-slate-200/80 shadow-2xs space-y-3">
                 <div class="flex items-center justify-between gap-2">
@@ -302,7 +299,6 @@
                 </div>
             </div>
 
-            <!-- Agent Link Generator Box -->
             <div class="bg-white p-3.5 rounded-3xl border border-slate-200/80 shadow-2xs space-y-2.5">
                 <div class="flex items-center justify-between">
                     <h3 id="agentBoxTitle" class="text-xs font-bold text-slate-900"><i class="fa-solid fa-users text-amber-500 mr-1.5"></i> Agent / Reseller Link ထုတ်ပေးရန်</h3>
@@ -323,7 +319,6 @@
                 </div>
             </div>
 
-            <!-- Summary Chips -->
             <div class="grid grid-cols-3 gap-2">
                 <div class="bg-white p-2.5 rounded-2xl border border-slate-200/80 text-center">
                     <span id="statTotalItemsLabel" class="text-[10px] text-slate-400 block">စုစုပေါင်း ပစ္စည်း</span>
@@ -339,7 +334,6 @@
                 </div>
             </div>
 
-            <!-- Own vs Seller Commission & Payout Breakdown -->
             <div class="bg-white p-3.5 rounded-3xl border border-slate-200/80 shadow-2xs space-y-2 text-xs">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-1.5">
                     <h3 id="payoutBoxTitle" class="font-bold text-slate-900"><i class="fa-solid fa-scale-balanced text-brand-primary mr-1"></i> ကိုယ်ပိုင်စတော့ vs ရောင်းသူ Payout</h3>
@@ -363,7 +357,6 @@
                 </div>
             </div>
 
-            <!-- Admin Table -->
             <div class="bg-white rounded-3xl border border-slate-200/80 shadow-2xs overflow-hidden">
                 <div class="p-3.5 border-b border-slate-100 flex items-center justify-between">
                     <h3 id="adminTableHeading" class="font-bold text-slate-800 text-xs">ပစ္စည်းနှင့် ရောင်းသူ စာရင်း</h3>
@@ -740,6 +733,8 @@
     <script>
         const STORAGE_KEY = 'ArigatoJapanCollection_Market_V7';
         const BRAND_LIST_KEY = 'ArigatoJapanCollection_Brands_V2';
+        const DELIVERED_ORDERS_KEY = 'ArigatoJapanCollection_DeliveredOrders_V1';
+        const DELETED_ORDERS_KEY = 'ArigatoJapanCollection_DeletedOrders_V1';
         const WELCOME_SEEN_KEY = 'ArigatoJapanCollection_WelcomeSeen_V1';
         const USER_PROFILE_KEY = 'ArigatoJapanCollection_UserProfile_V1';
         const LANG_STORAGE_KEY = 'ArigatoJapanCollection_Lang_V1';
@@ -1018,6 +1013,8 @@
         let products = [];
         let customBrands = [];
         let activeBrandFilter = '';
+        let cachedOrdersList = [];
+        let orderStatusFilter = 'all';
         let cart = {};
         let activeFullCategory = 'foryou';
         let activeSubTab = 'foryou';
@@ -1132,6 +1129,7 @@
 
             renderCatalog();
             renderAdminTable();
+            renderOrdersList();
             if (!document.getElementById('checkoutModal').classList.contains('hidden')) {
                 renderCheckoutItems();
             }
@@ -1217,6 +1215,140 @@
             activeBrandFilter = '';
             expandedCatalogAll = false;
             renderCatalog();
+        }
+
+        // --- ORDER DELIVERED & DELETE MANAGER ---
+        function getOrderIdKey(o, idx = 0) {
+            return String(o.ordercode || `${o.customerName || ''}_${o.phone || ''}_${o.time || idx}`).trim();
+        }
+        function getDeliveredSet() {
+            try {
+                const arr = JSON.parse(localStorage.getItem(DELIVERED_ORDERS_KEY) || '[]');
+                return new Set(Array.isArray(arr) ? arr : []);
+            } catch (_) { return new Set(); }
+        }
+        function saveDeliveredSet(set) {
+            try { localStorage.setItem(DELIVERED_ORDERS_KEY, JSON.stringify([...set])); } catch (_) {}
+        }
+        function getDeletedSet() {
+            try {
+                const arr = JSON.parse(localStorage.getItem(DELETED_ORDERS_KEY) || '[]');
+                return new Set(Array.isArray(arr) ? arr : []);
+            } catch (_) { return new Set(); }
+        }
+        function saveDeletedSet(set) {
+            try { localStorage.setItem(DELETED_ORDERS_KEY, JSON.stringify([...set])); } catch (_) {}
+        }
+        function setOrderStatusFilter(mode) {
+            orderStatusFilter = mode;
+            ['all', 'pending', 'delivered'].forEach(m => {
+                const btn = document.getElementById('ordFilter' + m.charAt(0).toUpperCase() + m.slice(1));
+                if (!btn) return;
+                btn.className = m === mode
+                    ? 'px-2.5 py-1 rounded-full font-bold bg-brand-primary text-white'
+                    : 'px-2.5 py-1 rounded-full font-bold bg-slate-100 text-slate-700';
+            });
+            renderOrdersList();
+        }
+        function toggleOrderDelivered(orderKey) {
+            const set = getDeliveredSet();
+            let isNowDelivered = false;
+            if (set.has(orderKey)) {
+                set.delete(orderKey);
+            } else {
+                set.add(orderKey);
+                isNowDelivered = true;
+            }
+            saveDeliveredSet(set);
+            renderOrdersList();
+            showToast(isNowDelivered ? `"${orderKey}" ကို ပို့ပြီးအဖြစ် မှတ်သားလိုက်ပါပြီ` : `"${orderKey}" ကို Pending ပြန်ပြောင်းလိုက်ပါပြီ`);
+            fetch(ORDERS_URL, {
+                method: 'POST', mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'markDelivered', ordercode: orderKey, delivered: isNowDelivered })
+            }).catch(() => {});
+        }
+        function deleteOrderItem(orderKey) {
+            if (!confirm(`"${orderKey}" Order ကို စာရင်းထဲမှ ဖျက်ရန် သေချာပါသလား?`)) return;
+            const delSet = getDeletedSet();
+            delSet.add(orderKey);
+            saveDeletedSet(delSet);
+            renderOrdersList();
+            showToast(`"${orderKey}" Order ကို ဖျက်လိုက်ပါပြီ`);
+            fetch(ORDERS_URL, {
+                method: 'POST', mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'deleteOrder', ordercode: orderKey })
+            }).catch(() => {});
+        }
+        function restoreDeletedOrders() {
+            saveDeletedSet(new Set());
+            renderOrdersList();
+            showToast('ဖျက်ထားသော Order များကို ပြန်ဖော်ပြီးပါပြီ');
+        }
+        function renderOrdersList() {
+            const listEl = document.getElementById('ajcOrdersList');
+            if (!listEl) return;
+
+            const deliveredSet = getDeliveredSet();
+            const deletedSet = getDeletedSet();
+
+            const visibleOrders = (cachedOrdersList || [])
+                .map((o, idx) => ({ o, key: getOrderIdKey(o, idx), delivered: deliveredSet.has(getOrderIdKey(o, idx)) }))
+                .filter(item => !deletedSet.has(item.key))
+                .filter(item => {
+                    if (orderStatusFilter === 'delivered') return item.delivered;
+                    if (orderStatusFilter === 'pending') return !item.delivered;
+                    return true;
+                });
+
+            if (!visibleOrders.length) {
+                listEl.innerHTML = `<div class="py-6 text-center text-slate-400 bg-white rounded-3xl border border-dashed border-slate-200">${currentLang === 'en' ? 'No orders yet.' : 'အမှာစာ မရှိသေးပါ။'}</div>`;
+                return;
+            }
+
+            listEl.innerHTML = visibleOrders.map(({ o, key, delivered }) => {
+                const totalVal = Number(o.total || 0);
+                const deliveryVal = Number(o.deliveryFee || 0);
+                const baseVal = o.subtotal !== undefined ? Number(o.subtotal || 0) : Math.max(0, totalVal - deliveryVal);
+                const fee2 = Number(o.platformFee2Percent || calculateCommission2Percent(baseVal));
+
+                return `
+                <div class="border ${delivered ? 'border-emerald-200 bg-emerald-50/20' : 'border-slate-200/80 bg-white'} rounded-3xl p-3.5 shadow-2xs space-y-1">
+                    <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-1.5 mb-1.5">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <strong class="text-brand-primary text-xs font-bold truncate">${escapeHtml(o.ordercode || key)}</strong>
+                            ${delivered
+                                ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold flex-shrink-0"><i class="fa-solid fa-check mr-0.5"></i>ပို့ပြီး</span>`
+                                : `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold flex-shrink-0">Pending</span>`
+                            }
+                        </div>
+                        <span class="text-[10px] text-slate-400 flex-shrink-0">${escapeHtml(o.time || '')}</span>
+                    </div>
+                    <div>${currentLang === 'en' ? 'Buyer' : 'ဝယ်သူ'}: <strong class="text-slate-900">${escapeHtml(o.customerName || '-')}</strong> | ${currentLang === 'en' ? 'Phone' : 'ဖုန်း'}: ${escapeHtml(o.phone || '-')}</div>
+                    <div class="text-slate-500">${currentLang === 'en' ? 'Address' : 'လိပ်စာ'}: ${escapeHtml(o.address || '-')}</div>
+                    ${deliveryVal > 0 ? `<div class="text-brand-primary font-semibold">${currentLang === 'en' ? 'Delivery' : 'ပို့ဆောင်ခ'}: ${deliveryVal.toLocaleString()} MMK ${o.deliveryZone ? `(${escapeHtml(o.deliveryZone)})` : ''}</div>` : ''}
+                    <div class="text-slate-500">${currentLang === 'en' ? 'Payment' : 'ငွေချေမှု'}: <span class="text-slate-700 font-semibold">${escapeHtml(o.payment || '-')}</span></div>
+                    ${o.hasKpaySlip === 'Yes' ? `<div class="text-blue-700 font-semibold">KPay Slip: ${currentLang === 'en' ? 'Attached' : 'ထည့်သွင်းပြီး'}</div>` : ''}
+                    ${o.agentRef && o.agentRef !== '-' ? `<div class="text-amber-700 font-semibold">Agent: ${escapeHtml(o.agentRef)}</div>` : ''}
+                    <div class="pt-1">${currentLang === 'en' ? 'Items' : 'ပစ္စည်း'}: <strong class="text-slate-800">${escapeHtml(o.items || '-')}</strong></div>
+                    <div class="text-[11px] text-emerald-700 font-semibold pt-1">Platform 2% Commission: ${fee2.toLocaleString()} MMK</div>
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-100 mt-1.5">
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="toggleOrderDelivered('${escapeAttr(key)}')"
+                                    class="px-2.5 py-1 rounded-xl text-[11px] font-bold transition ${delivered ? 'bg-slate-200 text-slate-700 hover:bg-slate-300' : 'bg-emerald-600 text-white hover:bg-emerald-700'}">
+                                <i class="fa-solid fa-truck-fast mr-1"></i>${delivered ? 'ပို့ပြီး ဖြုတ်မည်' : 'ပို့ပြီး'}
+                            </button>
+                            <button type="button" onclick="deleteOrderItem('${escapeAttr(key)}')"
+                                    class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-rose-50 text-rose-600 hover:bg-rose-100 transition">
+                                <i class="fa-solid fa-trash mr-1"></i>ဖျက်မည်
+                            </button>
+                        </div>
+                        <span class="text-brand-danger font-extrabold text-xs">${currentLang === 'en' ? 'Total' : 'စုစုပေါင်း'}: ${totalVal.toLocaleString()} MMK</span>
+                    </div>
+                </div>
+                `;
+            }).join('');
         }
 
         // --- WELCOME SCREEN & SKIP ---
@@ -1752,7 +1884,7 @@
             else { admSec.classList.remove('hidden'); navA.className = 'flex flex-col items-center text-brand-primary font-bold text-[10px] gap-0.5'; renderAdminTable(); }
         }
 
-        // --- SPLIT CATALOG RENDERER (DYNAMIC BRANDS + CATEGORIES) ---
+        // --- SPLIT CATALOG RENDERER ---
         function pickFullCategory(catId) {
             activeFullCategory = catId;
             expandedCatalogAll = false;
@@ -1991,31 +2123,8 @@
             try {
                 const res = await fetch(ORDERS_URL + '?t=' + Date.now());
                 const json = await res.json();
-                const orders = (json && json.orders) ? json.orders : [];
-                if (!orders.length) { listEl.innerHTML = `<div class="py-6 text-center text-slate-400 bg-white rounded-3xl border border-dashed border-slate-200">${currentLang === 'en' ? 'No orders yet.' : 'အမှာစာ မရှိသေးပါ။'}</div>`; return; }
-                listEl.innerHTML = orders.map(o => {
-                    const totalVal = Number(o.total || 0);
-                    const deliveryVal = Number(o.deliveryFee || 0);
-                    const baseVal = o.subtotal !== undefined ? Number(o.subtotal || 0) : Math.max(0, totalVal - deliveryVal);
-                    const fee2 = Number(o.platformFee2Percent || calculateCommission2Percent(baseVal));
-                    return `
-                    <div class="border border-slate-200/80 rounded-3xl p-3.5 bg-white shadow-2xs space-y-1">
-                        <div class="flex items-center justify-between border-b border-slate-100 pb-1.5 mb-1.5">
-                            <strong class="text-brand-primary text-xs font-bold">${escapeHtml(o.ordercode || '')}</strong>
-                            <span class="text-[10px] text-slate-400">${escapeHtml(o.time || '')}</span>
-                        </div>
-                        <div>${currentLang === 'en' ? 'Buyer' : 'ဝယ်သူ'}: <strong class="text-slate-900">${escapeHtml(o.customerName || '-')}</strong> | ${currentLang === 'en' ? 'Phone' : 'ဖုန်း'}: ${escapeHtml(o.phone || '-')}</div>
-                        <div class="text-slate-500">${currentLang === 'en' ? 'Address' : 'လိပ်စာ'}: ${escapeHtml(o.address || '-')}</div>
-                        ${deliveryVal > 0 ? `<div class="text-brand-primary font-semibold">${currentLang === 'en' ? 'Delivery' : 'ပို့ဆောင်ခ'}: ${deliveryVal.toLocaleString()} MMK ${o.deliveryZone ? `(${escapeHtml(o.deliveryZone)})` : ''}</div>` : ''}
-                        <div class="text-slate-500">${currentLang === 'en' ? 'Payment' : 'ငွေချေမှု'}: <span class="text-slate-700 font-semibold">${escapeHtml(o.payment || '-')}</span></div>
-                        ${o.hasKpaySlip === 'Yes' ? `<div class="text-blue-700 font-semibold">KPay Slip: ${currentLang === 'en' ? 'Attached' : 'ထည့်သွင်းပြီး'}</div>` : ''}
-                        ${o.agentRef && o.agentRef !== '-' ? `<div class="text-amber-700 font-semibold">Agent: ${escapeHtml(o.agentRef)}</div>` : ''}
-                        <div class="pt-1">${currentLang === 'en' ? 'Items' : 'ပစ္စည်း'}: <strong class="text-slate-800">${escapeHtml(o.items || '-')}</strong></div>
-                        <div class="text-[11px] text-emerald-700 font-semibold pt-1">Platform 2% Commission: ${fee2.toLocaleString()} MMK</div>
-                        <div class="text-brand-danger font-extrabold text-right pt-1.5 border-t border-slate-100">${currentLang === 'en' ? 'Total' : 'စုစုပေါင်း'}: ${totalVal.toLocaleString()} MMK</div>
-                    </div>
-                `;
-                }).join('');
+                cachedOrdersList = (json && json.orders) ? json.orders : [];
+                renderOrdersList();
             } catch (e) { listEl.innerHTML = `<div class="py-4 text-center text-rose-500">${currentLang === 'en' ? 'Failed to load orders.' : 'Order စာရင်း ဖတ်မရပါ။'}</div>`; }
         }
 
