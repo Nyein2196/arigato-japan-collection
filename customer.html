@@ -155,6 +155,26 @@
             </button>
         </div>
 
+        <!-- Facebook Direct Link / Slip Send Box -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-2xs space-y-2.5 text-xs">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                <span class="font-extrabold text-slate-900"><i class="fa-brands fa-facebook text-blue-600 mr-1"></i> Facebook မှတစ်ဆင့် Slip ပို့ရန်</span>
+                <span class="text-[11px] text-slate-500">Reply ~ 15–30 မိနစ်</span>
+            </div>
+            <p class="text-slate-600 leading-relaxed">
+                ငွေလွှဲပြီးပါက <strong>Order Slip</strong> စာသားကို Copy ကူး၍ <strong>KPay Slip Screenshot</strong> နှင့်အတူ Facebook တွင် ပို့ပေးပါ။
+            </p>
+            <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="copyKpayInfo()" class="py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-xl transition">
+                    <i class="fa-regular fa-copy mr-1"></i> KPay နံပါတ် ကူးမည်
+                </button>
+                <a href="https://www.facebook.com/share/1A9cGmDVPX/" target="_blank" rel="noopener noreferrer"
+                   class="py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition text-center flex items-center justify-center">
+                    <i class="fa-brands fa-facebook-messenger mr-1"></i> Facebook သွားမည်
+                </a>
+            </div>
+        </div>
+
         <!-- Customer Order Form -->
         <form id="orderForm" onsubmit="submitOrder(event)" class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-2xs space-y-3 text-xs sm:text-sm">
             <h3 class="font-extrabold text-slate-900 border-b border-slate-100 pb-2">မှာယူသူ အချက်အလက် (Admin ဆီ အမှာတင်ရန်)</h3>
