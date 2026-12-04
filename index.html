@@ -40,7 +40,6 @@
     <!-- Welcome / Onboarding Screen -->
     <div id="welcomeOverlay" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl border border-slate-100">
-            <!-- Top Showcase -->
             <div class="bg-gradient-to-br from-brand-primary via-blue-600 to-indigo-700 text-white p-5 relative">
                 <div class="flex items-center justify-between gap-2 mb-4">
                     <span class="text-[10px] font-bold bg-white/20 px-2.5 py-0.5 rounded-full">
@@ -65,7 +64,6 @@
                 </div>
             </div>
 
-            <!-- Body -->
             <div class="p-5 space-y-4 text-xs">
                 <div class="grid grid-cols-3 gap-2 text-center">
                     <div class="bg-slate-50 border border-slate-100 rounded-2xl p-2">
@@ -85,7 +83,6 @@
                     </div>
                 </div>
 
-                <!-- Optional Quick Profile / Entry -->
                 <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 space-y-2.5">
                     <div class="flex items-center justify-between">
                         <span class="font-bold text-slate-800 text-[11px]">ဝယ်သူအချက်အလက် ထည့်သွင်းရန်</span>
@@ -122,36 +119,45 @@
         </div>
     </div>
 
-    <!-- App Header -->
-    <header class="bg-white/95 backdrop-blur sticky top-0 z-30 border-b border-slate-200/80 px-4 py-3">
-        <div class="max-w-md mx-auto flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5 min-w-0 cursor-pointer" onclick="switchTab('catalog')">
-                <div id="headerLogoContainer" class="w-10 h-10 bg-white text-slate-900 rounded-full flex items-center justify-center font-bold text-xs shadow-xs overflow-hidden border border-slate-200 flex-shrink-0">
-                    <span id="headerLogoFallback" class="hidden w-full h-full items-center justify-center bg-brand-primary text-white font-extrabold">AJ</span>
-                    <img id="headerLogoImg" src="logo.jpg" alt="Arigato Japan Collection Logo" class="w-full h-full object-cover"
-                         onerror="this.classList.add('hidden'); document.getElementById('headerLogoFallback').classList.remove('hidden'); document.getElementById('headerLogoFallback').classList.add('flex');">
+    <!-- App Header (11825 Style Brand + Actions + Search Pill) -->
+    <header class="bg-white/95 backdrop-blur sticky top-0 z-30 border-b border-slate-200/80 px-4 pt-2.5 pb-3">
+        <div class="max-w-md mx-auto space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0 cursor-pointer" onclick="switchTab('catalog')">
+                    <div id="headerLogoContainer" class="w-8 h-8 bg-white text-slate-900 rounded-full flex items-center justify-center font-bold text-xs shadow-2xs overflow-hidden border border-slate-200 flex-shrink-0">
+                        <span id="headerLogoFallback" class="hidden w-full h-full items-center justify-center bg-brand-primary text-white font-extrabold">AJ</span>
+                        <img id="headerLogoImg" src="logo.jpg" alt="Arigato Japan Collection Logo" class="w-full h-full object-cover"
+                             onerror="this.classList.add('hidden'); document.getElementById('headerLogoFallback').classList.remove('hidden'); document.getElementById('headerLogoFallback').classList.add('flex');">
+                    </div>
+                    <div class="min-w-0">
+                        <h1 class="text-base font-extrabold text-slate-900 leading-none truncate tracking-tight">ArigatoJapanCollection</h1>
+                        <p class="text-[9px] font-semibold text-brand-primary mt-0.5 truncate">
+                            <i class="fa-solid fa-location-dot mr-0.5"></i>ရန်ကုန် · 09-690331581
+                        </p>
+                    </div>
                 </div>
-                <div class="min-w-0">
-                    <p class="text-[10px] font-semibold text-brand-primary tracking-wide">
-                        <i class="fa-solid fa-location-dot mr-1"></i>ရန်ကုန် · 09-690331581
-                    </p>
-                    <h1 class="text-sm font-bold text-slate-900 leading-tight truncate">ArigatoJapanCollection</h1>
+
+                <div class="flex items-center gap-1.5 flex-shrink-0">
+                    <button onclick="openSellerModal()" class="px-2.5 py-1 bg-amber-500 hover:bg-amber-600 text-white text-[10px] font-bold rounded-full transition">
+                        <i class="fa-solid fa-plus mr-0.5"></i> ရောင်းမည်
+                    </button>
+                    <button onclick="syncFromGoogleSheet(true)" title="Sheet Sync" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-emerald-600 flex items-center justify-center transition">
+                        <i class="fa-solid fa-rotate text-[11px]"></i>
+                    </button>
+                    <button onclick="toggleNotiPanel()" title="Notifications" class="relative w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition">
+                        <i class="fa-regular fa-bell text-xs"></i>
+                        <span id="notiBadge" class="hidden absolute -top-1 -right-1 bg-brand-danger text-white text-[9px] font-bold min-w-[15px] h-[15px] px-1 rounded-full flex items-center justify-center">0</span>
+                    </button>
                 </div>
             </div>
 
-            <div class="flex items-center gap-1.5 flex-shrink-0">
-                <button onclick="openWelcomeScreen()" title="Welcome Screen" class="w-9 h-9 rounded-2xl bg-blue-50 hover:bg-blue-100 text-brand-primary flex items-center justify-center transition">
-                    <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
-                </button>
-                <button onclick="openSellerModal()" class="px-2.5 py-1.5 bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-bold rounded-2xl transition">
-                    <i class="fa-solid fa-plus mr-1"></i> ရောင်းမည်
-                </button>
-                <button onclick="syncFromGoogleSheet(true)" title="Sheet Sync" class="w-9 h-9 rounded-2xl bg-slate-100 hover:bg-slate-200 text-emerald-600 flex items-center justify-center transition">
-                    <i class="fa-solid fa-rotate text-xs"></i>
-                </button>
-                <button onclick="toggleNotiPanel()" title="Notifications" class="relative w-9 h-9 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition">
-                    <i class="fa-solid fa-bell text-xs"></i>
-                    <span id="notiBadge" class="hidden absolute -top-1 -right-1 bg-brand-danger text-white text-[10px] font-bold min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center">0</span>
+            <!-- Search Pill (11825 Style) -->
+            <div class="relative flex items-center">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 text-slate-400 text-xs pointer-events-none"></i>
+                <input type="text" id="searchInput" oninput="renderCatalog()" placeholder="ဖုန်း၊ ကား၊ ပစ္စည်း သို့မဟုတ် ဆိုင်အမည် ရှာရန်..."
+                       class="w-full pl-9 pr-16 py-2 bg-slate-100/90 border border-slate-200/80 rounded-full text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-primary transition">
+                <button type="button" onclick="openWelcomeScreen()" title="Welcome / Profile" class="absolute right-1.5 px-2.5 py-1 bg-slate-900 text-white text-[10px] font-bold rounded-full hover:bg-slate-800 transition">
+                    <i class="fa-solid fa-user text-[9px] mr-0.5"></i> ဝင်ရန်
                 </button>
             </div>
         </div>
@@ -177,47 +183,55 @@
     </div>
 
     <!-- Main Container -->
-    <main class="max-w-md mx-auto w-full flex-grow px-3.5 pt-3.5">
+    <main class="max-w-md mx-auto w-full flex-grow px-3.5 pt-3 space-y-3.5">
 
-        <!-- ================= MARKETPLACE SHOP VIEW ================= -->
-        <section id="catalogSection" class="space-y-4">
-            <!-- Search Pill -->
-            <div class="relative">
-                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                <input type="text" id="searchInput" oninput="renderCatalog()" placeholder="ဖုန်း၊ ကား၊ ပစ္စည်း သို့မဟုတ် ဆိုင်အမည် ရှာရန်..."
-                       class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200/90 rounded-full text-xs shadow-2xs focus:outline-none focus:ring-2 focus:ring-brand-primary">
+        <!-- ================= MARKETPLACE SHOP VIEW (11825 STYLE) ================= -->
+        <section id="catalogSection" class="space-y-3.5">
+            <!-- Hero Promo Banner (11825 Style) -->
+            <div class="bg-gradient-to-r from-rose-600 via-brand-primary to-indigo-700 text-white rounded-2xl px-4 py-3 shadow-xs flex items-center justify-between gap-2">
+                <div class="space-y-0.5">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="bg-amber-300 text-slate-950 text-[9px] font-extrabold px-2 py-0.5 rounded-full uppercase">Featured Deals</span>
+                        <span class="text-[10px] font-semibold text-blue-100">ရန်ကုန် ပို့ဆောင်ခ 4,000 - 6,000 MMK</span>
+                    </div>
+                    <h2 class="text-sm font-extrabold leading-snug">ပစ္စည်းမျိုးစုံ ဈေးဝယ်စင်တာ · KPay Slip</h2>
+                </div>
+                <button onclick="openSellerModal()" class="px-3 py-1.5 bg-white text-slate-900 hover:bg-amber-50 font-extrabold text-[10px] rounded-xl flex-shrink-0 transition shadow-2xs">
+                    တင်ရန်
+                </button>
             </div>
 
-            <!-- Marketplace Banner -->
-            <div class="bg-gradient-to-br from-brand-primary via-blue-600 to-indigo-700 text-white rounded-3xl p-4 shadow-sm relative overflow-hidden">
-                <div class="relative z-10 flex items-center justify-between gap-2">
-                    <div class="space-y-1">
-                        <div class="flex items-center gap-1.5 flex-wrap">
-                            <span class="inline-block bg-white/20 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">ရန်ကုန် ပို့ဆောင်ခ 4,000 - 6,000 MMK</span>
-                            <span class="inline-block bg-emerald-400/95 text-slate-950 text-[10px] font-bold px-2 py-0.5 rounded-full">အရည်အသွေး စစ်ဆေးပြီး</span>
-                        </div>
-                        <h2 class="text-base font-bold leading-snug">ပစ္စည်းမျိုးစုံ ဈေးဝယ်စင်တာ</h2>
-                        <p class="text-[11px] text-blue-100">ကိုယ်ပိုင်စတော့နှင့် ရောင်းသူပစ္စည်းမျိုးစုံ</p>
+            <!-- Top Deals Horizontal Card Strip (11825 Style) -->
+            <div class="bg-gradient-to-b from-rose-500 to-red-600 rounded-2xl p-2.5 shadow-2xs space-y-2">
+                <div class="flex items-center justify-between px-1 text-white">
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-xs font-extrabold tracking-tight">အထူးရွေးချယ်စရာ ပစ္စည်းများ</span>
+                        <span class="bg-white/20 text-[9px] font-bold px-2 py-0.5 rounded-full">Top Picks</span>
                     </div>
-                    <button onclick="openSellerModal()" class="px-3 py-2 bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold text-[11px] rounded-2xl flex-shrink-0 transition shadow-xs">
-                        ပစ္စည်းတင်မည်
-                    </button>
+                    <span id="featuredCountBadge" class="text-[10px] font-semibold text-rose-100">0 items</span>
+                </div>
+                <div id="featuredDealsRow" class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+            </div>
+
+            <!-- Icon Category Strip (11825 Style) -->
+            <div class="bg-white rounded-2xl p-2.5 border border-slate-200/70 shadow-2xs">
+                <div class="flex items-center justify-between px-1 mb-2">
+                    <h3 class="text-xs font-bold text-slate-800">ကဏ္ဍများ</h3>
+                    <span id="catalogCountBadge" class="text-[10px] font-semibold text-slate-500">0 items</span>
+                </div>
+                <div class="overflow-x-auto no-scrollbar">
+                    <ul id="categoryFilters" class="flex items-start gap-2.5 text-center whitespace-nowrap"></ul>
                 </div>
             </div>
 
-            <!-- Categories -->
+            <!-- More To Love / 2-Column Product Grid (11825 Style) -->
             <div class="space-y-2">
                 <div class="flex items-center justify-between px-1">
-                    <h3 class="text-xs font-bold text-slate-800">ကဏ္ဍများ</h3>
-                    <span id="catalogCountBadge" class="text-[11px] font-semibold text-slate-500">0 items</span>
+                    <h3 class="text-sm font-extrabold text-slate-900">ပစ္စည်းစာရင်း</h3>
+                    <span class="text-[10px] font-semibold text-slate-400">နှိပ်၍ အသေးစိတ်ကြည့်ပါ</span>
                 </div>
-                <div class="overflow-x-auto no-scrollbar pb-1">
-                    <ul id="categoryFilters" class="flex items-center gap-2 text-xs whitespace-nowrap"></ul>
-                </div>
+                <div id="productGrid" class="grid grid-cols-2 gap-2.5"></div>
             </div>
-
-            <!-- Product Grid -->
-            <div id="productGrid" class="grid grid-cols-2 gap-3"></div>
 
             <div id="emptyCatalogState" class="hidden text-center py-12 bg-white rounded-3xl border border-dashed border-slate-200">
                 <i class="fa-solid fa-box-open text-3xl text-slate-300 mb-2 block"></i>
@@ -378,8 +392,8 @@
     <nav class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-slate-200/80 py-2.5 z-40">
         <div class="max-w-md mx-auto px-8 flex items-center justify-between">
             <button id="navHome" onclick="switchTab('catalog')" class="flex flex-col items-center text-brand-primary font-bold text-[10px] gap-0.5">
-                <i class="fa-solid fa-store text-base"></i>
-                <span>Shop</span>
+                <i class="fa-solid fa-house text-base"></i>
+                <span>Home</span>
             </button>
             <button id="navOrders" onclick="switchTab('orders')" class="flex flex-col items-center text-slate-400 hover:text-slate-700 text-[10px] gap-0.5">
                 <i class="fa-solid fa-receipt text-base"></i>
@@ -693,19 +707,21 @@
             </svg>
         `)}`;
 
-        const DEFAULT_CATEGORIES = [
-            'အားလုံး',
-            'ဖုန်းနှင့် တက်ဘလက်',
-            'ဖုန်းအပိုပစ္စည်းနှင့် ဆက်စပ်ပစ္စည်း',
-            'ကားနှင့် မော်တော်ယာဉ်',
-            'ကားအပိုပစ္စည်းနှင့် ဆက်စပ်ပစ္စည်း',
-            'လျှပ်စစ်နှင့် အီလက်ထရွန်းနစ်ပစ္စည်း',
-            'အိမ်သုံးနှင့် မီးဖိုချောင်သုံးပစ္စည်း',
-            'ဂျပန်အိုးခွက်ပန်ကန်',
-            'လူသုံးကုန်နှင့် အလှကုန်',
-            'ကလေးကစားစရာ',
-            'ဖက်ရှင်နှင့် အဝတ်အထည်'
-        ];
+        const CATEGORY_ICONS = {
+            'အားလုံး': { icon: 'fa-solid fa-border-all', bg: 'bg-rose-50 text-rose-600' },
+            'ဖုန်းနှင့် တက်ဘလက်': { icon: 'fa-solid fa-mobile-screen-button', bg: 'bg-blue-50 text-blue-600' },
+            'ဖုန်းအပိုပစ္စည်းနှင့် ဆက်စပ်ပစ္စည်း': { icon: 'fa-solid fa-charging-station', bg: 'bg-cyan-50 text-cyan-700' },
+            'ကားနှင့် မော်တော်ယာဉ်': { icon: 'fa-solid fa-car', bg: 'bg-indigo-50 text-indigo-600' },
+            'ကားအပိုပစ္စည်းနှင့် ဆက်စပ်ပစ္စည်း': { icon: 'fa-solid fa-gear', bg: 'bg-slate-100 text-slate-700' },
+            'လျှပ်စစ်နှင့် အီလက်ထရွန်းနစ်ပစ္စည်း': { icon: 'fa-solid fa-bolt', bg: 'bg-amber-50 text-amber-600' },
+            'အိမ်သုံးနှင့် မီးဖိုချောင်သုံးပစ္စည်း': { icon: 'fa-solid fa-couch', bg: 'bg-emerald-50 text-emerald-700' },
+            'ဂျပန်အိုးခွက်ပန်ကန်': { icon: 'fa-solid fa-utensils', bg: 'bg-orange-50 text-orange-600' },
+            'လူသုံးကုန်နှင့် အလှကုန်': { icon: 'fa-solid fa-sparkles', bg: 'bg-pink-50 text-pink-600' },
+            'ကလေးကစားစရာ': { icon: 'fa-solid fa-puzzle-piece', bg: 'bg-purple-50 text-purple-600' },
+            'ဖက်ရှင်နှင့် အဝတ်အထည်': { icon: 'fa-solid fa-shirt', bg: 'bg-teal-50 text-teal-700' }
+        };
+
+        const DEFAULT_CATEGORIES = Object.keys(CATEGORY_ICONS);
 
         const DEFAULT_PRODUCTS = [
             { id: '1', seller: 'Arigato Official', stockType: 'own', name: 'ဂျပန်အိုးခွက်ပန်ကန် A5 Set', category: 'ဂျပန်အိုးခွက်ပန်ကန်', price: 15000, stock: 10, imageUrl: '' },
@@ -1384,15 +1400,59 @@
             else { admSec.classList.remove('hidden'); navA.className = 'flex flex-col items-center text-brand-primary font-bold text-[10px] gap-0.5'; renderAdminTable(); }
         }
 
+        function getCategoryMeta(cat) {
+            return CATEGORY_ICONS[cat] || { icon: 'fa-solid fa-tag', bg: 'bg-blue-50 text-brand-primary' };
+        }
+
         function renderCategoryFilters() {
             const container = document.getElementById('categoryFilters');
             const cats = [...new Set([...DEFAULT_CATEGORIES, ...products.map(p => p.category).filter(Boolean)])];
             document.getElementById('totalCategoriesCount').innerText = Math.max(0, cats.length - 1);
-            container.innerHTML = cats.map(cat => `
-                <li><button onclick="setCategory('${escapeAttr(cat)}')" class="px-3.5 py-1.5 rounded-full font-semibold text-xs ${activeCategory === cat ? 'bg-brand-primary text-white shadow-2xs' : 'bg-white text-slate-600 border border-slate-200/80'}">${escapeHtml(cat)}</button></li>
-            `).join('');
+            container.innerHTML = cats.map(cat => {
+                const isActive = activeCategory === cat;
+                const meta = getCategoryMeta(cat);
+                const shortLabel = cat === 'အားလုံး' ? 'အားလုံး' : cat.split('နှင့်')[0].trim();
+                return `
+                    <li class="flex-shrink-0 w-16">
+                        <button type="button" onclick="setCategory('${escapeAttr(cat)}')" class="w-full flex flex-col items-center gap-1 group">
+                            <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-sm transition ${isActive ? 'bg-brand-primary text-white shadow-xs ring-2 ring-brand-primary/30' : `${meta.bg} group-hover:scale-105`}">
+                                <i class="${meta.icon}"></i>
+                            </div>
+                            <span class="text-[10px] leading-tight line-clamp-2 ${isActive ? 'font-extrabold text-brand-primary' : 'font-semibold text-slate-600'}">${escapeHtml(shortLabel)}</span>
+                        </button>
+                    </li>
+                `;
+            }).join('');
         }
         function setCategory(cat) { activeCategory = cat; renderCategoryFilters(); renderCatalog(); }
+
+        function renderFeaturedDeals(filtered) {
+            const row = document.getElementById('featuredDealsRow');
+            const badge = document.getElementById('featuredCountBadge');
+            if (!row || !badge) return;
+            const deals = filtered.slice(0, 6);
+            badge.innerText = `${deals.length} deals`;
+            if (!deals.length) {
+                row.innerHTML = '<div class="text-[11px] text-white/90 py-3 px-2">ကိုက်ညီသော ပစ္စည်းမရှိပါ။</div>';
+                return;
+            }
+            row.innerHTML = deals.map(p => {
+                const imgSrc = getProductImageSrc(p.imageUrl);
+                const isOwn = isOwnStockItem(p);
+                return `
+                    <div onclick="openProductDetailModal('${escapeAttr(p.id)}')" class="w-28 flex-shrink-0 bg-white rounded-xl p-1.5 shadow-2xs cursor-pointer flex flex-col justify-between">
+                        <div class="aspect-square rounded-lg bg-slate-50 overflow-hidden relative mb-1.5">
+                            <img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(p.name)}" class="w-full h-full object-cover">
+                            <span class="absolute top-1 left-1 text-[8px] font-extrabold px-1.5 py-0.5 rounded-sm ${isOwn ? 'bg-blue-600 text-white' : 'bg-amber-300 text-slate-950'}">${isOwn ? 'OFFICIAL' : 'SELLER'}</span>
+                        </div>
+                        <div class="space-y-0.5">
+                            <p class="text-[10px] font-bold text-slate-800 truncate">${escapeHtml(p.name)}</p>
+                            <p class="text-[11px] font-extrabold text-rose-600 leading-tight">${Number(p.price).toLocaleString()} <span class="text-[8px] font-semibold">MMK</span></p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
 
         function renderCatalog() {
             const grid = document.getElementById('productGrid'), empty = document.getElementById('emptyCatalogState');
@@ -1402,6 +1462,7 @@
                 (!q || p.name.toLowerCase().includes(q) || (p.seller || '').toLowerCase().includes(q) || (p.category || '').toLowerCase().includes(q))
             );
             document.getElementById('catalogCountBadge').innerText = `${filtered.length} items`;
+            renderFeaturedDeals(filtered);
             if (!filtered.length) { grid.innerHTML = ''; empty.classList.remove('hidden'); return; }
             empty.classList.add('hidden');
 
@@ -1411,12 +1472,12 @@
                 const stockCount = Number(p.stock) || 0;
                 const isOwn = isOwnStockItem(p);
                 return `
-                    <div class="bg-white border border-slate-200/70 rounded-3xl overflow-hidden shadow-2xs flex flex-col justify-between">
-                        <div onclick="openProductDetailModal('${escapeAttr(p.id)}')" class="aspect-square bg-slate-50 relative overflow-hidden flex items-center justify-center p-2 cursor-pointer">
-                            <img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(p.name)}" class="w-full h-full object-cover rounded-2xl">
-                            <span class="absolute top-3 left-3 text-[9px] font-bold px-2 py-0.5 rounded-full ${isOwn ? 'bg-blue-600 text-white' : 'bg-amber-400 text-slate-950'}">${isOwn ? 'ကိုယ်ပိုင်' : 'ရောင်းသူ'}</span>
+                    <div class="bg-white border border-slate-200/70 rounded-2xl overflow-hidden shadow-2xs flex flex-col justify-between">
+                        <div onclick="openProductDetailModal('${escapeAttr(p.id)}')" class="aspect-square bg-slate-50 relative overflow-hidden flex items-center justify-center p-1.5 cursor-pointer">
+                            <img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(p.name)}" class="w-full h-full object-cover rounded-xl">
+                            <span class="absolute top-2.5 left-2.5 text-[9px] font-bold px-2 py-0.5 rounded-full ${isOwn ? 'bg-blue-600 text-white' : 'bg-amber-400 text-slate-950'}">${isOwn ? 'ကိုယ်ပိုင်' : 'ရောင်းသူ'}</span>
                         </div>
-                        <div class="p-3 pt-1.5 space-y-2 flex flex-col flex-grow justify-between">
+                        <div class="p-2.5 pt-1.5 space-y-1.5 flex flex-col flex-grow justify-between">
                             <div onclick="openProductDetailModal('${escapeAttr(p.id)}')" class="cursor-pointer">
                                 <div class="flex items-center justify-between gap-1">
                                     <span class="text-[10px] font-bold text-amber-600 truncate"><i class="fa-solid fa-store mr-0.5"></i> ${escapeHtml(p.seller || 'Official')}</span>
