@@ -42,39 +42,72 @@
 
     <!-- Top Header -->
     <header class="bg-white/95 backdrop-blur sticky top-0 z-30 border-b border-slate-200/70 px-3.5 py-2.5">
-        <div class="max-w-4xl mx-auto flex items-center gap-2.5">
+        <div class="max-w-4xl mx-auto flex items-center gap-2">
             <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-red to-rose-700 text-white font-extrabold text-xs flex items-center justify-center flex-shrink-0 overflow-hidden border border-slate-200">
                 <span id="customerLogoFallback" class="w-full h-full flex items-center justify-center">AJ</span>
                 <img id="customerLogoImg" src="https://raw.githubusercontent.com/Nyein2196/arigato-japan-collection/main/1796270225594.jpg" alt="Arigato Japan Collection Logo" class="w-full h-full object-cover hidden"
                      onload="if (this.naturalWidth > 0) { this.classList.remove('hidden'); document.getElementById('customerLogoFallback').classList.add('hidden'); }"
                      onerror="this.classList.add('hidden'); document.getElementById('customerLogoFallback').classList.remove('hidden');">
             </div>
-            <div class="relative flex-grow">
+
+            <div class="relative flex-grow min-w-0">
                 <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
                 <input id="searchInput" type="text" oninput="renderRightContent()" placeholder="Search ArigatoJapanCollection..."
-                       class="w-full pl-9 pr-3.5 py-2 bg-slate-100 border border-transparent focus:border-slate-300 focus:bg-white rounded-full text-xs sm:text-sm focus:outline-none transition">
+                       class="w-full pl-9 pr-3 py-2 bg-slate-100 border border-transparent focus:border-slate-300 focus:bg-white rounded-full text-xs sm:text-sm focus:outline-none transition">
             </div>
 
+            <!-- Customer Account Login / Logout Button -->
+            <button id="accountAuthBtn" type="button" onclick="openAuthModal()"
+                    class="px-2.5 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold flex items-center justify-center gap-1.5 flex-shrink-0 transition max-w-[115px]">
+                <i class="fa-regular fa-user text-xs"></i>
+                <span id="accountBtnText" class="truncate">Login</span>
+            </button>
+
+            <!-- Language Toggle (MY / EN) -->
+            <button id="langToggleBtn" type="button" onclick="toggleLanguage()" title="Switch Language"
+                    class="px-2.5 h-9 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-extrabold flex items-center justify-center gap-1 flex-shrink-0 transition">
+                <i class="fa-solid fa-globe text-[10px]"></i>
+                <span id="langLabel">EN</span>
+            </button>
+
             <!-- Sync Button -->
-            <button onclick="syncFromGoogleSheet(true)" title="စာရင်းပြန်ဆွဲရန်" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center flex-shrink-0 transition">
+            <button id="syncBtn" type="button" onclick="syncFromGoogleSheet(true)" title="စာရင်းပြန်ဆွဲရန်" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center flex-shrink-0 transition">
                 <i class="fa-solid fa-rotate text-xs"></i>
             </button>
 
             <!-- Notification Bell Button -->
-            <button onclick="toggleNotiPanel()" title="Notifications" class="relative w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center flex-shrink-0 transition">
+            <button id="notiBtn" type="button" onclick="toggleNotiPanel()" title="Notifications" class="relative w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center flex-shrink-0 transition">
                 <i class="fa-solid fa-bell text-xs"></i>
                 <span id="notiBadge" class="hidden absolute -top-1 -right-1 bg-brand-red text-white text-[10px] font-bold min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center">0</span>
             </button>
         </div>
     </header>
 
+    <!-- Active Customer Strip (shown when logged in) -->
+    <div id="activeUserBar" class="hidden bg-white border-b border-slate-200/70 px-3.5 py-2">
+        <div class="max-w-4xl mx-auto flex items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0"></span>
+                <span id="activeUserInfo" class="font-bold text-slate-800 truncate"></span>
+            </div>
+            <div class="flex items-center gap-2 flex-shrink-0">
+                <button id="switchAccountBtn" type="button" onclick="openAuthModal()" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-[11px] transition">
+                    အကောင့်ပြောင်း
+                </button>
+                <button id="logoutBtn" type="button" onclick="logoutCustomer()" class="px-2.5 py-1 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-[11px] transition">
+                    <i class="fa-solid fa-right-from-bracket mr-1"></i><span id="logoutBtnLabel">Logout</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Notification Dropdown / Drawer Panel -->
     <div id="notiPanel" class="hidden fixed top-16 right-3 left-3 sm:left-auto sm:w-80 bg-white rounded-2xl shadow-xl border border-slate-200 z-50 overflow-hidden">
         <div class="px-4 py-3 bg-slate-50 border-b border-slate-200/80 flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-900"><i class="fa-solid fa-bell text-brand-orange mr-1.5"></i> အသိပေးချက်များ</span>
+            <span id="notiTitleText" class="text-xs font-bold text-slate-900"><i class="fa-solid fa-bell text-brand-orange mr-1.5"></i> အသိပေးချက်များ</span>
             <div class="flex items-center gap-2.5 text-[11px]">
-                <button onclick="requestPhoneNotiPermission()" class="text-blue-600 font-semibold hover:underline">ဖုန်း Noti ဖွင့်</button>
-                <button onclick="clearNotis()" class="text-rose-600 font-semibold hover:underline">ရှင်းမည်</button>
+                <button id="phoneNotiBtn" type="button" onclick="requestPhoneNotiPermission()" class="text-blue-600 font-semibold hover:underline">ဖုန်း Noti ဖွင့်</button>
+                <button id="clearNotiBtn" type="button" onclick="clearNotis()" class="text-rose-600 font-semibold hover:underline">ရှင်းမည်</button>
             </div>
         </div>
         <div id="notiListContainer" class="max-h-64 overflow-y-auto divide-y divide-slate-100 text-xs"></div>
@@ -91,13 +124,13 @@
         <!-- Clean Promo Banner Card -->
         <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-brand-red text-white rounded-3xl p-4 flex items-center justify-between gap-3 shadow-sm">
             <div class="min-w-0 space-y-1">
-                <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-white/15 px-2.5 py-0.5 rounded-full">Japan Collection</span>
+                <span id="heroBadgeText" class="inline-block text-[10px] font-bold uppercase tracking-wider bg-white/15 px-2.5 py-0.5 rounded-full">Japan Collection</span>
                 <p class="text-sm sm:text-base font-extrabold tracking-tight truncate">ArigatoJapanCollection</p>
-                <p class="text-[11px] text-slate-200">KPay ငွေလွှဲ • Reply ~ ၁၅-၃၀ မိနစ် • ဖုန်း: 09-690331581</p>
+                <p id="heroSubText" class="text-[11px] text-slate-200">KPay ငွေလွှဲ • Reply ~ ၁၅-၃၀ မိနစ် • ဖုန်း: 09-690331581</p>
             </div>
             <div class="bg-white text-slate-900 rounded-2xl px-3 py-2 text-right flex-shrink-0 shadow-xs">
                 <p class="text-[10px] font-semibold text-slate-500">Yangon</p>
-                <p class="text-xs font-extrabold text-brand-red">Delivery</p>
+                <p id="heroDeliveryText" class="text-xs font-extrabold text-brand-red">Delivery</p>
             </div>
         </div>
 
@@ -112,7 +145,7 @@
 
         <div id="emptyState" class="hidden text-center py-12 bg-white rounded-3xl border border-slate-200/70 text-slate-400 text-xs">
             <i class="fa-solid fa-box-open text-2xl mb-2 block text-slate-300"></i>
-            ဤအမျိုးအစားတွင် ပစ္စည်းမရှိသေးပါ။
+            <span id="emptyCategoryText">ဤအမျိုးအစားတွင် ပစ္စည်းမရှိသေးပါ။</span>
         </div>
     </div>
 
@@ -121,15 +154,15 @@
         <!-- Cart Items -->
         <div class="bg-white rounded-3xl p-4 border border-slate-200/70 shadow-2xs space-y-3">
             <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
-                <h2 class="text-base font-extrabold text-slate-900"><i class="fa-solid fa-cart-shopping text-brand-orange mr-1.5"></i> မှာယူမည့် ခြင်းတောင်း</h2>
-                <button onclick="clearCart()" class="text-xs text-rose-600 hover:text-rose-700 font-semibold">အကုန်ရှင်းမည်</button>
+                <h2 id="cartTitleText" class="text-base font-extrabold text-slate-900"><i class="fa-solid fa-cart-shopping text-brand-orange mr-1.5"></i> မှာယူမည့် ခြင်းတောင်း</h2>
+                <button id="clearCartBtn" type="button" onclick="clearCart()" class="text-xs text-rose-600 hover:text-rose-700 font-semibold">အကုန်ရှင်းမည်</button>
             </div>
 
             <div id="cartItemsContainer" class="space-y-2 text-xs sm:text-sm"></div>
             <div id="cartEmptyMsg" class="text-center py-6 text-slate-400 text-xs">ခြင်းတောင်းထဲတွင် ပစ္စည်းမရှိသေးပါ။</div>
 
             <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between">
-                <span class="text-xs font-semibold text-slate-600">စုစုပေါင်း ကျသင့်ငွေ</span>
+                <span id="cartTotalLabel" class="text-xs font-semibold text-slate-600">စုစုပေါင်း ကျသင့်ငွေ</span>
                 <span id="cartTotalText" class="text-base font-extrabold text-brand-red">0 MMK</span>
             </div>
         </div>
@@ -137,15 +170,15 @@
         <!-- KPay Payment Info & Waiting Time -->
         <div class="bg-white rounded-3xl p-4 border border-slate-200/70 shadow-2xs space-y-2.5 text-xs">
             <div class="flex items-center justify-between gap-2">
-                <span class="font-extrabold text-brand-kpay text-sm"><i class="fa-solid fa-wallet mr-1"></i> KBZPay (KPay) ငွေလွှဲရန်</span>
-                <span class="bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full font-semibold whitespace-nowrap">Reply ~ 15–30 မိနစ်</span>
+                <span id="kpayBoxTitle" class="font-extrabold text-brand-kpay text-sm"><i class="fa-solid fa-wallet mr-1"></i> KBZPay (KPay) ငွေလွှဲရန်</span>
+                <span id="kpayReplyBadge" class="bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full font-semibold whitespace-nowrap">Reply ~ 15–30 မိနစ်</span>
             </div>
             <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200/60 space-y-1">
-                <p class="text-slate-600">KPay ဖုန်းနံပါတ်: <strong id="kpayPhoneText" class="text-slate-900 select-all">09-690331581</strong></p>
-                <p class="text-slate-600">အကောင့်အမည်: <strong id="kpayNameText" class="text-slate-900">Arigato Japan Collection</strong></p>
-                <p class="text-[11px] text-slate-500">ငွေလွှဲပြီးပါက လွှဲပြေစာ (Screenshot) နှင့် အမှာစာကို Admin ထံ ပို့ပေးပါ။</p>
+                <p class="text-slate-600"><span id="kpayPhoneLabel">KPay ဖုန်းနံပါတ်</span>: <strong id="kpayPhoneText" class="text-slate-900 select-all">09-690331581</strong></p>
+                <p class="text-slate-600"><span id="kpayNameLabel">အကောင့်အမည်</span>: <strong id="kpayNameText" class="text-slate-900">Arigato Japan Collection</strong></p>
+                <p id="kpayNoteText" class="text-[11px] text-slate-500">ငွေလွှဲပြီးပါက လွှဲပြေစာ (Screenshot) နှင့် အမှာစာကို Admin ထံ ပို့ပေးပါ။</p>
             </div>
-            <button type="button" onclick="copyKpayInfo()" class="w-full py-2.5 bg-brand-kpay hover:bg-blue-700 text-white font-bold rounded-2xl transition">
+            <button id="copyKpayBtn" type="button" onclick="copyKpayInfo()" class="w-full py-2.5 bg-brand-kpay hover:bg-blue-700 text-white font-bold rounded-2xl transition">
                 <i class="fa-regular fa-copy mr-1"></i> KPay နံပါတ် Copy ကူးမည်
             </button>
         </div>
@@ -153,55 +186,55 @@
         <!-- Facebook & Viber Slip Send Box -->
         <div class="bg-white rounded-3xl p-4 border border-slate-200/70 shadow-2xs space-y-2.5 text-xs">
             <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-                <span class="font-extrabold text-slate-900"><i class="fa-regular fa-comments text-brand-orange mr-1"></i> Facebook / Viber မှတစ်ဆင့် Slip ပို့ရန်</span>
-                <span class="text-[11px] text-slate-500">Reply ~ 15–30 မိနစ်</span>
+                <span id="slipBoxTitle" class="font-extrabold text-slate-900"><i class="fa-regular fa-comments text-brand-orange mr-1"></i> Facebook / Viber မှတစ်ဆင့် Slip ပို့ရန်</span>
+                <span id="slipBoxReplyBadge" class="text-[11px] text-slate-500">Reply ~ 15–30 မိနစ်</span>
             </div>
-            <p class="text-slate-600 leading-relaxed">
+            <p id="slipBoxDesc" class="text-slate-600 leading-relaxed">
                 ငွေလွှဲပြီးပါက <strong>Order Slip</strong> စာသားကို Copy ကူး၍ <strong>KPay Slip Screenshot</strong> နှင့်အတူ Facebook သို့မဟုတ် Viber မှတစ်ဆင့် Admin ထံ ပို့ပေးပါ။
             </p>
             <div class="grid grid-cols-2 gap-2">
                 <a href="https://www.facebook.com/share/1A9cGmDVPX/" target="_blank" rel="noopener noreferrer"
                    class="py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-2xl transition text-center flex items-center justify-center">
-                    <i class="fa-brands fa-facebook-messenger mr-1"></i> Facebook
+                    <i class="fa-brands fa-facebook-messenger mr-1"></i> <span id="fbBtnLabel">Facebook</span>
                 </a>
                 <a href="viber://chat?number=959690331581"
                    class="py-2.5 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-2xl transition text-center flex items-center justify-center">
-                    <i class="fa-brands fa-viber mr-1"></i> Viber Chat
+                    <i class="fa-brands fa-viber mr-1"></i> <span id="viberBtnLabel">Viber Chat</span>
                 </a>
             </div>
         </div>
 
         <!-- Customer Order Form -->
         <form id="orderForm" onsubmit="submitOrder(event)" class="bg-white rounded-3xl p-4 border border-slate-200/70 shadow-2xs space-y-3 text-xs sm:text-sm">
-            <h3 class="font-extrabold text-slate-900 border-b border-slate-100 pb-2">မှာယူသူ အချက်အလက် (Admin ဆီ အမှာတင်ရန်)</h3>
+            <h3 id="orderFormTitle" class="font-extrabold text-slate-900 border-b border-slate-100 pb-2">မှာယူသူ အချက်အလက် (Admin ဆီ အမှာတင်ရန်)</h3>
 
             <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">ဝယ်သူအမည် *</label>
+                <label id="custNameLabel" class="block text-xs font-semibold text-slate-700 mb-1">ဝယ်သူအမည် *</label>
                 <input id="custName" type="text" required placeholder="ဥပမာ - မောင်မောင်"
                        class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-2xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-orange">
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">ဖုန်းနံပါတ် *</label>
+                <label id="custPhoneLabel" class="block text-xs font-semibold text-slate-700 mb-1">ဖုန်းနံပါတ် *</label>
                 <input id="custPhone" type="tel" required placeholder="ဥပမာ - 09xxxxxxxxx"
                        class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-2xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-orange">
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">ပို့ဆောင်ရမည့် လိပ်စာ (ရန်ကုန်) *</label>
+                <label id="custAddressLabel" class="block text-xs font-semibold text-slate-700 mb-1">ပို့ဆောင်ရမည့် လိပ်စာ (ရန်ကုန်) *</label>
                 <textarea id="custAddress" rows="2" required placeholder="မြို့နယ်၊ လမ်း၊ အိမ်အမှတ် ထည့်ပါ"
                           class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-2xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-orange"></textarea>
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">ငွေပေးချေမှု အခြေအနေ</label>
+                <label id="paymentStatusLabel" class="block text-xs font-semibold text-slate-700 mb-1">ငွေပေးချေမှု အခြေအနေ</label>
                 <select id="paymentStatus" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-2xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-orange">
-                    <option value="KPay ငွေလွှဲပြီး (Slip ပို့မည်)">KPay ငွေလွှဲပြီး (Slip ပို့မည်)</option>
-                    <option value="KPay ငွေလွှဲမည် (အတည်ပြုပြီးမှ လွှဲမည်)">KPay ငွေလွှဲမည် (အတည်ပြုပြီးမှ လွှဲမည်)</option>
+                    <option id="optPaidSlip" value="KPay ငွေလွှဲပြီး (Slip ပို့မည်)">KPay ငွေလွှဲပြီး (Slip ပို့မည်)</option>
+                    <option id="optPayAfterConfirm" value="KPay ငွေလွှဲမည် (အတည်ပြုပြီးမှ လွှဲမည်)">KPay ငွေလွှဲမည် (အတည်ပြုပြီးမှ လွှဲမည်)</option>
                 </select>
             </div>
 
-            <button type="submit" class="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-2xl transition">
+            <button id="submitOrderBtn" type="submit" class="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-2xl transition">
                 <i class="fa-solid fa-paper-plane mr-1"></i> အမှာစာ ဖန်တီးမည် (Submit Order)
             </button>
         </form>
@@ -211,11 +244,63 @@
     <div id="ordersView" class="hidden max-w-3xl mx-auto p-3.5 sm:p-4 space-y-3">
         <div class="bg-white rounded-3xl p-4 border border-slate-200/70 shadow-2xs">
             <div class="flex items-center justify-between border-b border-slate-100 pb-2.5 mb-3">
-                <h2 class="text-base font-extrabold text-slate-900"><i class="fa-solid fa-receipt text-brand-orange mr-1.5"></i> မှာယူထားသော စာရင်းများ</h2>
-                <span class="text-[11px] text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">Reply ~ 15-30 မိနစ်</span>
+                <h2 id="ordersTitleText" class="text-base font-extrabold text-slate-900"><i class="fa-solid fa-receipt text-brand-orange mr-1.5"></i> မှာယူထားသော စာရင်းများ</h2>
+                <span id="ordersReplyBadge" class="text-[11px] text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">Reply ~ 15-30 မိနစ်</span>
             </div>
             <div id="ordersHistoryContainer" class="space-y-3 text-xs"></div>
             <div id="ordersEmptyMsg" class="text-center py-8 text-slate-400 text-xs">မှာယူထားသော အမှာစာ မရှိသေးပါ။</div>
+        </div>
+    </div>
+
+    <!-- Customer Login / Register Modal -->
+    <div id="authModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-3.5">
+        <div class="bg-white rounded-3xl max-w-md w-full p-4 space-y-3.5 shadow-2xl border border-slate-200">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                <h3 id="authModalTitle" class="text-sm font-extrabold text-slate-900"><i class="fa-regular fa-user text-brand-orange mr-1.5"></i> ဝယ်သူအကောင့် Login / Register</h3>
+                <button type="button" onclick="closeAuthModal()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <!-- Mode Tabs -->
+            <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-2xl text-xs font-bold">
+                <button id="tabLoginMode" type="button" onclick="switchAuthMode('login')" class="py-2 rounded-xl bg-white text-slate-900 shadow-2xs transition">Login</button>
+                <button id="tabRegisterMode" type="button" onclick="switchAuthMode('register')" class="py-2 rounded-xl text-slate-600 transition">Register</button>
+            </div>
+
+            <!-- Saved Accounts Quick Switch List -->
+            <div id="savedAccountsSection" class="hidden space-y-1.5">
+                <p id="savedAccountsLabel" class="text-[11px] font-bold text-slate-500">သိမ်းထားသော အကောင့်များ</p>
+                <div id="savedAccountsList" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto"></div>
+            </div>
+
+            <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-2.5 text-xs">
+                <div id="authNameWrap" class="hidden">
+                    <label id="authNameLabel" class="block font-semibold text-slate-700 mb-1">ဝယ်သူအမည် *</label>
+                    <input id="authNameInput" type="text" placeholder="ဥပမာ - မောင်မောင်"
+                           class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-2xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-orange">
+                </div>
+
+                <div>
+                    <label id="authPhoneLabel" class="block font-semibold text-slate-700 mb-1">ဖုန်းနံပါတ် *</label>
+                    <input id="authPhoneInput" type="tel" required placeholder="ဥပမာ - 09xxxxxxxxx"
+                           class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-2xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-orange">
+                </div>
+
+                <div>
+                    <label id="authPinLabel" class="block font-semibold text-slate-700 mb-1">Password / PIN *</label>
+                    <input id="authPinInput" type="password" required placeholder="••••"
+                           class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-2xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-orange">
+                </div>
+
+                <div id="authAddressWrap" class="hidden">
+                    <label id="authAddressLabel" class="block font-semibold text-slate-700 mb-1">ပို့ဆောင်ရမည့် လိပ်စာ</label>
+                    <input id="authAddressInput" type="text" placeholder="မြို့နယ်၊ လမ်း၊ အိမ်အမှတ်"
+                           class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-2xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-orange">
+                </div>
+
+                <button id="authSubmitBtn" type="submit" class="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-2xl transition">
+                    Login
+                </button>
+            </form>
         </div>
     </div>
 
@@ -223,15 +308,15 @@
     <div id="orderSlipModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-3.5">
         <div class="bg-white rounded-3xl max-w-md w-full p-4 space-y-3 shadow-2xl border border-slate-200">
             <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-                <h3 class="text-sm font-extrabold text-slate-900"><i class="fa-solid fa-file-invoice text-brand-red mr-1"></i> အမှာစာ အကျဉ်းချုပ် (Order Slip)</h3>
-                <button onclick="closeOrderSlip()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
+                <h3 id="slipModalTitle" class="text-sm font-extrabold text-slate-900"><i class="fa-solid fa-file-invoice text-brand-red mr-1"></i> အမှာစာ အကျဉ်းချုပ် (Order Slip)</h3>
+                <button type="button" onclick="closeOrderSlip()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <pre id="orderSlipText" class="bg-slate-50 p-3 rounded-2xl border border-slate-200/80 text-[11px] whitespace-pre-wrap font-sans text-slate-800 leading-relaxed"></pre>
             <div class="grid grid-cols-2 gap-2 text-xs">
-                <button onclick="copyOrderSlip()" class="py-2 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-2xl transition">
+                <button id="copySlipBtn" type="button" onclick="copyOrderSlip()" class="py-2 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-2xl transition">
                     <i class="fa-regular fa-copy mr-1"></i> စာသား Copy
                 </button>
-                <button onclick="closeOrderSlip()" class="py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold rounded-2xl transition">
+                <button id="closeSlipBtn" type="button" onclick="closeOrderSlip()" class="py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold rounded-2xl transition">
                     ပိတ်မည်
                 </button>
             </div>
@@ -241,18 +326,18 @@
     <!-- Bottom Navigation Bar -->
     <nav class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-slate-200/70 z-40">
         <div class="max-w-3xl mx-auto grid grid-cols-3 text-center text-[11px] font-bold py-1.5">
-            <button id="navShopBtn" onclick="switchTab('shop')" class="py-1.5 mx-2 rounded-2xl bg-slate-900 text-white flex flex-col items-center gap-0.5 transition">
+            <button id="navShopBtn" type="button" onclick="switchTab('shop')" class="py-1.5 mx-2 rounded-2xl bg-slate-900 text-white flex flex-col items-center gap-0.5 transition">
                 <i class="fa-solid fa-store text-sm"></i>
-                <span>ဆိုင်</span>
+                <span id="navShopLabel">ဆိုင်</span>
             </button>
-            <button id="navCartBtn" onclick="switchTab('cart')" class="py-1.5 mx-2 rounded-2xl text-slate-500 hover:text-slate-800 flex flex-col items-center gap-0.5 relative transition">
+            <button id="navCartBtn" type="button" onclick="switchTab('cart')" class="py-1.5 mx-2 rounded-2xl text-slate-500 hover:text-slate-800 flex flex-col items-center gap-0.5 relative transition">
                 <i class="fa-solid fa-cart-shopping text-sm"></i>
-                <span>ခြင်းတောင်း</span>
+                <span id="navCartLabel">ခြင်းတောင်း</span>
                 <span id="cartBadge" class="hidden absolute top-1 right-5 sm:right-14 bg-brand-orange text-white text-[10px] font-bold min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center">0</span>
             </button>
-            <button id="navOrdersBtn" onclick="switchTab('orders')" class="py-1.5 mx-2 rounded-2xl text-slate-500 hover:text-slate-800 flex flex-col items-center gap-0.5 transition">
+            <button id="navOrdersBtn" type="button" onclick="switchTab('orders')" class="py-1.5 mx-2 rounded-2xl text-slate-500 hover:text-slate-800 flex flex-col items-center gap-0.5 transition">
                 <i class="fa-solid fa-receipt text-sm"></i>
-                <span>အမှာစာများ</span>
+                <span id="navOrdersLabel">အမှာစာများ</span>
             </button>
         </div>
     </nav>
@@ -262,16 +347,454 @@
         const SHEET_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Sheet1`;
         const APPS_SCRIPT_URL = '';
 
+        const I18N = {
+            my: {
+                langBtnText: 'EN',
+                searchPlaceholder: 'ArigatoJapanCollection တွင် ရှာရန်...',
+                allCategories: 'ပစ္စည်းအားလုံး',
+                heroBadge: 'Japan Collection',
+                heroSub: 'KPay ငွေလွှဲ • Reply ~ ၁၅-၃၀ မိနစ် • ဖုန်း: 09-690331581',
+                heroDelivery: 'Delivery',
+                emptyCategory: 'ဤအမျိုးအစားတွင် ပစ္စည်းမရှိသေးပါ။',
+                stockLeft: 'ကျန်',
+                addBtn: '+ ထည့်',
+                outOfStockBtn: 'ကုန်သွားပြီ',
+                noPhoto: 'No Photo',
+                cartTitle: 'မှာယူမည့် ခြင်းတောင်း',
+                clearCart: 'အကုန်ရှင်းမည်',
+                cartEmpty: 'ခြင်းတောင်းထဲတွင် ပစ္စည်းမရှိသေးပါ။',
+                cartTotal: 'စုစုပေါင်း ကျသင့်ငွေ',
+                kpayTitle: 'KBZPay (KPay) ငွေလွှဲရန်',
+                replyBadge: 'Reply ~ 15–30 မိနစ်',
+                kpayPhoneLabel: 'KPay ဖုန်းနံပါတ်',
+                kpayNameLabel: 'အကောင့်အမည်',
+                kpayNote: 'ငွေလွှဲပြီးပါက လွှဲပြေစာ (Screenshot) နှင့် အမှာစာကို Admin ထံ ပို့ပေးပါ။',
+                copyKpayBtn: 'KPay နံပါတ် Copy ကူးမည်',
+                kpayCopiedAlert: 'KPay နံပါတ် 09-690331581 ကို Copy ကူးပြီးပါပြီ။',
+                slipBoxTitle: 'Facebook / Viber မှတစ်ဆင့် Slip ပို့ရန်',
+                slipBoxDesc: 'ငွေလွှဲပြီးပါက <strong>Order Slip</strong> စာသားကို Copy ကူး၍ <strong>KPay Slip Screenshot</strong> နှင့်အတူ Facebook သို့မဟုတ် Viber မှတစ်ဆင့် Admin ထံ ပို့ပေးပါ။',
+                fbBtn: 'Facebook',
+                viberBtn: 'Viber Chat',
+                orderFormTitle: 'မှာယူသူ အချက်အလက် (Admin ဆီ အမှာတင်ရန်)',
+                custNameLabel: 'ဝယ်သူအမည် *',
+                custNamePlaceholder: 'ဥပမာ - မောင်မောင်',
+                custPhoneLabel: 'ဖုန်းနံပါတ် *',
+                custPhonePlaceholder: 'ဥပမာ - 09xxxxxxxxx',
+                custAddressLabel: 'ပို့ဆောင်ရမည့် လိပ်စာ (ရန်ကုန်) *',
+                custAddressPlaceholder: 'မြို့နယ်၊ လမ်း၊ အိမ်အမှတ် ထည့်ပါ',
+                paymentStatusLabel: 'ငွေပေးချေမှု အခြေအနေ',
+                optPaidSlip: 'KPay ငွေလွှဲပြီး (Slip ပို့မည်)',
+                optPayAfterConfirm: 'KPay ငွေလွှဲမည် (အတည်ပြုပြီးမှ လွှဲမည်)',
+                submitOrderBtn: 'အမှာစာ ဖန်တီးမည် (Submit Order)',
+                ordersTitle: 'မှာယူထားသော စာရင်းများ',
+                ordersEmpty: 'မှာယူထားသော အမှာစာ မရှိသေးပါ။',
+                slipModalTitle: 'အမှာစာ အကျဉ်းချုပ် (Order Slip)',
+                copySlipBtn: 'စာသား Copy',
+                closeSlipBtn: 'ပိတ်မည်',
+                slipCopiedAlert: 'အမှာစာ စာသားကို Copy ကူးပြီးပါပြီ။',
+                navShop: 'ဆိုင်',
+                navCart: 'ခြင်းတောင်း',
+                navOrders: 'အမှာစာများ',
+                notiTitle: 'အသိပေးချက်များ',
+                phoneNotiBtn: 'ဖုန်း Noti ဖွင့်',
+                clearNotiBtn: 'ရှင်းမည်',
+                notiEmpty: 'Notification အသစ်မရှိသေးပါ။',
+                emptyCartAlert: 'ခြင်းတောင်းထဲတွင် ပစ္စည်းအရင် ထည့်ပါ။',
+                exceedStockAlert: 'လက်ကျန် ပမာဏထက် ကျော်လွန်နေပါသည်။',
+                syncErrorAlert: 'Google Sheet မှ စာရင်းဆွဲရာတွင် အခက်အခဲ ရှိနေပါသည်။',
+                syncedNoti: (count) => `စာရင်း Update ဖြစ်ပါပြီ (${count} items)`,
+                addedNoti: (name) => `"${name}" ကို ခြင်းတောင်းထဲ ထည့်ပြီးပါပြီ။`,
+                orderCreatedNoti: (code) => `အမှာစာ ${code} ဖန်တီးပြီးပါပြီ။`,
+                loginBtn: 'Login',
+                logoutBtn: 'Logout',
+                guestLabel: 'ဧည့်သည် (Guest)',
+                loggedInAs: (name, phone) => `${name} (${phone})`,
+                authModalTitle: 'ဝယ်သူအကောင့် Login / Register',
+                loginTab: 'Login',
+                registerTab: 'Register',
+                savedAccountsLabel: 'ဒီဖုန်းထဲ သိမ်းထားသော အကောင့်များ',
+                authNameLabel: 'ဝယ်သူအမည် *',
+                authPhoneLabel: 'ဖုန်းနံပါတ် *',
+                authPinLabel: 'Password / PIN *',
+                authAddressLabel: 'ပို့ဆောင်ရမည့် လိပ်စာ',
+                loginSubmit: 'Login ဝင်မည်',
+                registerSubmit: 'အကောင့်ဖွင့်ပြီး ဝင်မည်',
+                phoneExistsAlert: 'ဤဖုန်းနံပါတ်ဖြင့် အကောင့်ရှိပြီးသား ဖြစ်ပါသည်။ Login ဘက်မှ ဝင်ပါ။',
+                invalidLoginAlert: 'ဖုန်းနံပါတ် သို့မဟုတ် Password/PIN မှားယွင်းနေပါသည်။',
+                loggedOutNoti: 'အကောင့်မှ ထွက်ပြီးပါပြီ။'
+            },
+            en: {
+                langBtnText: 'MY',
+                searchPlaceholder: 'Search ArigatoJapanCollection...',
+                allCategories: 'All Items',
+                heroBadge: 'Japan Collection',
+                heroSub: 'KPay Transfer • Reply ~ 15–30 mins • Tel: 09-690331581',
+                heroDelivery: 'Delivery',
+                emptyCategory: 'No products found in this category.',
+                stockLeft: 'Stock',
+                addBtn: '+ Add',
+                outOfStockBtn: 'Sold Out',
+                noPhoto: 'No Photo',
+                cartTitle: 'Shopping Cart',
+                clearCart: 'Clear All',
+                cartEmpty: 'Your cart is empty.',
+                cartTotal: 'Total Amount',
+                kpayTitle: 'KBZPay (KPay) Payment',
+                replyBadge: 'Reply ~ 15–30 mins',
+                kpayPhoneLabel: 'KPay Number',
+                kpayNameLabel: 'Account Name',
+                kpayNote: 'After transferring, send the payment screenshot slip together with your order details to Admin.',
+                copyKpayBtn: 'Copy KPay Number',
+                kpayCopiedAlert: 'KPay number 09-690331581 copied.',
+                slipBoxTitle: 'Send Payment Slip via Facebook / Viber',
+                slipBoxDesc: 'After payment, copy the <strong>Order Slip</strong> text and send it with your <strong>KPay Slip Screenshot</strong> to Admin on Facebook or Viber.',
+                fbBtn: 'Facebook',
+                viberBtn: 'Viber Chat',
+                orderFormTitle: 'Customer Details (Submit Order to Admin)',
+                custNameLabel: 'Customer Name *',
+                custNamePlaceholder: 'e.g. Mg Mg',
+                custPhoneLabel: 'Phone Number *',
+                custPhonePlaceholder: 'e.g. 09xxxxxxxxx',
+                custAddressLabel: 'Delivery Address (Yangon) *',
+                custAddressPlaceholder: 'Township, street, house number',
+                paymentStatusLabel: 'Payment Status',
+                optPaidSlip: 'Paid via KPay (Will send slip)',
+                optPayAfterConfirm: 'Will pay via KPay (After confirmation)',
+                submitOrderBtn: 'Create Order (Submit Order)',
+                ordersTitle: 'Order History',
+                ordersEmpty: 'No orders placed yet.',
+                slipModalTitle: 'Order Summary (Order Slip)',
+                copySlipBtn: 'Copy Text',
+                closeSlipBtn: 'Close',
+                slipCopiedAlert: 'Order slip text copied.',
+                navShop: 'Shop',
+                navCart: 'Cart',
+                navOrders: 'Orders',
+                notiTitle: 'Notifications',
+                phoneNotiBtn: 'Enable Alert',
+                clearNotiBtn: 'Clear',
+                notiEmpty: 'No new notifications.',
+                emptyCartAlert: 'Please add items to your cart first.',
+                exceedStockAlert: 'Quantity exceeds available stock.',
+                syncErrorAlert: 'Failed to load items from Google Sheet.',
+                syncedNoti: (count) => `Inventory updated (${count} items)`,
+                addedNoti: (name) => `Added "${name}" to cart.`,
+                orderCreatedNoti: (code) => `Order ${code} created.`,
+                loginBtn: 'Login',
+                logoutBtn: 'Logout',
+                guestLabel: 'Guest',
+                loggedInAs: (name, phone) => `${name} (${phone})`,
+                authModalTitle: 'Customer Login / Register',
+                loginTab: 'Login',
+                registerTab: 'Register',
+                savedAccountsLabel: 'Saved Accounts on Device',
+                authNameLabel: 'Customer Name *',
+                authPhoneLabel: 'Phone Number *',
+                authPinLabel: 'Password / PIN *',
+                authAddressLabel: 'Delivery Address',
+                loginSubmit: 'Login',
+                registerSubmit: 'Register & Login',
+                phoneExistsAlert: 'An account with this phone number already exists. Please use Login.',
+                invalidLoginAlert: 'Invalid phone number or password/PIN.',
+                loggedOutNoti: 'Logged out.'
+            }
+        };
+
+        let currentLang = localStorage.getItem('ajc_lang_v1') || 'my';
+        if (!I18N[currentLang]) currentLang = 'my';
+
+        function t(key) {
+            return I18N[currentLang][key] ?? I18N.my[key];
+        }
+
+        function normalizePhone(raw) {
+            return String(raw || '').replace(/[^0-9]/g, '');
+        }
+
+        // Multi-Customer Accounts & Session
+        let accounts = JSON.parse(localStorage.getItem('ajc_accounts_v1') || '[]');
+        let currentUserPhone = normalizePhone(localStorage.getItem('ajc_current_user_v1') || '');
+        let authMode = 'login';
+
+        function getCurrentUser() {
+            if (!currentUserPhone) return null;
+            return accounts.find(a => normalizePhone(a.phone) === currentUserPhone) || null;
+        }
+
+        function userScopeKey(baseKey) {
+            const u = getCurrentUser();
+            return u ? `${baseKey}_u_${normalizePhone(u.phone)}` : `${baseKey}_guest`;
+        }
+
         let products = [];
         let activeCategory = 'ALL';
-        let cart = JSON.parse(localStorage.getItem('ajc_cart_v1') || '[]');
-        let orders = JSON.parse(localStorage.getItem('ajc_orders_v1') || '[]');
+        let cart = [];
+        let orders = [];
         let notis = JSON.parse(localStorage.getItem('ajc_notis_v1') || '[]');
 
+        function loadUserScopedData() {
+            cart = JSON.parse(localStorage.getItem(userScopeKey('ajc_cart_v1')) || '[]');
+            orders = JSON.parse(localStorage.getItem(userScopeKey('ajc_orders_v1')) || '[]');
+        }
+
         function saveState() {
-            localStorage.setItem('ajc_cart_v1', JSON.stringify(cart));
-            localStorage.setItem('ajc_orders_v1', JSON.stringify(orders));
+            localStorage.setItem('ajc_lang_v1', currentLang);
+            localStorage.setItem('ajc_accounts_v1', JSON.stringify(accounts));
+            localStorage.setItem('ajc_current_user_v1', currentUserPhone || '');
+            localStorage.setItem(userScopeKey('ajc_cart_v1'), JSON.stringify(cart));
+            localStorage.setItem(userScopeKey('ajc_orders_v1'), JSON.stringify(orders));
             localStorage.setItem('ajc_notis_v1', JSON.stringify(notis));
+        }
+
+        function syncOrderFormWithUser() {
+            const u = getCurrentUser();
+            const nameEl = document.getElementById('custName');
+            const phoneEl = document.getElementById('custPhone');
+            const addrEl = document.getElementById('custAddress');
+            if (u) {
+                if (!nameEl.value) nameEl.value = u.name || '';
+                if (!phoneEl.value) phoneEl.value = u.phone || '';
+                if (!addrEl.value) addrEl.value = u.address || '';
+            }
+        }
+
+        function renderAccountUI() {
+            const u = getCurrentUser();
+            const btnText = document.getElementById('accountBtnText');
+            const bar = document.getElementById('activeUserBar');
+            const info = document.getElementById('activeUserInfo');
+            const logoutLabel = document.getElementById('logoutBtnLabel');
+
+            logoutLabel.textContent = t('logoutBtn');
+
+            if (u) {
+                btnText.textContent = u.name;
+                bar.classList.remove('hidden');
+                info.textContent = t('loggedInAs')(u.name, u.phone);
+            } else {
+                btnText.textContent = t('loginBtn');
+                bar.classList.add('hidden');
+                info.textContent = t('guestLabel');
+            }
+
+            renderSavedAccountsList();
+        }
+
+        function renderSavedAccountsList() {
+            const section = document.getElementById('savedAccountsSection');
+            const list = document.getElementById('savedAccountsList');
+            document.getElementById('savedAccountsLabel').textContent = t('savedAccountsLabel');
+
+            if (!accounts.length) {
+                section.classList.add('hidden');
+                list.innerHTML = '';
+                return;
+            }
+
+            section.classList.remove('hidden');
+            list.innerHTML = accounts.map(a => {
+                const isCurr = normalizePhone(a.phone) === currentUserPhone;
+                return `
+                    <button type="button" onclick="quickFillAccount('${normalizePhone(a.phone)}')"
+                            class="px-2.5 py-1 rounded-full text-[11px] font-bold border transition ${isCurr ? 'bg-slate-900 text-white border-slate-900' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
+                        ${a.name} (${a.phone})
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function quickFillAccount(phoneDigits) {
+            const acc = accounts.find(a => normalizePhone(a.phone) === phoneDigits);
+            if (!acc) return;
+            switchAuthMode('login');
+            document.getElementById('authPhoneInput').value = acc.phone;
+            document.getElementById('authPinInput').value = '';
+            document.getElementById('authPinInput').focus();
+        }
+
+        function switchAuthMode(mode) {
+            authMode = mode;
+            const loginTab = document.getElementById('tabLoginMode');
+            const regTab = document.getElementById('tabRegisterMode');
+            const nameWrap = document.getElementById('authNameWrap');
+            const addrWrap = document.getElementById('authAddressWrap');
+            const nameInput = document.getElementById('authNameInput');
+            const submitBtn = document.getElementById('authSubmitBtn');
+
+            loginTab.textContent = t('loginTab');
+            regTab.textContent = t('registerTab');
+
+            if (mode === 'register') {
+                regTab.className = 'py-2 rounded-xl bg-white text-slate-900 shadow-2xs transition';
+                loginTab.className = 'py-2 rounded-xl text-slate-600 transition';
+                nameWrap.classList.remove('hidden');
+                addrWrap.classList.remove('hidden');
+                nameInput.required = true;
+                submitBtn.textContent = t('registerSubmit');
+            } else {
+                loginTab.className = 'py-2 rounded-xl bg-white text-slate-900 shadow-2xs transition';
+                regTab.className = 'py-2 rounded-xl text-slate-600 transition';
+                nameWrap.classList.add('hidden');
+                addrWrap.classList.add('hidden');
+                nameInput.required = false;
+                submitBtn.textContent = t('loginSubmit');
+            }
+        }
+
+        function openAuthModal() {
+            document.getElementById('authModalTitle').innerHTML = `<i class="fa-regular fa-user text-brand-orange mr-1.5"></i> ${t('authModalTitle')}`;
+            document.getElementById('authNameLabel').textContent = t('authNameLabel');
+            document.getElementById('authNameInput').placeholder = t('custNamePlaceholder');
+            document.getElementById('authPhoneLabel').textContent = t('authPhoneLabel');
+            document.getElementById('authPhoneInput').placeholder = t('custPhonePlaceholder');
+            document.getElementById('authPinLabel').textContent = t('authPinLabel');
+            document.getElementById('authAddressLabel').textContent = t('authAddressLabel');
+            document.getElementById('authAddressInput').placeholder = t('custAddressPlaceholder');
+
+            switchAuthMode(authMode);
+            renderSavedAccountsList();
+            document.getElementById('authModal').classList.remove('hidden');
+        }
+
+        function closeAuthModal() {
+            document.getElementById('authModal').classList.add('hidden');
+        }
+
+        function handleAuthSubmit(e) {
+            e.preventDefault();
+            const phoneRaw = document.getElementById('authPhoneInput').value.trim();
+            const phoneDigits = normalizePhone(phoneRaw);
+            const pin = document.getElementById('authPinInput').value.trim();
+
+            if (!phoneDigits || !pin) return;
+
+            if (authMode === 'register') {
+                const name = document.getElementById('authNameInput').value.trim();
+                const address = document.getElementById('authAddressInput').value.trim();
+                if (!name) return;
+
+                const exists = accounts.some(a => normalizePhone(a.phone) === phoneDigits);
+                if (exists) {
+                    alert(t('phoneExistsAlert'));
+                    return;
+                }
+
+                accounts.push({ name, phone: phoneRaw, pin, address });
+                currentUserPhone = phoneDigits;
+                loadUserScopedData();
+                saveState();
+                renderAccountUI();
+                updateBadges();
+                renderCart();
+                renderOrders();
+                syncOrderFormWithUser();
+                document.getElementById('authForm').reset();
+                closeAuthModal();
+                addNoti(t('loggedInAs')(name, phoneRaw));
+            } else {
+                const found = accounts.find(a => normalizePhone(a.phone) === phoneDigits && a.pin === pin);
+                if (!found) {
+                    alert(t('invalidLoginAlert'));
+                    return;
+                }
+
+                currentUserPhone = normalizePhone(found.phone);
+                loadUserScopedData();
+                saveState();
+                renderAccountUI();
+                updateBadges();
+                renderCart();
+                renderOrders();
+                syncOrderFormWithUser();
+                document.getElementById('authForm').reset();
+                closeAuthModal();
+                addNoti(t('loggedInAs')(found.name, found.phone));
+            }
+        }
+
+        function logoutCustomer() {
+            if (!currentUserPhone) return;
+            currentUserPhone = '';
+            loadUserScopedData();
+            saveState();
+            renderAccountUI();
+            updateBadges();
+            renderCart();
+            renderOrders();
+            document.getElementById('custName').value = '';
+            document.getElementById('custPhone').value = '';
+            document.getElementById('custAddress').value = '';
+            addNoti(t('loggedOutNoti'));
+        }
+
+        function applyLanguageUI() {
+            document.documentElement.lang = currentLang;
+            document.getElementById('langLabel').textContent = t('langBtnText');
+            document.getElementById('searchInput').placeholder = t('searchPlaceholder');
+            document.getElementById('heroBadgeText').textContent = t('heroBadge');
+            document.getElementById('heroSubText').textContent = t('heroSub');
+            document.getElementById('heroDeliveryText').textContent = t('heroDelivery');
+            document.getElementById('emptyCategoryText').textContent = t('emptyCategory');
+
+            document.getElementById('cartTitleText').innerHTML = `<i class="fa-solid fa-cart-shopping text-brand-orange mr-1.5"></i> ${t('cartTitle')}`;
+            document.getElementById('clearCartBtn').textContent = t('clearCart');
+            document.getElementById('cartEmptyMsg').textContent = t('cartEmpty');
+            document.getElementById('cartTotalLabel').textContent = t('cartTotal');
+
+            document.getElementById('kpayBoxTitle').innerHTML = `<i class="fa-solid fa-wallet mr-1"></i> ${t('kpayTitle')}`;
+            document.getElementById('kpayReplyBadge').textContent = t('replyBadge');
+            document.getElementById('kpayPhoneLabel').textContent = t('kpayPhoneLabel');
+            document.getElementById('kpayNameLabel').textContent = t('kpayNameLabel');
+            document.getElementById('kpayNoteText').textContent = t('kpayNote');
+            document.getElementById('copyKpayBtn').innerHTML = `<i class="fa-regular fa-copy mr-1"></i> ${t('copyKpayBtn')}`;
+
+            document.getElementById('slipBoxTitle').innerHTML = `<i class="fa-regular fa-comments text-brand-orange mr-1"></i> ${t('slipBoxTitle')}`;
+            document.getElementById('slipBoxReplyBadge').textContent = t('replyBadge');
+            document.getElementById('slipBoxDesc').innerHTML = t('slipBoxDesc');
+            document.getElementById('fbBtnLabel').textContent = t('fbBtn');
+            document.getElementById('viberBtnLabel').textContent = t('viberBtn');
+
+            document.getElementById('orderFormTitle').textContent = t('orderFormTitle');
+            document.getElementById('custNameLabel').textContent = t('custNameLabel');
+            document.getElementById('custName').placeholder = t('custNamePlaceholder');
+            document.getElementById('custPhoneLabel').textContent = t('custPhoneLabel');
+            document.getElementById('custPhone').placeholder = t('custPhonePlaceholder');
+            document.getElementById('custAddressLabel').textContent = t('custAddressLabel');
+            document.getElementById('custAddress').placeholder = t('custAddressPlaceholder');
+            document.getElementById('paymentStatusLabel').textContent = t('paymentStatusLabel');
+            document.getElementById('optPaidSlip').textContent = t('optPaidSlip');
+            document.getElementById('optPaidSlip').value = t('optPaidSlip');
+            document.getElementById('optPayAfterConfirm').textContent = t('optPayAfterConfirm');
+            document.getElementById('optPayAfterConfirm').value = t('optPayAfterConfirm');
+            document.getElementById('submitOrderBtn').innerHTML = `<i class="fa-solid fa-paper-plane mr-1"></i> ${t('submitOrderBtn')}`;
+
+            document.getElementById('ordersTitleText').innerHTML = `<i class="fa-solid fa-receipt text-brand-orange mr-1.5"></i> ${t('ordersTitle')}`;
+            document.getElementById('ordersReplyBadge').textContent = t('replyBadge');
+            document.getElementById('ordersEmptyMsg').textContent = t('ordersEmpty');
+
+            document.getElementById('slipModalTitle').innerHTML = `<i class="fa-solid fa-file-invoice text-brand-red mr-1"></i> ${t('slipModalTitle')}`;
+            document.getElementById('copySlipBtn').innerHTML = `<i class="fa-regular fa-copy mr-1"></i> ${t('copySlipBtn')}`;
+            document.getElementById('closeSlipBtn').textContent = t('closeSlipBtn');
+
+            document.getElementById('navShopLabel').textContent = t('navShop');
+            document.getElementById('navCartLabel').textContent = t('navCart');
+            document.getElementById('navOrdersLabel').textContent = t('navOrders');
+
+            document.getElementById('notiTitleText').innerHTML = `<i class="fa-solid fa-bell text-brand-orange mr-1.5"></i> ${t('notiTitle')}`;
+            document.getElementById('phoneNotiBtn').textContent = t('phoneNotiBtn');
+            document.getElementById('clearNotiBtn').textContent = t('clearNotiBtn');
+            document.getElementById('notiEmptyMsg').textContent = t('notiEmpty');
+
+            renderAccountUI();
+            renderShop();
+            renderCart();
+            renderOrders();
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'my' ? 'en' : 'my';
+            saveState();
+            applyLanguageUI();
         }
 
         function formatMMK(num) {
@@ -363,12 +886,12 @@
 
                 renderShop();
                 if (showToast) {
-                    addNoti(`စာရင်း Update ဖြစ်ပါပြီ (${products.length} items)`);
+                    addNoti(t('syncedNoti')(products.length));
                 }
             } catch (err) {
                 console.error('Sheet sync error:', err);
                 if (showToast) {
-                    alert('Google Sheet မှ စာရင်းဆွဲရာတွင် အခက်အခဲ ရှိနေပါသည်။');
+                    alert(t('syncErrorAlert'));
                 }
             }
         }
@@ -383,10 +906,10 @@
 
             catListEl.innerHTML = categories.map(cat => {
                 const isActive = activeCategory === cat;
-                const label = cat === 'ALL' ? 'ပစ္စည်းအားလုံး' : cat;
+                const label = cat === 'ALL' ? t('allCategories') : cat;
                 return `
                     <li class="flex-shrink-0">
-                        <button onclick="selectCategory('${cat.replace(/'/g, "\\'")}')"
+                        <button type="button" onclick="selectCategory('${cat.replace(/'/g, "\\'")}')"
                                 class="px-3.5 py-2 rounded-full whitespace-nowrap transition ${isActive ? 'bg-slate-900 text-white font-bold' : 'bg-white text-slate-600 border border-slate-200/70 hover:bg-slate-50'}">
                             ${label}
                         </button>
@@ -409,7 +932,7 @@
             const badgeEl = document.getElementById('itemCountBadge');
             const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
 
-            titleEl.textContent = activeCategory === 'ALL' ? 'ပစ္စည်းအားလုံး' : activeCategory;
+            titleEl.textContent = activeCategory === 'ALL' ? t('allCategories') : activeCategory;
 
             const filtered = products.filter(p => {
                 const matchCat = activeCategory === 'ALL' || p.category === activeCategory;
@@ -432,7 +955,7 @@
                     ? `<img src="${p.image}" alt="${p.name}" class="w-full aspect-square object-cover rounded-2xl bg-slate-100">`
                     : `<div class="w-full aspect-square rounded-2xl bg-slate-100 flex flex-col items-center justify-center text-slate-400 gap-1">
                            <i class="fa-regular fa-image text-xl text-slate-300"></i>
-                           <span class="text-[10px]">No Photo</span>
+                           <span class="text-[10px]">${t('noPhoto')}</span>
                        </div>`;
 
                 return `
@@ -442,13 +965,13 @@
                             <p class="text-xs sm:text-sm font-bold text-slate-900 mt-2.5 line-clamp-2 leading-snug">${p.name}</p>
                             <div class="flex items-center justify-between mt-1.5">
                                 <p class="text-xs font-extrabold text-slate-900">${formatMMK(p.price)}</p>
-                                <p class="text-[10px] text-slate-500">ကျန်: <strong>${p.stock}</strong></p>
+                                <p class="text-[10px] text-slate-500">${t('stockLeft')}: <strong>${p.stock}</strong></p>
                             </div>
                         </div>
-                        <button ${outOfStock ? 'disabled' : ''}
+                        <button type="button" ${outOfStock ? 'disabled' : ''}
                                 onclick="addToCart('${p.id.replace(/'/g, "\\'")}')"
                                 class="mt-3 w-full py-2 rounded-2xl text-xs font-bold transition ${outOfStock ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-slate-900 hover:bg-slate-800 text-white'}">
-                            ${outOfStock ? 'ကုန်သွားပြီ' : '+ ထည့်'}
+                            ${outOfStock ? t('outOfStockBtn') : t('addBtn')}
                         </button>
                     </div>
                 `;
@@ -464,7 +987,7 @@
                 if (existing.qty < prod.stock) {
                     existing.qty += 1;
                 } else {
-                    alert('လက်ကျန် ပမာဏထက် ကျော်လွန်နေပါသည်။');
+                    alert(t('exceedStockAlert'));
                     return;
                 }
             } else {
@@ -473,7 +996,7 @@
 
             saveState();
             updateBadges();
-            addNoti(`"${prod.name}" ကို ခြင်းတောင်းထဲ ထည့်ပြီးပါပြီ။`);
+            addNoti(t('addedNoti')(prod.name));
         }
 
         function updateCartQty(index, delta) {
@@ -520,9 +1043,9 @@
                             <p class="text-[11px] text-slate-500">${formatMMK(item.price)} x ${item.qty} = <strong class="text-brand-red">${formatMMK(sub)}</strong></p>
                         </div>
                         <div class="flex items-center gap-1.5 flex-shrink-0">
-                            <button onclick="updateCartQty(${idx}, -1)" class="w-7 h-7 rounded-full bg-white border border-slate-200 font-bold text-slate-700 hover:bg-slate-100">-</button>
+                            <button type="button" onclick="updateCartQty(${idx}, -1)" class="w-7 h-7 rounded-full bg-white border border-slate-200 font-bold text-slate-700 hover:bg-slate-100">-</button>
                             <span class="px-1.5 font-bold text-xs">${item.qty}</span>
-                            <button onclick="updateCartQty(${idx}, 1)" class="w-7 h-7 rounded-full bg-white border border-slate-200 font-bold text-slate-700 hover:bg-slate-100">+</button>
+                            <button type="button" onclick="updateCartQty(${idx}, 1)" class="w-7 h-7 rounded-full bg-white border border-slate-200 font-bold text-slate-700 hover:bg-slate-100">+</button>
                         </div>
                     </div>
                 `;
@@ -533,13 +1056,13 @@
 
         function copyKpayInfo() {
             navigator.clipboard?.writeText('09690331581');
-            alert('KPay နံပါတ် 09-690331581 ကို Copy ကူးပြီးပါပြီ။');
+            alert(t('kpayCopiedAlert'));
         }
 
         async function submitOrder(e) {
             e.preventDefault();
             if (cart.length === 0) {
-                alert('ခြင်းတောင်းထဲတွင် ပစ္စည်းအရင် ထည့်ပါ။');
+                alert(t('emptyCartAlert'));
                 return;
             }
 
@@ -550,11 +1073,13 @@
             const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
             const itemsSummary = cart.map(i => `${i.name} x${i.qty} (${formatMMK(i.price * i.qty)})`).join(', ');
             const ordercode = 'AJC-' + Date.now().toString().slice(-6);
-            const time = new Date().toLocaleString('my-MM');
+            const time = new Date().toLocaleString(currentLang === 'en' ? 'en-US' : 'my-MM');
+            const u = getCurrentUser();
 
             const orderObj = {
                 time,
                 ordercode,
+                accountPhone: u ? u.phone : '',
                 customerName,
                 phone,
                 address,
@@ -583,6 +1108,7 @@
             renderCart();
             renderOrders();
             document.getElementById('orderForm').reset();
+            syncOrderFormWithUser();
 
             const slip = [
                 `Arigato Japan Collection`,
@@ -599,7 +1125,7 @@
 
             document.getElementById('orderSlipText').textContent = slip;
             document.getElementById('orderSlipModal').classList.remove('hidden');
-            addNoti(`အမှာစာ ${ordercode} ဖန်တီးပြီးပါပြီ။`);
+            addNoti(t('orderCreatedNoti')(ordercode));
         }
 
         function closeOrderSlip() {
@@ -609,7 +1135,7 @@
         function copyOrderSlip() {
             const text = document.getElementById('orderSlipText').textContent;
             navigator.clipboard?.writeText(text);
-            alert('အမှာစာ စာသားကို Copy ကူးပြီးပါပြီ။');
+            alert(t('slipCopiedAlert'));
         }
 
         function renderOrders() {
@@ -669,6 +1195,7 @@
             } else if (tab === 'cart') {
                 cartView.classList.remove('hidden');
                 setNavActive(cartBtn);
+                syncOrderFormWithUser();
                 renderCart();
             } else if (tab === 'orders') {
                 ordersView.classList.remove('hidden');
@@ -678,7 +1205,7 @@
         }
 
         function addNoti(msg) {
-            notis.unshift({ msg, time: new Date().toLocaleTimeString('my-MM', { hour: '2-digit', minute: '2-digit' }) });
+            notis.unshift({ msg, time: new Date().toLocaleTimeString(currentLang === 'en' ? 'en-US' : 'my-MM', { hour: '2-digit', minute: '2-digit' }) });
             notis = notis.slice(0, 20);
             saveState();
             renderNotis();
@@ -718,12 +1245,14 @@
 
         async function requestPhoneNotiPermission() {
             if (!('Notification' in window)) {
-                alert('ဤ Browser တွင် Notification မရနိုင်ပါ။');
+                alert(currentLang === 'en' ? 'Notifications are not supported in this browser.' : 'ဤ Browser တွင် Notification မရနိုင်ပါ။');
                 return;
             }
             const perm = await Notification.requestPermission();
             if (perm === 'granted') {
-                new Notification('Arigato Japan Collection', { body: 'ဖုန်း Notification ဖွင့်ပြီးပါပြီ။' });
+                new Notification('Arigato Japan Collection', {
+                    body: currentLang === 'en' ? 'Phone notifications enabled.' : 'ဖုန်း Notification ဖွင့်ပြီးပါပြီ။'
+                });
             }
         }
 
@@ -738,6 +1267,9 @@
             }
         }
 
+        loadUserScopedData();
+        applyLanguageUI();
+        syncOrderFormWithUser();
         updateBadges();
         renderNotis();
         syncFromGoogleSheet(false);
