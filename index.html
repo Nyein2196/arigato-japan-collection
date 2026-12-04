@@ -37,6 +37,91 @@
 </head>
 <body class="text-slate-800 flex flex-col min-h-screen">
 
+    <!-- Welcome / Onboarding Screen -->
+    <div id="welcomeOverlay" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl border border-slate-100">
+            <!-- Top Showcase -->
+            <div class="bg-gradient-to-br from-brand-primary via-blue-600 to-indigo-700 text-white p-5 relative">
+                <div class="flex items-center justify-between gap-2 mb-4">
+                    <span class="text-[10px] font-bold bg-white/20 px-2.5 py-0.5 rounded-full">
+                        <i class="fa-solid fa-location-dot mr-1"></i>ရန်ကုန် · 09-690331581
+                    </span>
+                    <button type="button" onclick="skipWelcomeScreen()" class="px-3 py-1 bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold rounded-full transition">
+                        Skip <i class="fa-solid fa-forward-step ml-0.5 text-[10px]"></i>
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-white text-brand-primary flex items-center justify-center font-extrabold text-sm shadow-sm overflow-hidden border border-white/40 flex-shrink-0">
+                        <span id="welcomeLogoFallback" class="hidden w-full h-full items-center justify-center bg-brand-primary text-white font-extrabold">AJ</span>
+                        <img src="logo.jpg" alt="ArigatoJapanCollection" class="w-full h-full object-cover"
+                             onerror="this.classList.add('hidden'); document.getElementById('welcomeLogoFallback').classList.remove('hidden'); document.getElementById('welcomeLogoFallback').classList.add('flex');">
+                    </div>
+                    <div>
+                        <p class="text-[10px] text-blue-100 font-semibold">ကြိုဆိုပါသည်</p>
+                        <h2 class="text-base font-bold leading-snug">ArigatoJapanCollection</h2>
+                        <p class="text-[11px] text-blue-100">ကိုယ်ပိုင်စတော့၊ ရောင်းသူပစ္စည်းနှင့် KPay ဝန်ဆောင်မှု</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Body -->
+            <div class="p-5 space-y-4 text-xs">
+                <div class="grid grid-cols-3 gap-2 text-center">
+                    <div class="bg-slate-50 border border-slate-100 rounded-2xl p-2">
+                        <i class="fa-solid fa-truck-fast text-brand-primary text-sm mb-1 block"></i>
+                        <span class="text-[10px] font-bold text-slate-700 block">ရန်ကုန်ပို့ဆောင်ခ</span>
+                        <span class="text-[9px] text-slate-500">4,000 - 6,000</span>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-100 rounded-2xl p-2">
+                        <i class="fa-solid fa-wallet text-emerald-600 text-sm mb-1 block"></i>
+                        <span class="text-[10px] font-bold text-slate-700 block">KPay Slip</span>
+                        <span class="text-[9px] text-slate-500">လွယ်ကူစွာ ပို့နိုင်</span>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-100 rounded-2xl p-2">
+                        <i class="fa-solid fa-store text-amber-500 text-sm mb-1 block"></i>
+                        <span class="text-[10px] font-bold text-slate-700 block">ရောင်း/ဝယ်</span>
+                        <span class="text-[9px] text-slate-500">စုံလင်သော ပစ္စည်း</span>
+                    </div>
+                </div>
+
+                <!-- Optional Quick Profile / Entry -->
+                <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-slate-800 text-[11px]">ဝယ်သူအချက်အလက် ထည့်သွင်းရန်</span>
+                        <span id="welcomeMethodBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-brand-primary">Guest / Quick</span>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <button type="button" onclick="selectWelcomeMethod('Gmail')" id="methodBtnGmail" class="py-1.5 px-2 rounded-xl border border-slate-200 bg-white hover:border-brand-primary text-[10px] font-bold text-slate-700 flex items-center justify-center gap-1 transition">
+                            <i class="fa-brands fa-google text-rose-500"></i> Gmail
+                        </button>
+                        <button type="button" onclick="selectWelcomeMethod('Facebook')" id="methodBtnFacebook" class="py-1.5 px-2 rounded-xl border border-slate-200 bg-white hover:border-brand-primary text-[10px] font-bold text-slate-700 flex items-center justify-center gap-1 transition">
+                            <i class="fa-brands fa-facebook text-blue-600"></i> Facebook
+                        </button>
+                        <button type="button" onclick="selectWelcomeMethod('Phone')" id="methodBtnPhone" class="py-1.5 px-2 rounded-xl border border-slate-200 bg-white hover:border-brand-primary text-[10px] font-bold text-slate-700 flex items-center justify-center gap-1 transition">
+                            <i class="fa-solid fa-phone text-emerald-600"></i> Phone
+                        </button>
+                    </div>
+
+                    <input type="text" id="welcomeUserName" placeholder="ဝယ်သူအမည် (ဥပမာ - ကိုမင်း)"
+                           class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-brand-primary">
+                    <input type="text" id="welcomeUserContact" placeholder="Gmail / Facebook Link သို့မဟုတ် 09xxxxxxxxx"
+                           class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-brand-primary">
+                </div>
+
+                <div class="space-y-2 pt-0.5">
+                    <button type="button" onclick="continueFromWelcome()" class="w-full py-2.5 bg-brand-primary hover:bg-blue-700 text-white font-bold rounded-2xl transition shadow-xs">
+                        ဈေးဝယ်စတင်မည် <i class="fa-solid fa-arrow-right ml-1 text-[11px]"></i>
+                    </button>
+                    <button type="button" onclick="skipWelcomeScreen()" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-2xl transition">
+                        Skip — ချက်ချင်း ဝင်ရောက်မည်
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- App Header -->
     <header class="bg-white/95 backdrop-blur sticky top-0 z-30 border-b border-slate-200/80 px-4 py-3">
         <div class="max-w-md mx-auto flex items-center justify-between gap-2">
@@ -55,6 +140,9 @@
             </div>
 
             <div class="flex items-center gap-1.5 flex-shrink-0">
+                <button onclick="openWelcomeScreen()" title="Welcome Screen" class="w-9 h-9 rounded-2xl bg-blue-50 hover:bg-blue-100 text-brand-primary flex items-center justify-center transition">
+                    <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+                </button>
                 <button onclick="openSellerModal()" class="px-2.5 py-1.5 bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-bold rounded-2xl transition">
                     <i class="fa-solid fa-plus mr-1"></i> ရောင်းမည်
                 </button>
@@ -484,11 +572,21 @@
                 </div>
                 <div>
                     <label class="block font-semibold text-slate-700 mb-1">ငွေချေစနစ် *</label>
-                    <select id="custPayment" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-brand-primary">
+                    <select id="custPayment" onchange="toggleKpaySlipField()" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-brand-primary">
                         <option value="KPay အလွှဲငွေ (Slip ပို့မည်)">KPay အလွှဲငွေ (Slip ပို့မည်)</option>
-                        <option value="WavePay အလွှဲငွေ">WavePay အလွှဲငွေ</option>
                         <option value="Cash on Delivery (အိမ်ရောက်ငွေချေ)">Cash on Delivery (အိမ်ရောက်ငွေချေ)</option>
                     </select>
+                </div>
+                <div id="kpaySlipBox" class="space-y-1.5 bg-blue-50/60 border border-blue-100 p-2.5 rounded-2xl">
+                    <div class="flex items-center justify-between">
+                        <label class="font-semibold text-slate-700">KPay ငွေလွှဲ Slip ပုံ (Optional)</label>
+                        <button type="button" onclick="clearKpaySlip()" class="text-[10px] text-rose-600 font-semibold">ဖျက်မည်</button>
+                    </div>
+                    <input type="file" id="custKpaySlipFile" accept="image/*" onchange="handleKpaySlipSelect(event)"
+                           class="block w-full text-[11px] text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-xl file:border-0 file:text-[11px] file:font-bold file:bg-blue-100 file:text-brand-primary">
+                    <div id="kpaySlipPreviewContainer" class="hidden pt-1 text-center">
+                        <img id="kpaySlipPreview" src="" alt="KPay Slip" class="h-24 mx-auto object-contain rounded-xl border border-slate-200 bg-white p-1">
+                    </div>
                 </div>
                 <button type="submit" id="submitOrderBtn" class="w-full py-2.5 bg-brand-primary hover:bg-blue-700 text-white font-bold rounded-xl shadow-xs transition text-xs mt-2">
                     <i class="fa-solid fa-paper-plane mr-1"></i> မှာယူမည် အတည်ပြုပါ
@@ -565,6 +663,8 @@
 
     <script>
         const STORAGE_KEY = 'ArigatoJapanCollection_Market_V6';
+        const WELCOME_SEEN_KEY = 'ArigatoJapanCollection_WelcomeSeen_V1';
+        const USER_PROFILE_KEY = 'ArigatoJapanCollection_UserProfile_V1';
         const PREVIOUS_STORAGE_KEYS = [
             'ArigatoJapanCollection_Market_V5',
             'ArigatoJapanCollection_Market_V4',
@@ -620,21 +720,96 @@
         let activeCategory = 'အားလုံး';
         let currentUploadedBase64 = '';
         let sellerUploadedBase64 = '';
+        let kpaySlipBase64 = '';
         let notifications = [];
         let unreadCount = 0;
         let isAdminUnlocked = false;
         let currentAgentRef = '';
+        let selectedWelcomeMethod = 'Guest';
 
         window.onload = function() {
             checkAgentRefParam();
             loadProductsFromStorage();
+            prefillSavedUserProfile();
             renderCategoryFilters();
             renderCatalog();
             renderAdminTable();
             renderNotis();
             loadOrders();
             pushNoti('Marketplace အဆင်သင့်ပါပြီ', 'ပစ္စည်းများ ကြည့်ရှုမှာယူနိုင်ပါပြီ။');
+            if (localStorage.getItem(WELCOME_SEEN_KEY) !== '1') {
+                openWelcomeScreen();
+            }
         };
+
+        // --- WELCOME SCREEN & SKIP ---
+        function openWelcomeScreen() {
+            document.getElementById('welcomeOverlay').classList.remove('hidden');
+        }
+        function closeWelcomeScreen() {
+            document.getElementById('welcomeOverlay').classList.add('hidden');
+        }
+        function selectWelcomeMethod(method) {
+            selectedWelcomeMethod = method;
+            const badge = document.getElementById('welcomeMethodBadge');
+            const contactInp = document.getElementById('welcomeUserContact');
+            if (badge) badge.innerText = method;
+            if (contactInp) {
+                if (method === 'Gmail') contactInp.placeholder = 'example@gmail.com';
+                else if (method === 'Facebook') contactInp.placeholder = 'Facebook Profile အမည် / Link';
+                else if (method === 'Phone') contactInp.placeholder = '09xxxxxxxxx';
+            }
+            ['Gmail', 'Facebook', 'Phone'].forEach(m => {
+                const btn = document.getElementById('methodBtn' + m);
+                if (!btn) return;
+                if (m === method) {
+                    btn.className = 'py-1.5 px-2 rounded-xl border border-brand-primary bg-blue-50 text-[10px] font-bold text-brand-primary flex items-center justify-center gap-1 transition';
+                } else {
+                    btn.className = 'py-1.5 px-2 rounded-xl border border-slate-200 bg-white hover:border-brand-primary text-[10px] font-bold text-slate-700 flex items-center justify-center gap-1 transition';
+                }
+            });
+        }
+        function continueFromWelcome() {
+            const nameVal = (document.getElementById('welcomeUserName').value || '').trim();
+            const contactVal = (document.getElementById('welcomeUserContact').value || '').trim();
+            try {
+                localStorage.setItem(WELCOME_SEEN_KEY, '1');
+                localStorage.setItem(USER_PROFILE_KEY, JSON.stringify({
+                    method: selectedWelcomeMethod,
+                    name: nameVal,
+                    contact: contactVal
+                }));
+            } catch (_) {}
+            prefillSavedUserProfile();
+            closeWelcomeScreen();
+            showToast(nameVal ? `ကြိုဆိုပါတယ် ${nameVal}` : 'ဈေးဝယ်စတင်နိုင်ပါပြီ');
+        }
+        function skipWelcomeScreen() {
+            try {
+                localStorage.setItem(WELCOME_SEEN_KEY, '1');
+            } catch (_) {}
+            closeWelcomeScreen();
+            switchTab('catalog');
+        }
+        function prefillSavedUserProfile() {
+            try {
+                const raw = localStorage.getItem(USER_PROFILE_KEY);
+                if (!raw) return;
+                const prof = JSON.parse(raw);
+                if (prof.name && document.getElementById('welcomeUserName') && !document.getElementById('welcomeUserName').value) {
+                    document.getElementById('welcomeUserName').value = prof.name;
+                }
+                if (prof.contact && document.getElementById('welcomeUserContact') && !document.getElementById('welcomeUserContact').value) {
+                    document.getElementById('welcomeUserContact').value = prof.contact;
+                }
+                if (prof.name && document.getElementById('custName') && !document.getElementById('custName').value) {
+                    document.getElementById('custName').value = prof.name;
+                }
+                if (prof.contact && /^09\d{6,10}$/.test(prof.contact) && document.getElementById('custPhone') && !document.getElementById('custPhone').value) {
+                    document.getElementById('custPhone').value = prof.contact;
+                }
+            } catch (_) {}
+        }
 
         function getProductImageSrc(imageUrl) {
             const val = String(imageUrl || '').trim();
@@ -720,6 +895,33 @@
                 return document.getElementById(customInputId).value.trim() || 'အခြား';
             }
             return selVal;
+        }
+
+        // --- KPAY SLIP UPLOAD ---
+        function toggleKpaySlipField() {
+            const payment = document.getElementById('custPayment').value;
+            const box = document.getElementById('kpaySlipBox');
+            const isKpay = payment.indexOf('KPay') !== -1;
+            box.classList.toggle('hidden', !isKpay);
+            if (!isKpay) clearKpaySlip();
+        }
+        async function handleKpaySlipSelect(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            try {
+                kpaySlipBase64 = await compressImageFile(file, 600, 0.7);
+                document.getElementById('kpaySlipPreview').src = kpaySlipBase64;
+                document.getElementById('kpaySlipPreviewContainer').classList.remove('hidden');
+            } catch (_) {
+                showToast('Slip ပုံဖတ်ရာတွင် အခက်အခဲရှိပါသည်။');
+            }
+        }
+        function clearKpaySlip() {
+            kpaySlipBase64 = '';
+            const inp = document.getElementById('custKpaySlipFile');
+            if (inp) inp.value = '';
+            document.getElementById('kpaySlipPreview').src = '';
+            document.getElementById('kpaySlipPreviewContainer').classList.add('hidden');
         }
 
         // --- PRODUCT DETAIL MODAL ---
@@ -924,7 +1126,13 @@
                 document.getElementById('cartTotalSum').innerText = `${subtotal.toLocaleString()} MMK`;
             } else { bar.classList.add('hidden'); }
         }
-        function openCheckoutModal() { renderCheckoutItems(); document.getElementById('checkoutModal').classList.remove('hidden'); }
+        function openCheckoutModal() {
+            prefillSavedUserProfile();
+            clearKpaySlip();
+            toggleKpaySlipField();
+            renderCheckoutItems();
+            document.getElementById('checkoutModal').classList.remove('hidden');
+        }
         function closeCheckoutModal() { document.getElementById('checkoutModal').classList.add('hidden'); }
         function renderCheckoutItems() {
             const container = document.getElementById('checkoutCartItems');
@@ -1014,6 +1222,7 @@
                 deliveryFee,
                 subtotal,
                 payment,
+                hasKpaySlip: kpaySlipBase64 ? 'Yes' : 'No',
                 items: itemSummary,
                 sellers: sellersList,
                 total: totalPrice,
@@ -1025,8 +1234,8 @@
             try {
                 await fetch(ORDERS_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
                 deductCartStock();
-                pushNoti('Order တင်ပြီးပါပြီ', `Order ID: ${ordercode} (ပို့ဆောင်ခ ${deliveryFee.toLocaleString()} MMK)`);
-                cart = {}; updateCartUI(); closeCheckoutModal(); switchTab('orders');
+                pushNoti('Order တင်ပြီးပါပြီ', `Order ID: ${ordercode} (${payment})`);
+                cart = {}; clearKpaySlip(); updateCartUI(); closeCheckoutModal(); switchTab('orders');
             } catch (err) { alert('Order တင်ရခက်ခဲနေပါသည်။'); }
             finally { btn.disabled = false; btn.innerText = 'မှာယူမည် အတည်ပြုပါ'; }
         }
@@ -1366,6 +1575,7 @@
                         <div class="text-slate-500">လိပ်စာ: ${escapeHtml(o.address || '-')}</div>
                         ${deliveryVal > 0 ? `<div class="text-brand-primary font-semibold">ပို့ဆောင်ခ: ${deliveryVal.toLocaleString()} MMK ${o.deliveryZone ? `(${escapeHtml(o.deliveryZone)})` : ''}</div>` : ''}
                         <div class="text-slate-500">ငွေချေမှု: <span class="text-slate-700 font-semibold">${escapeHtml(o.payment || '-')}</span></div>
+                        ${o.hasKpaySlip === 'Yes' ? `<div class="text-blue-700 font-semibold">KPay Slip: ထည့်သွင်းပြီး</div>` : ''}
                         ${o.agentRef && o.agentRef !== '-' ? `<div class="text-amber-700 font-semibold">Agent ကိုယ်စားလှယ်: ${escapeHtml(o.agentRef)}</div>` : ''}
                         <div class="pt-1">ပစ္စည်း: <strong class="text-slate-800">${escapeHtml(o.items || '-')}</strong></div>
                         <div class="text-[11px] text-emerald-700 font-semibold pt-1">Platform 2% Commission: ${fee2.toLocaleString()} MMK</div>
