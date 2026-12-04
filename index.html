@@ -96,7 +96,7 @@
             <!-- Search Pill -->
             <div class="relative">
                 <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                <input type="text" id="searchInput" oninput="renderCatalog()" placeholder="ပစ္စည်းအမည် သို့မဟုတ် ဆိုင်အမည် ရှာရန်..."
+                <input type="text" id="searchInput" oninput="renderCatalog()" placeholder="ဖုန်း၊ ကား၊ ပစ္စည်း သို့မဟုတ် ဆိုင်အမည် ရှာရန်..."
                        class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200/90 rounded-full text-xs shadow-2xs focus:outline-none focus:ring-2 focus:ring-brand-primary">
             </div>
 
@@ -104,9 +104,12 @@
             <div class="bg-gradient-to-br from-brand-primary via-blue-600 to-indigo-700 text-white rounded-3xl p-4 shadow-sm relative overflow-hidden">
                 <div class="relative z-10 flex items-center justify-between gap-2">
                     <div class="space-y-1">
-                        <span class="inline-block bg-white/20 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">Multi-Vendor Market</span>
-                        <h2 class="text-base font-bold leading-snug">ဂျပန်ပစ္စည်း စုံလင်စွာ ရောင်းဝယ်ရာ</h2>
-                        <p class="text-[11px] text-blue-100">ရောင်းသူစုံ ပစ္စည်းများကို တစ်နေရာတည်း ရှာဝယ်နိုင်သည်</p>
+                        <div class="flex items-center gap-1.5">
+                            <span class="inline-block bg-white/20 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">All-in-One Marketplace</span>
+                            <span class="inline-block bg-amber-400/90 text-slate-950 text-[10px] font-bold px-2 py-0.5 rounded-full">Seller Fee 2%</span>
+                        </div>
+                        <h2 class="text-base font-bold leading-snug">ပစ္စည်းမျိုးစုံ ရောင်းဝယ်ရာ</h2>
+                        <p class="text-[11px] text-blue-100">ဖုန်း၊ ဖုန်းအပိုပစ္စည်း၊ ကားနှင့် အထွေထွေပစ္စည်းစုံ</p>
                     </div>
                     <button onclick="openSellerModal()" class="px-3 py-2 bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold text-[11px] rounded-2xl flex-shrink-0 transition shadow-xs">
                         ပစ္စည်းတင်ရောင်းမည်
@@ -117,7 +120,7 @@
             <!-- Categories -->
             <div class="space-y-2">
                 <div class="flex items-center justify-between px-1">
-                    <h3 class="text-xs font-bold text-slate-800">အမျိုးအစားများ</h3>
+                    <h3 class="text-xs font-bold text-slate-800">Catalog အမျိုးအစားများ</h3>
                     <span id="catalogCountBadge" class="text-[11px] font-semibold text-slate-500">0 items</span>
                 </div>
                 <div class="overflow-x-auto no-scrollbar pb-1">
@@ -139,7 +142,7 @@
             <div class="flex items-center justify-between bg-white p-3.5 rounded-3xl border border-slate-200/80 shadow-2xs">
                 <div>
                     <h2 class="text-sm font-bold text-slate-900">အမှာစာ စာရင်းများ</h2>
-                    <p class="text-[10px] text-slate-400">Google Sheet မှ အမှာစာများ</p>
+                    <p class="text-[10px] text-slate-400">Google Sheet မှ အမှာစာများ (Platform 2% Commission)</p>
                 </div>
                 <button id="ajcRefreshOrdersBtn" type="button" onclick="loadOrders()" class="px-3.5 py-2 bg-brand-primary hover:bg-blue-700 text-white text-xs font-bold rounded-2xl transition">
                     <i class="fa-solid fa-rotate mr-1"></i> ပြန်ဆွဲမည်
@@ -154,7 +157,7 @@
                 <div class="flex items-center justify-between gap-2">
                     <div>
                         <h2 class="text-sm font-bold text-slate-900">Marketplace Admin</h2>
-                        <p class="text-[11px] text-slate-500">ရောင်းသူပစ္စည်းများ စီမံခန့်ခွဲခြင်း</p>
+                        <p class="text-[11px] text-slate-500">ရောင်းသူပစ္စည်းများနှင့် 2% ကော်မရှင် စီမံခြင်း</p>
                     </div>
                     <div class="flex items-center gap-1.5">
                         <button onclick="goToCustomerView()" class="px-2.5 py-2 bg-blue-50 hover:bg-blue-100 text-brand-primary text-xs font-bold rounded-2xl transition">
@@ -179,7 +182,7 @@
             <div class="bg-white p-3.5 rounded-3xl border border-slate-200/80 shadow-2xs space-y-2.5">
                 <div class="flex items-center justify-between">
                     <h3 class="text-xs font-bold text-slate-900"><i class="fa-solid fa-users text-amber-500 mr-1.5"></i> Agent / Reseller Link ထုတ်ပေးရန်</h3>
-                    <span class="text-[10px] bg-amber-100 text-amber-800 font-semibold px-2 py-0.5 rounded-full">Commission 5%</span>
+                    <span class="text-[10px] bg-amber-100 text-amber-800 font-semibold px-2 py-0.5 rounded-full">Agent Comm 5%</span>
                 </div>
                 <div class="flex items-center gap-2">
                     <input type="text" id="agentCodeInput" placeholder="Agent အမည် (ဥပမာ- AungAung)"
@@ -204,11 +207,11 @@
                 </div>
                 <div class="bg-white p-2.5 rounded-2xl border border-slate-200/80 text-center">
                     <span class="text-[10px] text-slate-400 block">အမျိုးအစား</span>
-                    <span id="totalCategoriesCount" class="text-sm font-bold text-slate-900">3</span>
+                    <span id="totalCategoriesCount" class="text-sm font-bold text-slate-900">10</span>
                 </div>
                 <div class="bg-white p-2.5 rounded-2xl border border-slate-200/80 text-center">
-                    <span class="text-[10px] text-slate-400 block">လက်ကျန်ပြတ်</span>
-                    <span id="outOfStockCount" class="text-sm font-bold text-rose-600">0</span>
+                    <span class="text-[10px] text-emerald-700 font-semibold block">2% Fee ခန့်မှန်း</span>
+                    <span id="estimatedPlatformFee" class="text-xs font-extrabold text-emerald-700">0</span>
                 </div>
             </div>
 
@@ -290,24 +293,34 @@
             <button onclick="closeSellerModal()" class="absolute right-4 top-4 text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-base"></i></button>
             <div class="border-b border-slate-100 pb-2">
                 <h3 class="text-sm font-bold text-slate-900"><i class="fa-solid fa-shop text-amber-500 mr-1"></i> ရောင်းသူ ပစ္စည်းတင်ရန်</h3>
-                <p class="text-[10px] text-slate-400">ကိုယ့်ဆိုင်အမည်နှင့် ပစ္စည်းအသေးစိတ် ထည့်သွင်းပါ</p>
+                <p class="text-[10px] text-slate-400">ရောင်းရသည့် ပမာဏပေါ်မှ Platform ကော်မရှင် 2% ဖြတ်ယူပါမည်</p>
             </div>
             <form onsubmit="handleSellerProductSubmit(event)" class="space-y-3 text-xs">
                 <div>
                     <label class="block font-semibold text-slate-700 mb-1">ရောင်းသူ / ဆိုင်အမည် *</label>
-                    <input type="text" id="sellerShopName" required placeholder="ဥပမာ - Tokyo Mart" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary">
+                    <input type="text" id="sellerShopName" required placeholder="ဥပမာ - Ko Kyaw Mobile / Tokyo Auto" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary">
                 </div>
                 <div>
                     <label class="block font-semibold text-slate-700 mb-1">ပစ္စည်းအမည် *</label>
-                    <input type="text" id="sellerProdName" required placeholder="ဥပမာ - ဂျပန် ဓာတ်ဘူး" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary">
+                    <input type="text" id="sellerProdName" required placeholder="ဥပမာ - iPhone Case / Toyota Wish / ဂျပန်ဓာတ်ဘူး" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary">
                 </div>
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">အမျိုးအစား *</label>
-                    <select id="sellerProdCategory" required class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-brand-primary">
-                        <option value="လူသုံးကုန်">လူသုံးကုန်</option>
-                        <option value="ကလေးကစားစရာ">ကလေးကစားစရာ</option>
+                    <label class="block font-semibold text-slate-700 mb-1">Catalog အမျိုးအစား *</label>
+                    <select id="sellerProdCategory" onchange="toggleCustomCategory('seller')" required class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-brand-primary">
+                        <option value="ဖုန်းနှင့် တက်ဘလက်">ဖုန်းနှင့် တက်ဘလက်</option>
+                        <option value="ဖုန်းအပိုပစ္စည်းနှင့် ဆက်စပ်ပစ္စည်း">ဖုန်းအပိုပစ္စည်းနှင့် ဆက်စပ်ပစ္စည်း</option>
+                        <option value="ကားနှင့် မော်တော်ယာဉ်">ကားနှင့် မော်တော်ယာဉ်</option>
+                        <option value="ကားအပိုပစ္စည်းနှင့် ဆက်စပ်ပစ္စည်း">ကားအပိုပစ္စည်းနှင့် ဆက်စပ်ပစ္စည်း</option>
+                        <option value="လျှပ်စစ်နှင့် အီလက်ထရွန်းနစ်ပစ္စည်း">လျှပ်စစ်နှင့် အီလက်ထရွန်းနစ်ပစ္စည်း</option>
+                        <option value="အိမ်သုံးနှင့် မီးဖိုချောင်သုံးပစ္စည်း">အိမ်သုံးနှင့် မီးဖိုချောင်သုံးပစ္စည်း</option>
                         <option value="ဂျပန်အိုးခွက်ပန်ကန်">ဂျပန်အိုးခွက်ပန်ကန်</option>
+                        <option value="လူသုံးကုန်နှင့် အလှကုန်">လူသုံးကုန်နှင့် အလှကုန်</option>
+                        <option value="ကလေးကစားစရာ">ကလေးကစားစရာ</option>
+                        <option value="ဖက်ရှင်နှင့် အဝတ်အထည်">ဖက်ရှင်နှင့် အဝတ်အထည်</option>
+                        <option value="__CUSTOM__">+ အခြားအမျိုးအစားသစ် ထည့်ရန်</option>
                     </select>
+                    <input type="text" id="sellerCustomCategory" placeholder="အမျိုးအစားသစ် အမည်ရိုက်ထည့်ပါ"
+                           class="hidden mt-2 w-full px-3 py-2 border border-amber-300 bg-amber-50/40 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary">
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                     <div>
@@ -368,9 +381,15 @@
 
             <div id="checkoutCartItems" class="space-y-2 max-h-40 overflow-y-auto pr-1"></div>
 
-            <div class="flex items-center justify-between text-xs font-bold pt-2 border-t border-slate-100">
-                <span>ကျသင့်ငွေ စုစုပေါင်း:</span>
-                <span id="checkoutTotalText" class="text-brand-danger text-sm font-extrabold">0 MMK</span>
+            <div class="bg-slate-50 p-2.5 rounded-2xl space-y-1 text-xs border border-slate-100">
+                <div class="flex items-center justify-between font-bold">
+                    <span>ကျသင့်ငွေ စုစုပေါင်း:</span>
+                    <span id="checkoutTotalText" class="text-brand-danger text-sm font-extrabold">0 MMK</span>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-emerald-700 font-semibold">
+                    <span>Platform ကော်မရှင် (2%):</span>
+                    <span id="checkoutCommissionText">0 MMK</span>
+                </div>
             </div>
 
             <form onsubmit="submitOrderToSheet(event)" class="space-y-3 text-xs pt-1">
@@ -417,12 +436,22 @@
                     <input type="text" id="inputName" required placeholder="ဥပမာ - ဂျပန် ပန်းကန်ပြား" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary">
                 </div>
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">အမျိုးအစား *</label>
-                    <select id="inputCategory" required class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-brand-primary">
-                        <option value="လူသုံးကုန်">လူသုံးကုန်</option>
-                        <option value="ကလေးကစားစရာ">ကလေးကစားစရာ</option>
+                    <label class="block font-semibold text-slate-700 mb-1">Catalog အမျိုးအစား *</label>
+                    <select id="inputCategory" onchange="toggleCustomCategory('admin')" required class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-brand-primary">
+                        <option value="ဖုန်းနှင့် တက်ဘလက်">ဖုန်းနှင့် တက်ဘလက်</option>
+                        <option value="ဖုန်းအပိုပစ္စည်းနှင့် ဆက်စပ်ပစ္စည်း">ဖုန်းအပိုပစ္စည်းနှင့် ဆက်စပ်ပစ္စည်း</option>
+                        <option value="ကားနှင့် မော်တော်ယာဉ်">ကားနှင့် မော်တော်ယာဉ်</option>
+                        <option value="ကားအပိုပစ္စည်းနှင့် ဆက်စပ်ပစ္စည်း">ကားအပိုပစ္စည်းနှင့် ဆက်စပ်ပစ္စည်း</option>
+                        <option value="လျှပ်စစ်နှင့် အီလက်ထရွန်းနစ်ပစ္စည်း">လျှပ်စစ်နှင့် အီလက်ထရွန်းနစ်ပစ္စည်း</option>
+                        <option value="အိမ်သုံးနှင့် မီးဖိုချောင်သုံးပစ္စည်း">အိမ်သုံးနှင့် မီးဖိုချောင်သုံးပစ္စည်း</option>
                         <option value="ဂျပန်အိုးခွက်ပန်ကန်">ဂျပန်အိုးခွက်ပန်ကန်</option>
+                        <option value="လူသုံးကုန်နှင့် အလှကုန်">လူသုံးကုန်နှင့် အလှကုန်</option>
+                        <option value="ကလေးကစားစရာ">ကလေးကစားစရာ</option>
+                        <option value="ဖက်ရှင်နှင့် အဝတ်အထည်">ဖက်ရှင်နှင့် အဝတ်အထည်</option>
+                        <option value="__CUSTOM__">+ အခြားအမျိုးအစားသစ် ထည့်ရန်</option>
                     </select>
+                    <input type="text" id="adminCustomCategory" placeholder="အမျိုးအစားသစ် အမည်ရိုက်ထည့်ပါ"
+                           class="hidden mt-2 w-full px-3 py-2 border border-amber-300 bg-amber-50/40 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary">
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                     <div>
@@ -451,16 +480,32 @@
     </div>
 
     <script>
-        const STORAGE_KEY = 'ArigatoJapanCollection_Market_V1';
+        const STORAGE_KEY = 'ArigatoJapanCollection_Market_V3';
+        const PLATFORM_COMMISSION_RATE = 0.02; // 2%
         const ADMIN_PASSWORD = 'admin@nyeinchan2026@agjp';
         const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/145niHhn58VKekaje-q8ykIYQ6SbP62ezuNt7aI8UHUM/export?format=csv&sheet=Sheet1';
         const ORDERS_URL = 'https://script.google.com/macros/s/AKfycbw4LY_sKFfEBy05ixryeRZ7M4tIYkQqmq8RxsTZ39-NE5lG_Nv5ewQRp2SWAwNgtTIPOQ/exec';
-        const DEFAULT_CATEGORIES = ['အားလုံး', 'လူသုံးကုန်', 'ကလေးကစားစရာ', 'ဂျပန်အိုးခွက်ပန်ကန်'];
+
+        const DEFAULT_CATEGORIES = [
+            'အားလုံး',
+            'ဖုန်းနှင့် တက်ဘလက်',
+            'ဖုန်းအပိုပစ္စည်းနှင့် ဆက်စပ်ပစ္စည်း',
+            'ကားနှင့် မော်တော်ယာဉ်',
+            'ကားအပိုပစ္စည်းနှင့် ဆက်စပ်ပစ္စည်း',
+            'လျှပ်စစ်နှင့် အီလက်ထရွန်းနစ်ပစ္စည်း',
+            'အိမ်သုံးနှင့် မီးဖိုချောင်သုံးပစ္စည်း',
+            'ဂျပန်အိုးခွက်ပန်ကန်',
+            'လူသုံးကုန်နှင့် အလှကုန်',
+            'ကလေးကစားစရာ',
+            'ဖက်ရှင်နှင့် အဝတ်အထည်'
+        ];
 
         const DEFAULT_PRODUCTS = [
             { id: '1', seller: 'Arigato Official', name: 'ဂျပန်အိုးခွက်ပန်ကန် A5 Set', category: 'ဂျပန်အိုးခွက်ပန်ကန်', price: 15000, stock: 10, imageUrl: '' },
-            { id: '2', seller: 'Sakura Kids', name: 'ကလေးကစားစရာ ရေချိုးဘဲရုပ်', category: 'ကလေးကစားစရာ', price: 3500, stock: 25, imageUrl: '' },
-            { id: '3', seller: 'Tokyo Home', name: 'ဂျပန် လျှော်ဖွပ်ခဲဆပ်ပြာ', category: 'လူသုံးကုန်', price: 4500, stock: 18, imageUrl: '' }
+            { id: '2', seller: 'Yangon Mobile Hub', name: 'iPhone 13 128GB (Used)', category: 'ဖုန်းနှင့် တက်ဘလက်', price: 950000, stock: 3, imageUrl: '' },
+            { id: '3', seller: 'Smart Accessories', name: '20W Fast Charger & Cable Set', category: 'ဖုန်းအပိုပစ္စည်းနှင့် ဆက်စပ်ပစ္စည်း', price: 18000, stock: 30, imageUrl: '' },
+            { id: '4', seller: 'Japan Auto Myanmar', name: 'Toyota Wish 2009 Model', category: 'ကားနှင့် မော်တော်ယာဉ်', price: 48000000, stock: 1, imageUrl: '' },
+            { id: '5', seller: 'Auto Parts Pro', name: 'Car Dashcam Full HD + Wiper Set', category: 'ကားအပိုပစ္စည်းနှင့် ဆက်စပ်ပစ္စည်း', price: 65000, stock: 12, imageUrl: '' }
         ];
 
         let products = [];
@@ -480,11 +525,39 @@
             renderAdminTable();
             renderNotis();
             loadOrders();
-            pushNoti('Marketplace အဆင်သင့်ပါပြီ', 'ရောင်းသူများ ပစ္စည်းတင်နိုင်ပြီး ဝယ်ယူနိုင်ပါပြီ။');
+            pushNoti('Marketplace အဆင်သင့်ပါပြီ', 'ရောင်းသူများ ပစ္စည်းတင်နိုင်ပြီး 2% Commission စနစ် ပါဝင်ပါသည်။');
         };
+
+        function calculateCommission2Percent(amount) {
+            return Math.round((Number(amount) || 0) * PLATFORM_COMMISSION_RATE);
+        }
+
+        function toggleCustomCategory(mode) {
+            if (mode === 'seller') {
+                const sel = document.getElementById('sellerProdCategory').value;
+                const inp = document.getElementById('sellerCustomCategory');
+                inp.classList.toggle('hidden', sel !== '__CUSTOM__');
+                inp.required = (sel === '__CUSTOM__');
+            } else {
+                const sel = document.getElementById('inputCategory').value;
+                const inp = document.getElementById('adminCustomCategory');
+                inp.classList.toggle('hidden', sel !== '__CUSTOM__');
+                inp.required = (sel === '__CUSTOM__');
+            }
+        }
+
+        function resolveCategoryValue(selectId, customInputId) {
+            const selVal = document.getElementById(selectId).value;
+            if (selVal === '__CUSTOM__') {
+                return document.getElementById(customInputId).value.trim() || 'အခြား';
+            }
+            return selVal;
+        }
 
         // --- SELLER SUBMISSION ---
         function openSellerModal() {
+            document.getElementById('sellerCustomCategory').classList.add('hidden');
+            document.getElementById('sellerCustomCategory').value = '';
             document.getElementById('sellerModal').classList.remove('hidden');
         }
         function closeSellerModal() {
@@ -494,7 +567,7 @@
             e.preventDefault();
             const seller = document.getElementById('sellerShopName').value.trim() || 'Partner Seller';
             const name = document.getElementById('sellerProdName').value.trim();
-            const category = document.getElementById('sellerProdCategory').value;
+            const category = resolveCategoryValue('sellerProdCategory', 'sellerCustomCategory');
             const price = Number(document.getElementById('sellerProdPrice').value) || 0;
             const stock = Number(document.getElementById('sellerProdStock').value) || 1;
             const imageUrl = document.getElementById('sellerProdImg').value.trim();
@@ -514,7 +587,7 @@
             renderCategoryFilters();
             renderCatalog();
             renderAdminTable();
-            pushNoti('ပစ္စည်းသစ် တင်ပြီးပါပြီ', `${seller} ဆိုင်မှ "${name}" ကို ထည့်သွင်းပြီးပါပြီ။`);
+            pushNoti('ပစ္စည်းသစ် တင်ပြီးပါပြီ', `${seller} (${category}) မှ "${name}" ကို ထည့်သွင်းပြီးပါပြီ။`);
         }
 
         // --- AGENT / RESELLER SYSTEM ---
@@ -612,8 +685,10 @@
                     </div>
                 `;
             }).join('');
+            const commission2 = calculateCommission2Percent(totalPrice);
             container.innerHTML = items || '<p class="text-slate-400 text-center py-4">ခြင်းတောင်းထဲ ပစ္စည်းမရှိပါ။</p>';
             document.getElementById('checkoutTotalText').innerText = `${totalPrice.toLocaleString()} MMK`;
+            document.getElementById('checkoutCommissionText').innerText = `${commission2.toLocaleString()} MMK`;
         }
 
         async function submitOrderToSheet(e) {
@@ -640,13 +715,25 @@
                 if (p) totalPrice += p.price * qty;
             }
 
+            const platformFee2Percent = calculateCommission2Percent(totalPrice);
             const ordercode = 'AJC-' + Math.floor(100000 + Math.random() * 900000);
-            const payload = { ordercode, customerName: name, phone, address, payment, items: itemSummary, sellers: sellersList, total: totalPrice, agentRef: currentAgentRef || '-' };
+            const payload = {
+                ordercode,
+                customerName: name,
+                phone,
+                address,
+                payment,
+                items: itemSummary,
+                sellers: sellersList,
+                total: totalPrice,
+                platformFee2Percent,
+                agentRef: currentAgentRef || '-'
+            };
 
             btn.disabled = true; btn.innerText = 'မှာယူနေပါသည်...';
             try {
                 await fetch(ORDERS_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-                pushNoti('Order တင်ပြီးပါပြီ', `Order ID: ${ordercode} ကို အောင်မြင်စွာ တင်ပြီးပါပြီ။`);
+                pushNoti('Order တင်ပြီးပါပြီ', `Order ID: ${ordercode} (2% Fee: ${platformFee2Percent.toLocaleString()} MMK)`);
                 cart = {}; updateCartUI(); closeCheckoutModal(); switchTab('orders');
             } catch (err) { alert('Order တင်ရခက်ခဲနေပါသည်။'); }
             finally { btn.disabled = false; btn.innerText = 'မှာယူမည် အတည်ပြုပါ'; }
@@ -712,7 +799,7 @@
                         name,
                         price: Number(String(pIdx !== -1 ? cols[pIdx] || '0' : '0').replace(/[^0-9.]/g, '')) || 0,
                         stock: Number(String(sIdx !== -1 ? cols[sIdx] || '0' : '0').replace(/[^0-9.]/g, '')) || 0,
-                        category: (cIdx !== -1 && cols[cIdx]) ? cols[cIdx].trim() : 'လူသုံးကုန်',
+                        category: (cIdx !== -1 && cols[cIdx]) ? cols[cIdx].trim() : 'လူသုံးကုန်နှင့် အလှကုန်',
                         imageUrl: (iIdx !== -1 && cols[iIdx]) ? cols[iIdx].trim() : ''
                     };
                 }).filter(Boolean);
@@ -751,6 +838,7 @@
         function renderCategoryFilters() {
             const container = document.getElementById('categoryFilters');
             const cats = [...new Set([...DEFAULT_CATEGORIES, ...products.map(p => p.category).filter(Boolean)])];
+            document.getElementById('totalCategoriesCount').innerText = Math.max(0, cats.length - 1);
             container.innerHTML = cats.map(cat => `
                 <li><button onclick="setCategory('${escapeAttr(cat)}')" class="px-3.5 py-1.5 rounded-full font-semibold text-xs ${activeCategory === cat ? 'bg-brand-primary text-white shadow-2xs' : 'bg-white text-slate-600 border border-slate-200/80'}">${escapeHtml(cat)}</button></li>
             `).join('');
@@ -762,7 +850,7 @@
             const q = document.getElementById('searchInput').value.toLowerCase().trim();
             const filtered = products.filter(p =>
                 (activeCategory === 'အားလုံး' || p.category === activeCategory) &&
-                (!q || p.name.toLowerCase().includes(q) || (p.seller || '').toLowerCase().includes(q))
+                (!q || p.name.toLowerCase().includes(q) || (p.seller || '').toLowerCase().includes(q) || (p.category || '').toLowerCase().includes(q))
             );
             document.getElementById('catalogCountBadge').innerText = `${filtered.length} items`;
             if (!filtered.length) { grid.innerHTML = ''; empty.classList.remove('hidden'); return; }
@@ -779,6 +867,7 @@
                         <div class="p-3 pt-1.5 space-y-2 flex flex-col flex-grow justify-between">
                             <div>
                                 <span class="text-[10px] font-bold text-amber-600 block truncate"><i class="fa-solid fa-store mr-0.5"></i> ${escapeHtml(p.seller || 'Official')}</span>
+                                <span class="text-[9px] text-slate-400 block truncate">${escapeHtml(p.category || '')}</span>
                                 <h3 class="text-xs font-bold text-slate-900 line-clamp-2 mt-0.5 leading-snug">${escapeHtml(p.name)}</h3>
                             </div>
                             <div class="flex items-center justify-between pt-1.5 border-t border-slate-100">
@@ -805,25 +894,31 @@
             const tbody = document.getElementById('adminTableBody'), empty = document.getElementById('adminEmptyState');
             if (!products.length) { tbody.innerHTML = ''; empty.classList.remove('hidden'); updateSummaryCounters(); return; }
             empty.classList.add('hidden');
-            tbody.innerHTML = products.map(p => `
+            tbody.innerHTML = products.map(p => {
+                const fee2 = calculateCommission2Percent(Number(p.price) || 0);
+                return `
                 <tr class="hover:bg-slate-50">
                     <td class="py-2.5 px-3"><div class="w-8 h-8 rounded-xl bg-slate-100 overflow-hidden flex items-center justify-center text-slate-400">${p.imageUrl ? `<img src="${escapeAttr(p.imageUrl)}" class="w-full h-full object-cover">` : `<i class="fa-solid fa-image text-xs"></i>`}</div></td>
-                    <td class="py-2.5 px-3"><div class="font-semibold text-slate-900">${escapeHtml(p.name)}</div><div class="text-[10px] text-amber-700">${escapeHtml(p.seller || 'Official')}</div></td>
+                    <td class="py-2.5 px-3"><div class="font-semibold text-slate-900">${escapeHtml(p.name)}</div><div class="text-[10px] text-amber-700">${escapeHtml(p.seller || 'Official')} · 2% Fee: ${fee2.toLocaleString()}</div></td>
                     <td class="py-2.5 px-3 font-bold text-slate-800">${Number(p.price).toLocaleString()}</td>
                     <td class="py-2.5 px-3 text-right whitespace-nowrap space-x-1">
                         <button onclick="editProduct('${escapeAttr(p.id)}')" class="px-2 py-1 bg-slate-100 rounded-lg text-slate-700"><i class="fa-solid fa-pen text-[10px]"></i></button>
                         <button onclick="deleteProduct('${escapeAttr(p.id)}')" class="px-2 py-1 bg-rose-50 rounded-lg text-rose-600"><i class="fa-solid fa-trash text-[10px]"></i></button>
                     </td>
                 </tr>
-            `).join('');
+            `;
+            }).join('');
             updateSummaryCounters();
         }
         function updateSummaryCounters() {
             document.getElementById('totalItemsCount').innerText = products.length;
-            document.getElementById('outOfStockCount').innerText = products.filter(p => Number(p.stock) <= 0).length;
+            const totalCatalogVal = products.reduce((sum, p) => sum + ((Number(p.price) || 0) * (Number(p.stock) || 1)), 0);
+            const estFee = calculateCommission2Percent(totalCatalogVal);
+            document.getElementById('estimatedPlatformFee').innerText = `${estFee.toLocaleString()}`;
         }
         function openProductModal(isEdit = false) {
             document.getElementById('productForm').reset(); document.getElementById('editProductId').value = '';
+            document.getElementById('adminCustomCategory').classList.add('hidden'); document.getElementById('adminCustomCategory').value = '';
             document.getElementById('imagePreviewContainer').classList.add('hidden'); currentUploadedBase64 = '';
             document.getElementById('modalTitle').innerText = isEdit ? 'ပစ္စည်းပြင်ဆင်ရန်' : 'ပစ္စည်းအသစ် ထည့်ရန်';
             document.getElementById('productModal').classList.remove('hidden');
@@ -837,7 +932,7 @@
         function handleProductSubmit(e) {
             e.preventDefault();
             const id = document.getElementById('editProductId').value, seller = document.getElementById('inputSeller').value.trim() || 'Arigato Official';
-            const name = document.getElementById('inputName').value.trim(), category = document.getElementById('inputCategory').value;
+            const name = document.getElementById('inputName').value.trim(), category = resolveCategoryValue('inputCategory', 'adminCustomCategory');
             const price = Number(document.getElementById('inputPrice').value) || 0, stock = Number(document.getElementById('inputStock').value) || 0;
             const finalImage = currentUploadedBase64 || document.getElementById('inputImageUrl').value.trim() || '';
             if (id) { products = products.map(p => p.id === id ? { ...p, seller, name, category, price, stock, imageUrl: finalImage } : p); }
@@ -848,7 +943,16 @@
             const p = products.find(prod => prod.id === id); if (!p) return;
             openProductModal(true); document.getElementById('editProductId').value = p.id;
             document.getElementById('inputSeller').value = p.seller || 'Arigato Official'; document.getElementById('inputName').value = p.name;
-            document.getElementById('inputCategory').value = p.category; document.getElementById('inputPrice').value = p.price; document.getElementById('inputStock').value = p.stock;
+            const selectEl = document.getElementById('inputCategory');
+            const optionExists = [...selectEl.options].some(o => o.value === p.category);
+            if (optionExists) {
+                selectEl.value = p.category;
+            } else {
+                selectEl.value = '__CUSTOM__';
+                toggleCustomCategory('admin');
+                document.getElementById('adminCustomCategory').value = p.category || '';
+            }
+            document.getElementById('inputPrice').value = p.price; document.getElementById('inputStock').value = p.stock;
             if (p.imageUrl) {
                 if (String(p.imageUrl).startsWith('data:image')) { currentUploadedBase64 = p.imageUrl; document.getElementById('imagePreview').src = p.imageUrl; document.getElementById('imagePreviewContainer').classList.remove('hidden'); }
                 else { document.getElementById('inputImageUrl').value = p.imageUrl; }
@@ -865,7 +969,10 @@
                 const json = await res.json();
                 const orders = (json && json.orders) ? json.orders : [];
                 if (!orders.length) { listEl.innerHTML = '<div class="py-6 text-center text-slate-400 bg-white rounded-3xl border border-dashed border-slate-200">အမှာစာ မရှိသေးပါ။</div>'; return; }
-                listEl.innerHTML = orders.map(o => `
+                listEl.innerHTML = orders.map(o => {
+                    const totalVal = Number(o.total || 0);
+                    const fee2 = Number(o.platformFee2Percent || calculateCommission2Percent(totalVal));
+                    return `
                     <div class="border border-slate-200/80 rounded-3xl p-3.5 bg-white shadow-2xs space-y-1">
                         <div class="flex items-center justify-between border-b border-slate-100 pb-1.5 mb-1.5">
                             <strong class="text-brand-primary text-xs font-bold">${escapeHtml(o.ordercode || '')}</strong>
@@ -876,9 +983,11 @@
                         <div class="text-slate-500">ငွေချေမှု: <span class="text-slate-700 font-semibold">${escapeHtml(o.payment || '-')}</span></div>
                         ${o.agentRef && o.agentRef !== '-' ? `<div class="text-amber-700 font-semibold">Agent ကိုယ်စားလှယ်: ${escapeHtml(o.agentRef)}</div>` : ''}
                         <div class="pt-1">ပစ္စည်း: <strong class="text-slate-800">${escapeHtml(o.items || '-')}</strong></div>
-                        <div class="text-brand-danger font-extrabold text-right pt-1.5 border-t border-slate-100">စုစုပေါင်း: ${Number(o.total || 0).toLocaleString()} MMK</div>
+                        <div class="text-[11px] text-emerald-700 font-semibold pt-1">Platform 2% Commission: ${fee2.toLocaleString()} MMK</div>
+                        <div class="text-brand-danger font-extrabold text-right pt-1.5 border-t border-slate-100">စုစုပေါင်း: ${totalVal.toLocaleString()} MMK</div>
                     </div>
-                `).join('');
+                `;
+                }).join('');
             } catch (e) { listEl.innerHTML = '<div class="py-4 text-center text-rose-500">Order စာရင်း ဖတ်မရပါ။</div>'; }
         }
 
