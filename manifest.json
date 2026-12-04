@@ -1,0 +1,22 @@
+{
+  "name": "Arigato Japan Collection",
+  "short_name": "ArigatoJC",
+  "start_url": "/customer.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F5F6F8",
+  "theme_color": "#0F172A",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/Nyein2196/arigato-japan-collection/main/1796270225594.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Nyein2196/arigato-japan-collection/main/1796270225594.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
