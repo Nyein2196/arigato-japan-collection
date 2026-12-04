@@ -79,6 +79,13 @@
         <div id="notiEmpty" class="py-6 text-center text-slate-400 text-xs">Notification မရှိသေးပါ။</div>
     </div>
 
+    <!-- Agent Banner (Only shows if referred by Agent) -->
+    <div id="agentRefBanner" class="hidden max-w-md mx-auto w-full px-3.5 pt-2">
+        <div class="bg-amber-50 border border-amber-200 text-amber-900 px-3 py-2 rounded-2xl text-[11px] flex items-center justify-between">
+            <span><i class="fa-solid fa-user-check text-amber-600 mr-1.5"></i> ကိုယ်စားလှယ်: <strong id="agentRefNameDisplay">-</strong> ရဲ့ Link မှတစ်ဆင့် ဝင်ရောက်ထားပါသည်။</span>
+        </div>
+    </div>
+
     <!-- Main Container -->
     <main class="max-w-md mx-auto w-full flex-grow px-3.5 pt-3.5">
 
@@ -170,6 +177,27 @@
                         <i class="fa-solid fa-upload"></i>
                         <input type="file" id="importFileInput" accept=".json" onchange="importBackupData(event)" class="hidden">
                     </label>
+                </div>
+            </div>
+
+            <!-- Agent Link Generator Box -->
+            <div class="bg-white p-3.5 rounded-3xl border border-slate-200/80 shadow-2xs space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xs font-bold text-slate-900"><i class="fa-solid fa-users text-amber-500 mr-1.5"></i> Agent / Reseller Link ထုတ်ပေးရန်</h3>
+                    <span class="text-[10px] bg-amber-100 text-amber-800 font-semibold px-2 py-0.5 rounded-full">Commission 5%</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <input type="text" id="agentCodeInput" placeholder="Agent အမည် (ဥပမာ- AungAung)"
+                           class="flex-1 px-3 py-2 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-brand-primary">
+                    <button onclick="generateAgentLink()" class="px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs rounded-xl transition">
+                        <i class="fa-solid fa-link mr-1"></i> Link ယူမည်
+                    </button>
+                </div>
+                <div id="generatedLinkContainer" class="hidden p-2.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between gap-2">
+                    <input type="text" id="generatedLinkText" readonly class="bg-transparent border-none text-[11px] text-slate-700 w-full focus:outline-none font-mono">
+                    <button onclick="copyGeneratedLink()" class="px-2.5 py-1 bg-brand-primary text-white text-[11px] font-bold rounded-lg whitespace-nowrap">
+                        <i class="fa-solid fa-copy mr-1"></i> ကူးမည်
+                    </button>
                 </div>
             </div>
 
@@ -425,9 +453,11 @@
         let notifications = [];
         let unreadCount = 0;
         let isAdminUnlocked = false;
+        let currentAgentRef = '';
 
         window.onload = function() {
             localStorage.removeItem(LOGO_STORAGE_KEY);
+            checkAgentRefParam();
             loadLogoFromStorage();
             loadProductsFromStorage();
             renderCategoryFilters();
@@ -437,6 +467,34 @@
             loadOrders();
             pushNoti('အသင့်ဖြစ်ပါပြီ', 'ArigatoJapanCollection စနစ် စတင်အလုပ်လုပ်နေပါသည်။', false);
         };
+
+        // --- AGENT / RESELLER SYSTEM ---
+        function checkAgentRefParam() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const ref = urlParams.get('ref');
+            if (ref) {
+                currentAgentRef = ref.trim();
+                document.getElementById('agentRefNameDisplay').innerText = currentAgentRef;
+                document.getElementById('agentRefBanner').classList.remove('hidden');
+            }
+        }
+
+        function generateAgentLink() {
+            const code = document.getElementById('agentCodeInput').value.trim();
+            if (!code) { alert('Agent အမည် ရိုက်ထည့်ပါ'); return; }
+            const baseUrl = window.location.origin + window.location.pathname;
+            const fullLink = `${baseUrl}?ref=${encodeURIComponent(code)}`;
+            document.getElementById('generatedLinkText').value = fullLink;
+            document.getElementById('generatedLinkContainer').classList.remove('hidden');
+        }
+
+        function copyGeneratedLink() {
+            const copyText = document.getElementById('generatedLinkText');
+            copyText.select();
+            copyText.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(copyText.value);
+            showToast('Agent Link ကို Copy ကူးပြီးပါပြီ');
+        }
 
         // --- ADMIN PASSWORD PROTECTION ---
         function openAdminPinModal() {
@@ -591,7 +649,8 @@
                 address,
                 payment,
                 items: itemSummary,
-                total: totalPrice
+                total: totalPrice,
+                agentRef: currentAgentRef || '-'
             };
 
             btn.disabled = true;
@@ -914,6 +973,7 @@
                         <div>ဝယ်သူ: <strong class="text-slate-900">${escapeHtml(o.customerName || '-')}</strong> | ဖုန်း: ${escapeHtml(o.phone || '-')}</div>
                         <div class="text-slate-500">လိပ်စာ: ${escapeHtml(o.address || '-')}</div>
                         <div class="text-slate-500">ငွေချေမှု: <span class="text-slate-700 font-semibold">${escapeHtml(o.payment || '-')}</span></div>
+                        ${o.agentRef && o.agentRef !== '-' ? `<div class="text-amber-700 font-semibold">Agent ကိုယ်စားလှယ်: ${escapeHtml(o.agentRef)}</div>` : ''}
                         <div class="pt-1">ပစ္စည်း: <strong class="text-slate-800">${escapeHtml(o.items || '-')}</strong></div>
                         <div class="text-brand-danger font-extrabold text-right pt-1.5 border-t border-slate-100">
                             စုစုပေါင်း: ${Number(o.total || 0).toLocaleString()} MMK
