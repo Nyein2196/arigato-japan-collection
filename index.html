@@ -296,6 +296,9 @@
                     <button onclick="syncFromGoogleSheet(true)" id="adminSyncSheetBtn" class="flex-1 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold rounded-2xl border border-emerald-200 transition">
                         <i class="fa-solid fa-rotate mr-1"></i> Sheet ဆွဲမည်
                     </button>
+                    <button type="button" onclick="copyAdminDirectLink()" id="adminDirectLinkBtn" class="py-2 px-3 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold rounded-2xl border border-indigo-200 transition">
+                        <i class="fa-solid fa-key mr-1"></i> Admin Link ကူးမည်
+                    </button>
                 </div>
             </div>
 
@@ -1177,6 +1180,14 @@
             }
         }
 
+        function copyAdminDirectLink() {
+            const adminUrl = `${window.location.origin}${window.location.pathname}?admin=1`;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(adminUrl).catch(() => {});
+            }
+            prompt('Admin Link:', adminUrl);
+        }
+
         function openCartFromNav() {
             const totalCount = Object.values(cart).reduce((a, b) => a + b, 0);
             if (totalCount <= 0) {
@@ -1637,14 +1648,18 @@
             const shopQuery = (document.getElementById('sellerShopName')?.value || '').trim().toLowerCase();
             if (!box) return;
 
+            if (!shopQuery) {
+                box.innerHTML = `<p class="text-[11px] text-slate-400 py-1">ကိုယ့်ပစ္စည်းကို ဖျက်ရန် အပေါ်က "ရောင်းသူ / ဆိုင်အမည်" ကို အရင်ရိုက်ထည့်ပါ။</p>`;
+                return;
+            }
+
             const matches = products.filter(p => {
                 if (isOwnStockItem(p)) return false;
-                if (!shopQuery) return true;
-                return String(p.seller || '').toLowerCase().includes(shopQuery);
+                return String(p.seller || '').trim().toLowerCase() === shopQuery;
             });
 
             if (!matches.length) {
-                box.innerHTML = `<p class="text-[11px] text-slate-400 py-1">${shopQuery ? `"${escapeHtml(shopQuery)}" အတွက် ဖျက်နိုင်သော ပစ္စည်း မတွေ့ပါ။` : 'ဖျက်နိုင်သော ရောင်းသူပစ္စည်း မရှိသေးပါ။'}</p>`;
+                box.innerHTML = `<p class="text-[11px] text-slate-400 py-1">"${escapeHtml(shopQuery)}" အမည်ဖြင့် ဖျက်နိုင်သော ပစ္စည်း မတွေ့ပါ။</p>`;
                 return;
             }
 
@@ -1664,6 +1679,11 @@
         async function sellerDeleteItem(id) {
             const target = products.find(p => p.id === id);
             if (!target) return;
+            const shopQuery = (document.getElementById('sellerShopName')?.value || '').trim().toLowerCase();
+            if (!shopQuery || String(target.seller || '').trim().toLowerCase() !== shopQuery) {
+                showToast('မိမိဆိုင်အမည် ကိုက်ညီသော ပစ္စည်းကိုသာ ဖျက်နိုင်ပါသည်။');
+                return;
+            }
             if (!confirm(`"${target.name}" ကို မရောင်းတော့သဖြင့် ဖျက်ရန် သေချာပါသလား?`)) return;
 
             products = products.filter(p => p.id !== id);
@@ -1887,11 +1907,29 @@
         }
 
         function deductCartStock() {
+            var soldEntries = [];
             products = products.map(p => {
                 const orderedQty = cart[p.id] || 0;
-                return orderedQty > 0 ? { ...p, stock: Math.max(0, (Number(p.stock) || 0) - orderedQty) } : p;
+                if (orderedQty > 0) {
+                    soldEntries.push({ name: p.name, qty: orderedQty });
+                    return { ...p, stock: Math.max(0, (Number(p.stock) || 0) - orderedQty) };
+                }
+                return p;
             });
             saveProductsToStorage();
+
+            soldEntries.forEach(entry => {
+                fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'updateStock',
+                        name: entry.name,
+                        qty: entry.qty
+                    })
+                }).catch(() => {});
+            });
         }
 
         async function submitOrderToSheet(e) {
@@ -2222,7 +2260,7 @@
                         ${isSoldOut ? `<span class="absolute top-1 left-1 z-10 px-1.5 py-0.5 rounded bg-rose-600 text-white text-[8px] font-extrabold tracking-wide shadow-2xs">SOLD OUT</span>` : ''}
                         <img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(title)}" class="w-full aspect-square object-contain rounded-lg bg-white p-0.5">
                         <p class="text-[10px] font-bold text-slate-800 line-clamp-2 mt-1 leading-tight">${escapeHtml(title)}</p>
-                        <p class="text-[9px] font-extrabold ${isSoldOut ? 'text-rose-600' : 'text-rose-600'} mt-0.5">${isSoldOut ? 'SOLD OUT' : `${Number(item.price || 0).toLocaleString()} MMK`}</p>
+                        <p class="text-[9px] font-extrabold text-rose-600 mt-0.5">${isSoldOut ? 'SOLD OUT' : `${Number(item.price || 0).toLocaleString()} MMK`}</p>
                     </div>
                 `;
             }).join('');
