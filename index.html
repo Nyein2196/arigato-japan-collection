@@ -562,16 +562,19 @@
                 </button>
             </div>
 
-            <!-- Direct Delete Button for Sellers -->
-            <div class="pt-2 border-t border-slate-100 text-center">
-                <button type="button" id="detailDeleteSelfBtn" onclick="" class="text-rose-600 hover:text-rose-800 text-[11px] font-bold py-1">
-                    <i class="fa-solid fa-trash-can mr-1"></i> ဒီပစ္စည်းသည် မိမိပစ္စည်းဖြစ်ပါက ဖျက်ရန်
+            <!-- Direct Edit & Delete Buttons for Sellers -->
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-center gap-4 text-[11px] font-bold">
+                <button type="button" id="detailEditSelfBtn" onclick="" class="text-brand-primary hover:text-blue-800 py-1">
+                    <i class="fa-solid fa-pen-to-square mr-1"></i> မိမိပစ္စည်း ပြင်ရန်
+                </button>
+                <button type="button" id="detailDeleteSelfBtn" onclick="" class="text-rose-600 hover:text-rose-800 py-1">
+                    <i class="fa-solid fa-trash-can mr-1"></i> မိမိပစ္စည်း ဖျက်ရန်
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Seller Submit & Delete Modal -->
+    <!-- Seller Submit, My Items (Edit & Delete) Modal -->
     <div id="sellerModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4 backdrop-blur-xs">
         <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl relative space-y-3.5 max-h-[90vh] overflow-y-auto">
             <button onclick="closeSellerModal()" class="absolute right-4 top-4 text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-base"></i></button>
@@ -580,9 +583,10 @@
                 <p id="sellerModalSub" class="text-[10px] text-slate-400">ရောင်းရသည့် ပမာဏပေါ်မှ Platform ကော်မရှင် 2% ဖြတ်ယူပါမည်</p>
             </div>
             <form onsubmit="handleSellerProductSubmit(event)" class="space-y-3 text-xs">
+                <input type="hidden" id="editingSellerItemId">
                 <div>
                     <label id="sellerShopLabel" class="block font-semibold text-slate-700 mb-1">ရောင်းသူ / ဆိုင်အမည် *</label>
-                    <input type="text" id="sellerShopName" oninput="renderSellerManageList()" required placeholder="ဥပမာ - Ko Kyaw Mobile / Tokyo Auto" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary">
+                    <input type="text" id="sellerShopName" oninput="renderSellerManageList()" required placeholder="ဥပမာ - Ko Soe / Ko Kyaw Mobile" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary">
                 </div>
                 <div>
                     <label id="sellerBrandLabel" class="block font-semibold text-slate-700 mb-1">Brand / အမှတ်တံဆိပ်</label>
@@ -637,7 +641,7 @@
                     </div>
                     <div>
                         <label id="sellerStockLabel" class="block font-semibold text-slate-700 mb-1">လက်ကျန် *</label>
-                        <input type="number" id="sellerProdStock" min="1" required value="1" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary">
+                        <input type="number" id="sellerProdStock" min="0" required value="1" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary">
                     </div>
                 </div>
                 <div class="space-y-1.5">
@@ -652,18 +656,23 @@
                         <img id="sellerImagePreview" src="" alt="Seller Preview" class="h-24 mx-auto object-contain rounded-lg clear-both">
                     </div>
                 </div>
-                <button type="submit" id="sellerSubmitBtn" class="w-full py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl transition">
-                    <i class="fa-solid fa-upload mr-1"></i> Marketplace တွင် တင်မည်
-                </button>
+                <div class="flex items-center gap-2">
+                    <button type="submit" id="sellerSubmitBtn" class="flex-1 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl transition">
+                        <i class="fa-solid fa-upload mr-1"></i> Marketplace တွင် တင်မည်
+                    </button>
+                    <button type="button" id="sellerCancelEditBtn" onclick="resetSellerFormToNew()" class="hidden px-3 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl transition">
+                        အသစ်တင်ရန်
+                    </button>
+                </div>
             </form>
 
-            <!-- Seller Delete Own Items Section -->
+            <!-- Seller My Items (Edit & Delete Own Items) Section -->
             <div class="pt-3 border-t border-slate-200 space-y-2 text-xs">
                 <div class="flex items-center justify-between">
-                    <span class="font-bold text-slate-800"><i class="fa-solid fa-trash-can text-rose-600 mr-1"></i> မရောင်းတော့သော ပစ္စည်းများ ဖျက်ရန်</span>
-                    <span class="text-[10px] text-slate-400">ရောင်းသူအမည်အလိုက်</span>
+                    <span class="font-bold text-slate-800"><i class="fa-solid fa-boxes-stacked text-amber-600 mr-1"></i> ကိုယ်တင်ထားသော ပစ္စည်းများ (My Items)</span>
+                    <span id="sellerMyItemsCount" class="text-[10px] font-bold text-slate-400">0 items</span>
                 </div>
-                <div id="sellerManageList" class="space-y-1.5 max-h-36 overflow-y-auto"></div>
+                <div id="sellerManageList" class="space-y-1.5 max-h-48 overflow-y-auto"></div>
             </div>
         </div>
     </div>
@@ -869,6 +878,7 @@
         const WELCOME_SEEN_KEY = 'ArigatoJapanCollection_WelcomeSeen_V1';
         const USER_PROFILE_KEY = 'ArigatoJapanCollection_UserProfile_V1';
         const LANG_STORAGE_KEY = 'ArigatoJapanCollection_Lang_V1';
+        const SELLER_NAME_KEY = 'ArigatoJapanCollection_ActiveSeller_V1';
         const PREVIOUS_STORAGE_KEYS = [
             'ArigatoJapanCollection_Market_V6',
             'ArigatoJapanCollection_Market_V5',
@@ -1720,9 +1730,31 @@
                 remarkBox.classList.add('hidden');
             }
 
+            const editSelfBtn = document.getElementById('detailEditSelfBtn');
+            if (editSelfBtn) {
+                editSelfBtn.onclick = function() {
+                    if (isOwnStockItem(p)) {
+                        alert('ကိုယ်ပိုင်စတော့ (Own Stock) ပစ္စည်းကို Admin Panel မှ ပြင်ဆင်ပါ။');
+                        return;
+                    }
+                    const shopConfirm = prompt(`"${title}" ကို ပြင်ဆင်ရန် ရောင်းသူ/ဆိုင်အမည် (ဥပမာ - ${sellerName}) ရိုက်ထည့်ပါ:`);
+                    if (!shopConfirm) return;
+                    if (shopConfirm.trim().toLowerCase() === sellerName.toLowerCase()) {
+                        closeProductDetailModal();
+                        openSellerModal(p.id, shopConfirm.trim());
+                    } else {
+                        alert('ဆိုင်အမည် မကိုက်ညီသဖြင့် ပြင်ဆင်၍မရပါ!');
+                    }
+                };
+            }
+
             const selfDeleteBtn = document.getElementById('detailDeleteSelfBtn');
             if (selfDeleteBtn) {
                 selfDeleteBtn.onclick = function() {
+                    if (isOwnStockItem(p)) {
+                        alert('ကိုယ်ပိုင်စတော့ (Own Stock) ပစ္စည်းကို Admin Panel မှ ဖျက်ပါ။');
+                        return;
+                    }
                     const shopConfirm = prompt(`"${title}" ကို ဖျက်ရန် ရောင်းသူ/ဆိုင်အမည် (ဥပမာ - ${sellerName}) ရိုက်ထည့်ပါ:`);
                     if (!shopConfirm) return;
                     if (shopConfirm.trim().toLowerCase() === sellerName.toLowerCase()) {
@@ -1759,19 +1791,95 @@
         }
         function closeProductDetailModal() { document.getElementById('productDetailModal').classList.add('hidden'); }
 
-        // --- SELLER SUBMISSION & DELETE ---
-        function openSellerModal() {
-            if (document.getElementById('sellerProdBrand')) document.getElementById('sellerProdBrand').value = '';
-            if (document.getElementById('sellerProdRemark')) document.getElementById('sellerProdRemark').value = '';
+        // --- SELLER SUBMISSION, MY ITEMS, EDIT & DELETE ---
+        function resetSellerFormToNew(keepShopName = true) {
+            const currentShop = keepShopName ? (document.getElementById('sellerShopName')?.value || '') : '';
+            document.getElementById('editingSellerItemId').value = '';
+            if (!keepShopName) document.getElementById('sellerShopName').value = '';
+            else document.getElementById('sellerShopName').value = currentShop;
+            document.getElementById('sellerProdBrand').value = '';
+            document.getElementById('sellerProdName').value = '';
+            document.getElementById('sellerProdRemark').value = '';
+            document.getElementById('sellerProdCategory').value = 'For you';
             document.getElementById('sellerCustomCategory').classList.add('hidden');
             document.getElementById('sellerCustomCategory').value = '';
+            document.getElementById('sellerProdPrice').value = '';
+            document.getElementById('sellerProdStock').value = '1';
             document.getElementById('sellerProdFile').value = '';
             document.getElementById('sellerProdImg').value = '';
             sellerUploadedBase64 = '';
             document.getElementById('sellerImagePreviewContainer').classList.add('hidden');
+            document.getElementById('sellerSubmitBtn').innerHTML = currentLang === 'en'
+                ? '<i class="fa-solid fa-upload mr-1"></i> Publish to Marketplace'
+                : '<i class="fa-solid fa-upload mr-1"></i> Marketplace တွင် တင်မည်';
+            document.getElementById('sellerCancelEditBtn').classList.add('hidden');
+        }
+
+        function openSellerModal(editId = '', presetSellerName = '') {
+            resetSellerFormToNew(false);
+            let savedSeller = presetSellerName;
+            if (!savedSeller) {
+                try { savedSeller = localStorage.getItem(SELLER_NAME_KEY) || ''; } catch (_) {}
+            }
+            if (savedSeller) {
+                document.getElementById('sellerShopName').value = savedSeller;
+            }
+
+            if (editId) {
+                const target = products.find(p => p.id === editId);
+                if (target) {
+                    loadItemIntoSellerForm(target);
+                }
+            }
+
             renderSellerManageList();
             document.getElementById('sellerModal').classList.remove('hidden');
         }
+
+        function loadItemIntoSellerForm(p) {
+            document.getElementById('editingSellerItemId').value = p.id;
+            document.getElementById('sellerShopName').value = p.seller || '';
+            document.getElementById('sellerProdBrand').value = p.brand || '';
+            document.getElementById('sellerProdName').value = p.name || '';
+            document.getElementById('sellerProdRemark').value = p.remark || '';
+
+            const catSel = document.getElementById('sellerProdCategory');
+            if ([...catSel.options].some(o => o.value === p.category)) {
+                catSel.value = p.category;
+                document.getElementById('sellerCustomCategory').classList.add('hidden');
+                document.getElementById('sellerCustomCategory').value = '';
+            } else {
+                catSel.value = '__CUSTOM__';
+                toggleCustomCategory('seller');
+                document.getElementById('sellerCustomCategory').value = p.category || '';
+            }
+
+            document.getElementById('sellerProdPrice').value = Number(p.price || 0);
+            document.getElementById('sellerProdStock').value = Number(p.stock || 0);
+
+            sellerUploadedBase64 = '';
+            document.getElementById('sellerProdFile').value = '';
+            document.getElementById('sellerProdImg').value = '';
+            if (p.imageUrl) {
+                if (String(p.imageUrl).startsWith('data:image')) {
+                    sellerUploadedBase64 = p.imageUrl;
+                    document.getElementById('sellerImagePreview').src = p.imageUrl;
+                    document.getElementById('sellerImagePreviewContainer').classList.remove('hidden');
+                } else {
+                    document.getElementById('sellerProdImg').value = p.imageUrl;
+                    document.getElementById('sellerImagePreview').src = p.imageUrl;
+                    document.getElementById('sellerImagePreviewContainer').classList.remove('hidden');
+                }
+            } else {
+                document.getElementById('sellerImagePreviewContainer').classList.add('hidden');
+            }
+
+            document.getElementById('sellerSubmitBtn').innerHTML = currentLang === 'en'
+                ? '<i class="fa-solid fa-check mr-1"></i> Save Changes'
+                : '<i class="fa-solid fa-check mr-1"></i> ပြင်ဆင်ချက် သိမ်းမည်';
+            document.getElementById('sellerCancelEditBtn').classList.remove('hidden');
+        }
+
         function closeSellerModal() { document.getElementById('sellerModal').classList.add('hidden'); }
         async function handleSellerFileSelect(e) {
             const file = e.target.files && e.target.files[0];
@@ -1798,11 +1906,18 @@
         }
         function renderSellerManageList() {
             const box = document.getElementById('sellerManageList');
-            const shopQuery = (document.getElementById('sellerShopName')?.value || '').trim().toLowerCase();
+            const countBadge = document.getElementById('sellerMyItemsCount');
+            const shopRaw = (document.getElementById('sellerShopName')?.value || '').trim();
+            const shopQuery = shopRaw.toLowerCase();
             if (!box) return;
 
+            if (shopRaw) {
+                try { localStorage.setItem(SELLER_NAME_KEY, shopRaw); } catch (_) {}
+            }
+
             if (!shopQuery) {
-                box.innerHTML = `<p class="text-[11px] text-slate-400 py-2">ကိုယ့်ပစ္စည်းကို ဖျက်ရန် အပေါ်က "ရောင်းသူ / ဆိုင်အမည်" ကို အရင်ရိုက်ထည့်ပါ။</p>`;
+                if (countBadge) countBadge.innerText = '0 items';
+                box.innerHTML = `<p class="text-[11px] text-slate-400 py-2">ကိုယ်တင်ထားတဲ့ ပစ္စည်းများကို ကြည့်ရန်၊ ပြင်ရန် (Edit) နှင့် ဖျက်ရန် (Delete) အပေါ်က "ရောင်းသူ / ဆိုင်အမည်" (ဥပမာ — Ko Soe) ကို ရိုက်ထည့်ပါ။</p>`;
                 return;
             }
 
@@ -1811,33 +1926,55 @@
                 return String(p.seller || '').trim().toLowerCase() === shopQuery;
             });
 
+            if (countBadge) countBadge.innerText = `${matches.length} items`;
+
             if (!matches.length) {
-                box.innerHTML = `<p class="text-[11px] text-slate-400 py-2">"${escapeHtml(shopQuery)}" အမည်ဖြင့် ဖျက်နိုင်သော ပစ္စည်း မတွေ့ပါ။</p>`;
+                box.innerHTML = `<p class="text-[11px] text-slate-400 py-2">"${escapeHtml(shopRaw)}" အမည်ဖြင့် တင်ထားသော ပစ္စည်း မရှိသေးပါ။</p>`;
                 return;
             }
 
-            box.innerHTML = matches.map(p => `
-                <div class="flex items-center justify-between gap-2 bg-rose-50/40 border border-rose-200/70 rounded-xl px-3 py-2">
-                    <div class="min-w-0">
-                        <p class="font-bold text-slate-900 text-xs truncate">${escapeHtml(p.name)}</p>
-                        <p class="text-[10px] text-slate-500 truncate">${escapeHtml(p.seller || 'Seller')} · ${Number(p.price || 0).toLocaleString()} MMK · လက်ကျန် ${Number(p.stock || 0)}</p>
+            box.innerHTML = matches.map(p => {
+                const stockNum = Number(p.stock || 0);
+                return `
+                <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200/80 rounded-xl px-2.5 py-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <img src="${escapeAttr(getProductImageSrc(p.imageUrl))}" alt="${escapeAttr(p.name)}" class="w-9 h-9 rounded-lg object-cover bg-white border border-slate-100 flex-shrink-0">
+                        <div class="min-w-0">
+                            <p class="font-bold text-slate-900 text-xs truncate">${escapeHtml(p.name)}</p>
+                            <p class="text-[10px] text-slate-500 truncate">${escapeHtml(p.seller || 'Seller')} · ${Number(p.price || 0).toLocaleString()} MMK · ${stockNum <= 0 ? 'SOLD OUT' : `ကျန် ${stockNum}`}</p>
+                        </div>
                     </div>
-                    <button type="button" onclick="sellerDeleteItem('${escapeAttr(p.id)}')"
-                            class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl text-[11px] flex-shrink-0 transition">
-                        <i class="fa-solid fa-trash mr-1"></i> ဖျက်မည်
-                    </button>
+                    <div class="flex items-center gap-1 flex-shrink-0">
+                        <button type="button" onclick="loadItemIntoSellerForm(products.find(x => x.id === '${escapeAttr(p.id)}'))"
+                                class="px-2.5 py-1.5 bg-blue-50 hover:bg-blue-100 text-brand-primary font-bold rounded-xl text-[11px] transition">
+                            <i class="fa-solid fa-pen mr-0.5"></i> ပြင်မည်
+                        </button>
+                        <button type="button" onclick="sellerDeleteItem('${escapeAttr(p.id)}', '${escapeAttr(shopRaw)}')"
+                                class="px-2.5 py-1.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl text-[11px] transition">
+                            <i class="fa-solid fa-trash mr-0.5"></i> ဖျက်မည်
+                        </button>
+                    </div>
                 </div>
-            `).join('');
+            `;
+            }).join('');
         }
         async function sellerDeleteItem(id, optionalSellerName = '') {
             const target = products.find(p => p.id === id);
             if (!target) return;
+            if (isOwnStockItem(target)) {
+                showToast('ကိုယ်ပိုင်စတော့ ပစ္စည်းကို ဖျက်ခွင့် မရှိပါ။');
+                return;
+            }
             const shopQuery = optionalSellerName || (document.getElementById('sellerShopName')?.value || '').trim();
             if (!shopQuery || String(target.seller || '').trim().toLowerCase() !== shopQuery.toLowerCase()) {
                 showToast('မိမိဆိုင်အမည် ကိုက်ညီသော ပစ္စည်းကိုသာ ဖျက်နိုင်ပါသည်။');
                 return;
             }
             if (!confirm(`"${target.name}" ကို မရောင်းတော့သဖြင့် ဖျက်ရန် သေချာပါသလား?`)) return;
+
+            if (document.getElementById('editingSellerItemId')?.value === id) {
+                resetSellerFormToNew(true);
+            }
 
             products = products.filter(p => p.id !== id);
             delete cart[id];
@@ -1864,17 +2001,64 @@
         }
         async function handleSellerProductSubmit(e) {
             e.preventDefault();
+            const editingId = (document.getElementById('editingSellerItemId')?.value || '').trim();
             const seller = document.getElementById('sellerShopName').value.trim() || 'Partner Seller';
             const brand = (document.getElementById('sellerProdBrand')?.value || '').trim();
             const name = document.getElementById('sellerProdName').value.trim();
             const remark = (document.getElementById('sellerProdRemark')?.value || '').trim();
             const category = resolveCategoryValue('sellerProdCategory', 'sellerCustomCategory');
             const price = Number(document.getElementById('sellerProdPrice').value) || 0;
-            const stock = Number(document.getElementById('sellerProdStock').value) || 1;
+            const stock = Math.max(0, Number(document.getElementById('sellerProdStock').value) || 0);
             const rawImg = sellerUploadedBase64 || document.getElementById('sellerProdImg').value.trim() || '';
             const sheetImg = String(rawImg).startsWith('data:image') ? '' : rawImg;
 
+            try { localStorage.setItem(SELLER_NAME_KEY, seller); } catch (_) {}
             if (brand) addBrandName(brand);
+
+            if (editingId) {
+                const existing = products.find(p => p.id === editingId);
+                if (!existing) {
+                    showToast('ပြင်ဆင်မည့် ပစ္စည်းကို ရှာမတွေ့ပါ။');
+                    return;
+                }
+                const oldName = existing.name;
+                const oldSeller = existing.seller || seller;
+                const finalImg = rawImg || existing.imageUrl || '';
+
+                products = products.map(p => p.id === editingId
+                    ? { ...p, seller, brand, stockType: 'seller', name, remark, category, price, stock, imageUrl: finalImg }
+                    : p
+                );
+                saveProductsToStorage();
+                resetSellerFormToNew(true);
+                renderUserViews();
+                renderAdminTable();
+                renderSellerManageList();
+
+                try {
+                    await fetch(SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            action: 'updateProduct',
+                            id: editingId,
+                            oldName,
+                            newSeller: seller,
+                            seller: oldSeller,
+                            name,
+                            remark,
+                            category,
+                            price,
+                            stock,
+                            imageUrl: String(finalImg).startsWith('data:image') ? '' : finalImg
+                        })
+                    });
+                } catch (_) {}
+
+                pushNoti(currentLang === 'en' ? 'Item Updated' : 'ပစ္စည်း ပြင်ဆင်ပြီးပါပြီ', `${seller} — "${name}"`);
+                return;
+            }
 
             const localItem = {
                 id: 'seller_' + Date.now(),
@@ -1883,9 +2067,10 @@
 
             products.unshift(localItem);
             saveProductsToStorage();
-            closeSellerModal();
+            resetSellerFormToNew(true);
             renderUserViews();
             renderAdminTable();
+            renderSellerManageList();
 
             try {
                 await fetch(SCRIPT_URL, {
@@ -2705,7 +2890,7 @@
                 document.getElementById('imagePreviewContainer').classList.remove('hidden');
             } catch (_) { showToast(currentLang === 'en' ? 'Unable to read image.' : 'ပုံဖတ်ရာတွင် အခက်အခဲရှိပါသည်။'); }
         }
-        function handleProductSubmit(e) {
+        async function handleProductSubmit(e) {
             e.preventDefault();
             const id = document.getElementById('editProductId').value;
             const stockType = document.getElementById('inputStockType').value || 'own';
@@ -2718,9 +2903,34 @@
             const finalImage = currentUploadedBase64 || document.getElementById('inputImageUrl').value.trim() || '';
 
             if (brand) addBrandName(brand);
-            if (id) { products = products.map(p => p.id === id ? { ...p, seller, brand, stockType, name, remark, category, price, stock, imageUrl: finalImage } : p); }
+            if (id) {
+                const prevItem = products.find(p => p.id === id);
+                const oldName = prevItem ? prevItem.name : name;
+                const oldSeller = prevItem ? (prevItem.seller || seller) : seller;
+                products = products.map(p => p.id === id ? { ...p, seller, brand, stockType, name, remark, category, price, stock, imageUrl: finalImage } : p);
+                try {
+                    await fetch(SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            action: 'updateProduct',
+                            id,
+                            oldName,
+                            newSeller: seller,
+                            seller: oldSeller,
+                            name,
+                            remark,
+                            category,
+                            price,
+                            stock,
+                            imageUrl: String(finalImage).startsWith('data:image') ? '' : finalImage
+                        })
+                    });
+                } catch (_) {}
+            }
             else { products.unshift({ id: 'local_' + Date.now(), seller, brand, stockType, name, remark, category, price, stock, imageUrl: finalImage }); }
-            saveProductsToStorage(); closeProductModal(); renderUserViews(); renderAdminTable();
+            saveProductsToStorage(); closeProductModal(); renderUserViews(); renderAdminTable(); renderSellerManageList();
         }
         function editProduct(id) {
             const p = products.find(prod => prod.id === id); if (!p) return;
