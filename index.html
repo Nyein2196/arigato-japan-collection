@@ -793,19 +793,7 @@
             'bg-cyan-800 text-white'
         ];
 
-        const BASE_SUB_ITEMS = [
-            { id: 'sub_moto', seller: 'Arigato Official', brand: '', stockType: 'own', name: 'Motorcycles', myName: 'မော်တော်ဆိုင်ကယ်', category: 'Motorcycles & Powersports', price: 1250000, stock: 5, imageUrl: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=240&q=75' },
-            { id: 'sub_emoto', seller: 'Arigato Official', brand: '', stockType: 'own', name: 'Electric Motorcycles', myName: 'လျှပ်စစ်ဆိုင်ကယ်', category: 'Motorcycles & Powersports', price: 1650000, stock: 4, imageUrl: 'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=240&q=75' },
-            { id: 'sub_air', seller: 'Japan Auto Myanmar', brand: '', stockType: 'seller', name: 'Aircraft & Vehicles', myName: 'ယာဉ်နှင့်ဒရုန်း', category: 'Automotive', price: 850000, stock: 3, imageUrl: 'https://images.unsplash.com/photo-1527977966376-1c8408f9f108?w=240&q=75' },
-            { id: 'sub_apparel', seller: 'Arigato Official', brand: '', stockType: 'own', name: 'Apparel & Clothing', myName: 'ဝတ်စုံနှင့်အဝတ်အထည်', category: "Men's Clothing", price: 85000, stock: 12, imageUrl: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=240&q=75' },
-            { id: 'sub_helmet', seller: 'Moto Gear Hub', brand: '', stockType: 'seller', name: 'Helmets & Protection', myName: 'ဆောင်းဦးထုပ်နှင့်ကာကွယ်', category: 'Motorcycles & Powersports', price: 45000, stock: 10, imageUrl: 'https://images.unsplash.com/photo-1558611848-73f7eb4001a1?w=240&q=75' },
-            { id: 'sub_kart', seller: 'Arigato Official', brand: '', stockType: 'own', name: 'Karts & Scooters', myName: 'စကူတာနှင့်ဂိုကတ်', category: 'Sports & Outdoors', price: 350000, stock: 6, imageUrl: 'https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=240&q=75' },
-            { id: 'sub_atv', seller: 'Japan Auto Myanmar', brand: '', stockType: 'seller', name: 'ATV/UTV/SSV', myName: 'လေးဘီးဆိုင်ကယ်', category: 'Automotive', price: 2800000, stock: 2, imageUrl: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=240&q=75' },
-            { id: 'sub_tools', seller: 'Auto Parts Pro', brand: '', stockType: 'seller', name: 'Diagnostic & Repair Tools', myName: 'ပြင်ဆင်ရေးကိရိယာ', category: 'Tools & Home Improvement', price: 65000, stock: 15, imageUrl: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=240&q=75' },
-            { id: 'sub_wheels', seller: 'Auto Parts Pro', brand: '', stockType: 'seller', name: 'Wheels & Tires', myName: 'တာယာနှင့်ဘီး', category: 'Automotive', price: 120000, stock: 8, imageUrl: 'https://images.unsplash.com/photo-1578844251758-2f71da64c96f?w=240&q=75' },
-            { id: 'sub_guards', seller: 'Arigato Official', brand: '', stockType: 'own', name: 'Protection & Guards', myName: 'အကာအကွယ်ပစ္စည်း', category: 'Tools & Home Improvement', price: 35000, stock: 20, imageUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=240&q=75' },
-            { id: 'sub_luggage', seller: 'Arigato Official', brand: '', stockType: 'own', name: 'Luggage & Bags', myName: 'ခရီးဆောင်အိတ်', category: 'Bags & Luggage', price: 55000, stock: 9, imageUrl: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=240&q=75' }
-        ];
+        const BASE_SUB_ITEMS = [];
 
         const I18N = {
             my: {
@@ -1303,6 +1291,7 @@
             renderOrdersList();
         }
         function toggleOrderDelivered(orderKey) {
+            if (!isAdminUnlocked) { openAdminPinModal(); return; }
             const set = getDeliveredSet();
             let isNowDelivered = false;
             if (set.has(orderKey)) {
@@ -1321,6 +1310,7 @@
             }).catch(() => {});
         }
         function deleteOrderItem(orderKey) {
+            if (!isAdminUnlocked) { openAdminPinModal(); return; }
             if (!confirm(`"${orderKey}" Order ကို စာရင်းထဲမှ ဖျက်ရန် သေချာပါသလား?`)) return;
             const delSet = getDeletedSet();
             delSet.add(orderKey);
@@ -1334,6 +1324,7 @@
             }).catch(() => {});
         }
         function restoreDeletedOrders() {
+            if (!isAdminUnlocked) { openAdminPinModal(); return; }
             saveDeletedSet(new Set());
             renderOrdersList();
             showToast('ဖျက်ထားသော Order များကို ပြန်ဖော်ပြီးပါပြီ');
@@ -1341,6 +1332,22 @@
         function renderOrdersList() {
             const listEl = document.getElementById('ajcOrdersList');
             if (!listEl) return;
+
+            if (!isAdminUnlocked) {
+                listEl.innerHTML = `
+                    <div class="py-6 px-4 text-center text-slate-500 bg-white rounded-3xl border border-slate-200 space-y-2.5">
+                        <div class="w-10 h-10 mx-auto rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-sm">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                        <p class="font-bold text-slate-800 text-xs">${currentLang === 'en' ? 'Only Admin can view orders and transfer slips' : 'ငွေလွှဲ Slip နှင့် အမှာစာ အပြည့်အစုံကို Admin သာ ကြည့်ရှုနိုင်ပါသည်'}</p>
+                        <p class="text-[11px] text-slate-400">${currentLang === 'en' ? 'Restricted to protect buyer payment slips.' : 'အခြား User များ ငွေလွှဲ Slip များ မမြင်စေရန် ကန့်သတ်ထားပါသည်။'}</p>
+                        <button type="button" onclick="openAdminPinModal()" class="px-4 py-2 bg-brand-primary hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition">
+                            <i class="fa-solid fa-shield-halved mr-1"></i> ${currentLang === 'en' ? 'Admin Sign In' : 'Admin ဝင်ရောက်ကြည့်ရှုရန်'}
+                        </button>
+                    </div>
+                `;
+                return;
+            }
 
             const deliveredSet = getDeliveredSet();
             const deletedSet = getDeletedSet();
@@ -1700,7 +1707,14 @@
         function verifyAdminPin(e) {
             e.preventDefault();
             if (document.getElementById('adminPinInput').value === ADMIN_PASSWORD) {
-                isAdminUnlocked = true; closeAdminPinModal(); switchTab('admin', true); showToast(currentLang === 'en' ? 'Admin unlocked' : 'Admin Panel ဖွင့်ပြီးပါပြီ');
+                isAdminUnlocked = true;
+                closeAdminPinModal();
+                if (!document.getElementById('ordersSection').classList.contains('hidden')) {
+                    renderOrdersList();
+                } else {
+                    switchTab('admin', true);
+                }
+                showToast(currentLang === 'en' ? 'Admin unlocked' : 'Admin Panel ဖွင့်ပြီးပါပြီ');
             } else { document.getElementById('adminPinError').classList.remove('hidden'); }
         }
         function goToCustomerView() { switchTab('catalog'); showToast(currentLang === 'en' ? 'Switched to Buyer View' : 'ဝယ်သူ View သို့ ပြောင်းလိုက်ပါပြီ'); }
@@ -2100,8 +2114,8 @@
             const combined = activeSubTab === 'brand' && customBrands.length
                 ? customBrands.map((bName, i) => {
                     const sample = rotatedSubs[i % rotatedSubs.length];
-                    return { ...sample, id: `brand_${encodeURIComponent(bName)}_${sample.id}`, seller: bName, brand: bName, name: `${bName} ${sample.name}`, myName: `${bName} ${sample.myName}` };
-                })
+                    return sample ? { ...sample, id: `brand_${encodeURIComponent(bName)}_${sample.id}`, seller: bName, brand: bName, name: `${bName} ${sample.name}`, myName: `${bName} ${sample.myName}` } : null;
+                }).filter(Boolean)
                 : [...catMatchedProducts, ...rotatedSubs];
 
             const filtered = combined.filter(item => {
@@ -2264,6 +2278,10 @@
 
         async function loadOrders() {
             const listEl = document.getElementById('ajcOrdersList'); if (!listEl) return;
+            if (!isAdminUnlocked) {
+                renderOrdersList();
+                return;
+            }
             listEl.innerHTML = `<div class="py-4 text-center text-slate-400">${currentLang === 'en' ? 'Loading orders...' : 'Order များ ဆွဲယူနေပါသည်...'}</div>`;
             try {
                 const res = await fetch(ORDERS_URL + '?t=' + Date.now());
