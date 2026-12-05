@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel — ArigatoJapanCollection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            primary: '#2563EB',
+                            danger: '#DC2626',
+                            surface: '#F4F5F7'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-surface text-slate-900 min-h-screen pb-20">
+
+    <!-- Top Header -->
+    <header class="bg-slate-900 text-white sticky top-0 z-30 px-4 py-3 shadow-sm">
+        <div class="max-w-2xl mx-auto flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-xl bg-brand-primary flex items-center justify-center font-extrabold text-xs flex-shrink-0">
+                    AJ
+                </div>
+                <div class="min-w-0">
+                    <h1 class="text-sm font-extrabold truncate">ArigatoJapanCollection · Admin</h1>
+                    <p class="text-[10px] text-slate-300 truncate">ပစ္စည်းစာရင်း၊ ရောင်းသူပစ္စည်းနှင့် အော်ဒါများ စီမံရန်</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5 flex-shrink-0">
+                <a href="index.html" class="px-2.5 py-1.5 bg-white/10 hover:bg-white/20 rounded-xl text-[11px] font-bold transition">
+                    <i class="fa-solid fa-store mr-1"></i> User Link
+                </a>
+                <button type="button" onclick="lockAdmin()" title="Lock" class="px-2.5 py-1.5 bg-rose-600 hover:bg-rose-700 rounded-xl text-[11px] font-bold transition">
+                    <i class="fa-solid fa-lock"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Password Gate -->
+    <div id="authGate" class="max-w-xs mx-auto mt-12 px-4">
+        <div class="bg-white rounded-3xl p-5 shadow-md border border-slate-200 space-y-3.5 text-center">
+            <div class="w-11 h-11 mx-auto rounded-2xl bg-blue-50 text-brand-primary flex items-center justify-center text-base">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div>
+                <h2 class="text-sm font-extrabold text-slate-900">Admin Password ထည့်ပါ</h2>
+                <p class="text-[11px] text-slate-400 mt-0.5">တင်ထားသော ပစ္စည်းများနှင့် Order များ ကြည့်ရှုရန်</p>
+            </div>
+            <form onsubmit="handleUnlock(event)" class="space-y-3 text-xs text-left">
+                <input type="password" id="adminPassInput" required placeholder="Password"
+                       class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary">
+                <p id="passErrorText" class="hidden text-[11px] text-rose-600 font-semibold text-center">Password မှားယွင်းနေပါသည်။</p>
+                <button type="submit" class="w-full py-2.5 bg-brand-primary hover:bg-blue-700 text-white font-bold rounded-xl transition">
+                    ဝင်ရောက်မည်
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Admin Dashboard -->
+    <main id="adminDashboard" class="hidden max-w-2xl mx-auto px-4 pt-4 space-y-4">
+
+        <!-- Action Bar -->
+        <div class="bg-white rounded-3xl p-3.5 border border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 text-xs">
+                <button type="button" id="tabProductsBtn" onclick="setAdminSection('products')" class="px-3.5 py-1.5 rounded-xl font-bold bg-brand-primary text-white">
+                    <i class="fa-solid fa-boxes-stacked mr-1"></i> တင်ထားသော ပစ္စည်းများ
+                </button>
+                <button type="button" id="tabOrdersBtn" onclick="setAdminSection('orders')" class="px-3.5 py-1.5 rounded-xl font-bold bg-slate-100 text-slate-700">
+                    <i class="fa-solid fa-receipt mr-1"></i> အော်ဒါများ
+                </button>
+            </div>
+            <div class="flex items-center gap-1.5 text-xs">
+                <button type="button" onclick="syncProducts(true)" class="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold rounded-xl border border-emerald-200">
+                    <i class="fa-solid fa-rotate mr-1"></i> Sheet ဆွဲမည်
+                </button>
+                <button type="button" onclick="openItemModal()" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl">
+                    <i class="fa-solid fa-plus mr-1"></i> ပစ္စည်းသစ်
+                </button>
+            </div>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="grid grid-cols-3 gap-2.5 text-center">
+            <div class="bg-white rounded-2xl p-3 border border-slate-200/80">
+                <span class="text-[10px] text-slate-400 block">စုစုပေါင်း ပစ္စည်း</span>
+                <span id="sumTotalItems" class="text-base font-extrabold text-slate-900">0</span>
+            </div>
+            <div class="bg-white rounded-2xl p-3 border border-slate-200/80">
+                <span class="text-[10px] text-amber-700 font-semibold block">ရောင်းသူ စတော့တန်ဖိုး</span>
+                <span id="sumSellerVal" class="text-xs font-extrabold text-amber-700">0 MMK</span>
+            </div>
+            <div class="bg-white rounded-2xl p-3 border border-slate-200/80">
+                <span class="text-[10px] text-emerald-700 font-semibold block">2% Fee ခန့်မှန်း</span>
+                <span id="sumFeeVal" class="text-xs font-extrabold text-emerald-700">0 MMK</span>
+            </div>
+        </div>
+
+        <!-- Products / Seller Items Section -->
+        <section id="sectionProducts" class="bg-white rounded-3xl border border-slate-200/80 overflow-hidden space-y-2">
+            <div class="p-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-xs font-extrabold text-slate-900">တင်ထားသော ပစ္စည်းနှင့် ရောင်းသူ စာရင်း</h2>
+                    <p class="text-[10px] text-slate-400">ရောင်းသူပစ္စည်းများနှင့် ကိုယ်ပိုင်စတော့များကို စစ်ဆေး/ဖျက်နိုင်သည်</p>
+                </div>
+                <div class="flex items-center gap-1 text-[11px]">
+                    <button type="button" id="filterAllBtn" onclick="setSourceFilter('all')" class="px-2.5 py-1 rounded-full font-bold bg-slate-900 text-white">All</button>
+                    <button type="button" id="filterSellerBtn" onclick="setSourceFilter('seller')" class="px-2.5 py-1 rounded-full font-bold bg-slate-100 text-slate-700">Seller</button>
+                    <button type="button" id="filterOwnBtn" onclick="setSourceFilter('own')" class="px-2.5 py-1 rounded-full font-bold bg-slate-100 text-slate-700">Own</button>
+                </div>
+            </div>
+
+            <div class="px-3.5 pt-1">
+                <input type="text" id="adminSearchInput" oninput="renderAdminProducts()" placeholder="ပစ္စည်းအမည် သို့မဟုတ် ရောင်းသူ / ဆိုင်အမည် ရှာရန်..."
+                       class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-brand-primary">
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-slate-50 text-slate-400 uppercase text-[10px] border-b border-slate-100">
+                            <th class="py-2 px-3">ပုံ</th>
+                            <th class="py-2 px-3">ပစ္စည်း / ရောင်းသူ</th>
+                            <th class="py-2 px-3">ဈေးနှုန်း</th>
+                            <th class="py-2 px-3 text-right">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminProductsBody" class="divide-y divide-slate-100"></tbody>
+                </table>
+            </div>
+            <div id="adminProductsEmpty" class="hidden p-8 text-center text-slate-400 text-xs">
+                ပစ္စည်းစာရင်း မရှိသေးပါ။
+            </div>
+        </section>
+
+        <!-- Orders Section -->
+        <section id="sectionOrders" class="hidden space-y-2.5">
+            <div class="bg-white rounded-3xl p-3.5 border border-slate-200/80 flex items-center justify-between">
+                <div>
+                    <h2 class="text-xs font-extrabold text-slate-900">အော်ဒါ စာရင်းများ</h2>
+                    <p class="text-[10px] text-slate-400">Google Sheet မှ အမှာစာများ</p>
+                </div>
+                <button type="button" onclick="loadAdminOrders()" class="px-3 py-1.5 bg-brand-primary text-white text-xs font-bold rounded-xl">
+                    <i class="fa-solid fa-rotate mr-1"></i> ပြန်ဆွဲမည်
+                </button>
+            </div>
+            <div id="adminOrdersList" class="space-y-2 text-xs">Loading...</div>
+        </section>
+    </main>
+
+    <!-- Add / Edit Product Modal -->
+    <div id="itemModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl relative space-y-3 max-h-[90vh] overflow-y-auto">
+            <button type="button" onclick="closeItemModal()" class="absolute right-4 top-4 text-slate-400 hover:text-slate-600">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 id="itemModalTitle" class="text-sm font-extrabold text-slate-900 border-b border-slate-100 pb-2">ပစ္စည်းအသစ် ထည့်ရန်</h3>
+            <form onsubmit="saveProductForm(event)" class="space-y-2.5 text-xs">
+                <input type="hidden" id="editItemId">
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">အမျိုးအစား (Own / Seller)</label>
+                    <select id="formStockType" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white">
+                        <option value="own">ကိုယ်ပိုင်စတော့ (Own Stock)</option>
+                        <option value="seller">ရောင်းသူပစ္စည်း (Seller Item)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">ရောင်းသူ / ဆိုင်အမည်</label>
+                    <input type="text" id="formSeller" value="Arigato Official" class="w-full px-3 py-2 border border-slate-200 rounded-xl">
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">ပစ္စည်းအမည် *</label>
+                    <input type="text" id="formName" required class="w-full px-3 py-2 border border-slate-200 rounded-xl">
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Catalog အမျိုးအစား *</label>
+                    <input type="text" id="formCategory" required value="For you" class="w-full px-3 py-2 border border-slate-200 rounded-xl">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">ဈေးနှုန်း (MMK) *</label>
+                        <input type="number" id="formPrice" min="0" required class="w-full px-3 py-2 border border-slate-200 rounded-xl">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">လက်ကျန် *</label>
+                        <input type="number" id="formStock" min="0" required value="1" class="w-full px-3 py-2 border border-slate-200 rounded-xl">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Image URL</label>
+                    <input type="url" id="formImageUrl" placeholder="https://..." class="w-full px-3 py-2 border border-slate-200 rounded-xl">
+                </div>
+                <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+                    <button type="button" onclick="closeItemModal()" class="px-3 py-1.5 border border-slate-200 rounded-xl text-slate-600 font-semibold">မလုပ်တော့ပါ</button>
+                    <button type="submit" class="px-4 py-1.5 bg-brand-primary text-white font-bold rounded-xl">သိမ်းဆည်းမည်</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-5 right-4 left-4 max-w-md mx-auto z-50 transform translate-y-12 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white text-xs px-4 py-3 rounded-2xl shadow-xl text-center">
+            <span id="toastText"></span>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'ArigatoJapanCollection_Market_V7';
+        const ADMIN_PASSWORD = 'admin@nyeinchan2026@agjp';
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyvvwBCmEUtYIAN5DdqBmq23UaV_v9DLYh8H8kSI95takgmfDRHgsfexJExkUZlM207tg/exec';
+        const ORDERS_URL = 'https://script.google.com/macros/s/AKfycbw4LY_sKFfEBy05ixryeRZ7M4tIYkQqmq8RxsTZ39-NE5lG_Nv5ewQRp2SWAwNgtTIPOQ/exec';
+        const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/145niHhn58VKekaje-q8ykIYQ6SbP62ezuNt7aI8UHUM/export?format=csv&sheet=Sheet1';
+        const FALLBACK_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" rx="16" fill="#EFF6FF"/><text x="60" y="65" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#2563EB">No Image</text></svg>');
+
+        let items = [];
+        let sourceFilter = 'all';
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m]));
+        }
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            document.getElementById('toastText').innerText = msg;
+            el.classList.remove('translate-y-12', 'opacity-0');
+            setTimeout(() => el.classList.add('translate-y-12', 'opacity-0'), 2200);
+        }
+
+        function handleUnlock(e) {
+            e.preventDefault();
+            if (document.getElementById('adminPassInput').value === ADMIN_PASSWORD) {
+                document.getElementById('passErrorText').classList.add('hidden');
+                document.getElementById('authGate').classList.add('hidden');
+                document.getElementById('adminDashboard').classList.remove('hidden');
+                loadLocalItems();
+                syncProducts(false);
+                loadAdminOrders();
+            } else {
+                document.getElementById('passErrorText').classList.remove('hidden');
+            }
+        }
+        function lockAdmin() {
+            document.getElementById('adminPassInput').value = '';
+            document.getElementById('adminDashboard').classList.add('hidden');
+            document.getElementById('authGate').classList.remove('hidden');
+        }
+
+        function setAdminSection(sec) {
+            const isProd = sec === 'products';
+            document.getElementById('sectionProducts').classList.toggle('hidden', !isProd);
+            document.getElementById('sectionOrders').classList.toggle('hidden', isProd);
+            document.getElementById('tabProductsBtn').className = isProd ? 'px-3.5 py-1.5 rounded-xl font-bold bg-brand-primary text-white' : 'px-3.5 py-1.5 rounded-xl font-bold bg-slate-100 text-slate-700';
+            document.getElementById('tabOrdersBtn').className = !isProd ? 'px-3.5 py-1.5 rounded-xl font-bold bg-brand-primary text-white' : 'px-3.5 py-1.5 rounded-xl font-bold bg-slate-100 text-slate-700';
+            if (!isProd) loadAdminOrders();
+        }
+
+        function setSourceFilter(mode) {
+            sourceFilter = mode;
+            ['all', 'seller', 'own'].forEach(m => {
+                const btn = document.getElementById('filter' + m.charAt(0).toUpperCase() + m.slice(1) + 'Btn');
+                if (!btn) return;
+                btn.className = m === mode ? 'px-2.5 py-1 rounded-full font-bold bg-slate-900 text-white' : 'px-2.5 py-1 rounded-full font-bold bg-slate-100 text-slate-700';
+            });
+            renderAdminProducts();
+        }
+
+        function isOwnItem(p) {
+            if (p.stockType === 'own') return true;
+            if (p.stockType === 'seller') return false;
+            const s = String(p.seller || '').trim().toLowerCase();
+            return s === 'arigato official' || s === 'arigatojapancollection' || s === 'official';
+        }
+
+        function loadLocalItems() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                items = raw ? JSON.parse(raw) : [];
+                if (!Array.isArray(items)) items = [];
+            } catch (_) { items = []; }
+            renderAdminProducts();
+        }
+        function saveLocalItems() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch (_) {}
+            renderAdminProducts();
+        }
+
+        async function syncProducts(notify = true) {
+            try {
+                const res = await fetch(`${SCRIPT_URL}?type=products&t=${Date.now()}`, { cache: 'no-store' });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (Array.isArray(data.products) && data.products.length) {
+                        const localOnly = items.filter(x => !String(x.id).startsWith('sheet_'));
+                        const remoteList = data.products.map((p, idx) => ({
+                            id: String(p.id || `sheet_remote_${idx}`),
+                            seller: String(p.seller || 'Seller'),
+                            stockType: 'seller',
+                            name: String(p.name || ''),
+                            category: String(p.category || 'For you'),
+                            price: Number(p.price || 0),
+                            stock: Number(p.stock || 0),
+                            imageUrl: String(p.imageUrl || '')
+                        })).filter(x => x.name);
+                        items = [...remoteList, ...localOnly];
+                        saveLocalItems();
+                    }
+                }
+            } catch (_) {}
+            if (notify) showToast('Sheet မှ ပစ္စည်းများ ပြန်ဆွဲပြီးပါပြီ');
+        }
+
+        function renderAdminProducts() {
+            const q = (document.getElementById('adminSearchInput')?.value || '').trim().toLowerCase();
+            const tbody = document.getElementById('adminProductsBody');
+            const empty = document.getElementById('adminProductsEmpty');
+
+            let sellerVal = 0;
+            items.forEach(p => {
+                if (!isOwnItem(p)) sellerVal += (Number(p.price) || 0) * (Number(p.stock) || 0);
+            });
+            const fee2 = Math.round(sellerVal * 0.02);
+            document.getElementById('sumTotalItems').innerText = items.length;
+            document.getElementById('sumSellerVal').innerText = `${sellerVal.toLocaleString()} MMK`;
+            document.getElementById('sumFeeVal').innerText = `${fee2.toLocaleString()} MMK`;
+
+            const list = items.filter(p => {
+                const own = isOwnItem(p);
+                if (sourceFilter === 'seller' && own) return false;
+                if (sourceFilter === 'own' && !own) return false;
+                if (!q) return true;
+                return String(p.name || '').toLowerCase().includes(q) || String(p.seller || '').toLowerCase().includes(q);
+            });
+
+            if (!list.length) {
+                tbody.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            tbody.innerHTML = list.map(p => {
+                const own = isOwnItem(p);
+                const imgSrc = /^https?:\/\//i.test(p.imageUrl || '') || String(p.imageUrl || '').startsWith('data:image') ? p.imageUrl : FALLBACK_IMG;
+                return `
+                    <tr class="hover:bg-slate-50">
+                        <td class="py-2.5 px-3"><img src="${escapeHtml(imgSrc)}" alt="" class="w-9 h-9 rounded-xl object-cover bg-slate-100 border border-slate-100"></td>
+                        <td class="py-2.5 px-3">
+                            <div class="font-bold text-slate-900">${escapeHtml(p.name)}</div>
+                            <div class="text-[10px] ${own ? 'text-brand-primary' : 'text-amber-700 font-semibold'}">${own ? 'Own Stock' : escapeHtml(p.seller || 'Seller')} · လက်ကျန် ${Number(p.stock || 0)}</div>
+                        </td>
+                        <td class="py-2.5 px-3 font-extrabold text-slate-800">${Number(p.price || 0).toLocaleString()}</td>
+                        <td class="py-2.5 px-3 text-right whitespace-nowrap space-x-1">
+                            <button type="button" onclick="editItem('${escapeHtml(p.id)}')" class="px-2 py-1 bg-slate-100 rounded-lg text-slate-700"><i class="fa-solid fa-pen text-[10px]"></i></button>
+                            <button type="button" onclick="removeItem('${escapeHtml(p.id)}')" class="px-2 py-1 bg-rose-50 rounded-lg text-rose-600"><i class="fa-solid fa-trash text-[10px]"></i></button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openItemModal() {
+            document.getElementById('editItemId').value = '';
+            document.getElementById('formStockType').value = 'own';
+            document.getElementById('formSeller').value = 'Arigato Official';
+            document.getElementById('formName').value = '';
+            document.getElementById('formCategory').value = 'For you';
+            document.getElementById('formPrice').value = '';
+            document.getElementById('formStock').value = '1';
+            document.getElementById('formImageUrl').value = '';
+            document.getElementById('itemModalTitle').innerText = 'ပစ္စည်းအသစ် ထည့်ရန်';
+            document.getElementById('itemModal').classList.remove('hidden');
+        }
+        function closeItemModal() { document.getElementById('itemModal').classList.add('hidden'); }
+        function editItem(id) {
+            const p = items.find(x => x.id === id);
+            if (!p) return;
+            openItemModal();
+            document.getElementById('itemModalTitle').innerText = 'ပစ္စည်းပြင်ဆင်ရန်';
+            document.getElementById('editItemId').value = p.id;
+            document.getElementById('formStockType').value = isOwnItem(p) ? 'own' : 'seller';
+            document.getElementById('formSeller').value = p.seller || '';
+            document.getElementById('formName').value = p.name || '';
+            document.getElementById('formCategory').value = p.category || 'For you';
+            document.getElementById('formPrice').value = p.price || 0;
+            document.getElementById('formStock').value = p.stock || 0;
+            document.getElementById('formImageUrl').value = p.imageUrl || '';
+        }
+        function saveProductForm(e) {
+            e.preventDefault();
+            const id = document.getElementById('editItemId').value;
+            const stockType = document.getElementById('formStockType').value;
+            const seller = document.getElementById('formSeller').value.trim() || (stockType === 'own' ? 'Arigato Official' : 'Seller');
+            const name = document.getElementById('formName').value.trim();
+            const category = document.getElementById('formCategory').value.trim() || 'For you';
+            const price = Number(document.getElementById('formPrice').value) || 0;
+            const stock = Number(document.getElementById('formStock').value) || 0;
+            const imageUrl = document.getElementById('formImageUrl').value.trim();
+
+            if (id) {
+                items = items.map(x => x.id === id ? { ...x, stockType, seller, name, category, price, stock, imageUrl } : x);
+            } else {
+                items.unshift({ id: 'adm_' + Date.now(), stockType, seller, name, category, price, stock, imageUrl });
+            }
+            saveLocalItems();
+            closeItemModal();
+            showToast('သိမ်းဆည်းပြီးပါပြီ');
+        }
+        async function removeItem(id) {
+            const p = items.find(x => x.id === id);
+            if (!p || !confirm(`"${p.name}" ကို ဖျက်ရန် သေချာပါသလား?`)) return;
+            items = items.filter(x => x.id !== id);
+            saveLocalItems();
+            try {
+                await fetch(SCRIPT_URL, {
+                    method: 'POST', mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'deleteProduct', name: p.name, seller: p.seller || '' })
+                });
+            } catch (_) {}
+            showToast(`"${p.name}" ကို ဖျက်လိုက်ပါပြီ`);
+        }
+
+        async function loadAdminOrders() {
+            const box = document.getElementById('adminOrdersList');
+            box.innerHTML = `<div class="bg-white rounded-3xl p-4 text-center text-slate-400">Order များ ဆွဲယူနေပါသည်...</div>`;
+            try {
+                const res = await fetch(ORDERS_URL + '?t=' + Date.now());
+                const data = await res.json();
+                const orders = Array.isArray(data.orders) ? data.orders : [];
+                if (!orders.length) {
+                    box.innerHTML = `<div class="bg-white rounded-3xl p-6 text-center text-slate-400">အမှာစာ မရှိသေးပါ။</div>`;
+                    return;
+                }
+                box.innerHTML = orders.map(o => `
+                    <div class="bg-white rounded-3xl p-3.5 border border-slate-200/80 space-y-1">
+                        <div class="flex justify-between items-center border-b border-slate-100 pb-1">
+                            <strong class="text-brand-primary">${escapeHtml(o.ordercode || '-')}</strong>
+                            <span class="text-[10px] text-slate-400">${escapeHtml(o.time || '')}</span>
+                        </div>
+                        <div>ဝယ်သူ: <strong>${escapeHtml(o.customerName || '-')}</strong> | ဖုန်း: ${escapeHtml(o.phone || '-')}</div>
+                        <div class="text-slate-500">လိပ်စာ: ${escapeHtml(o.address || '-')}</div>
+                        <div>ပစ္စည်း: <strong>${escapeHtml(o.items || '-')}</strong></div>
+                        <div class="text-brand-danger font-extrabold pt-1">စုစုပေါင်း: ${Number(o.total || 0).toLocaleString()} MMK</div>
+                    </div>
+                `).join('');
+            } catch (_) {
+                box.innerHTML = `<div class="bg-white rounded-3xl p-4 text-center text-rose-500">Order စာရင်း ဖတ်မရပါ။</div>`;
+            }
+        }
+    </script>
+</body>
+</html>
