@@ -539,14 +539,19 @@
             <div class="aspect-square bg-slate-50 rounded-2xl overflow-hidden border border-slate-100">
                 <img id="detailImg" src="" alt="" class="w-full h-full object-cover">
             </div>
-            <div class="space-y-1">
+            <div class="space-y-1.5">
                 <div class="flex items-center justify-between gap-2">
-                    <span id="detailSeller" class="text-[11px] font-bold text-amber-600"></span>
-                    <span id="detailStockBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700"></span>
+                    <span id="detailSeller" class="text-xs font-bold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200/80"></span>
+                    <span id="detailStockBadge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700"></span>
                 </div>
                 <span id="detailCategory" class="text-[10px] text-slate-400 block"></span>
                 <h3 id="detailName" class="text-sm font-bold text-slate-900 leading-snug"></h3>
+                <div id="detailRemarkBox" class="hidden bg-slate-50 p-2.5 rounded-xl border border-slate-200/80 text-[11px] text-slate-700 space-y-0.5">
+                    <span class="font-bold text-slate-900 block text-[10px] text-slate-500 uppercase"><i class="fa-solid fa-circle-info mr-1"></i> Remark / အသေးစိတ်:</span>
+                    <p id="detailRemark" class="whitespace-pre-line"></p>
+                </div>
             </div>
+
             <div class="flex items-center justify-between pt-2 border-t border-slate-100">
                 <div>
                     <span id="detailPriceLabel" class="text-[10px] text-slate-400 block">ဈေးနှုန်း</span>
@@ -554,6 +559,13 @@
                 </div>
                 <button id="detailAddBtn" class="px-4 py-2.5 bg-brand-primary hover:bg-blue-700 text-white text-xs font-bold rounded-2xl transition">
                     <i class="fa-solid fa-cart-plus mr-1"></i> ခြင်းထဲထည့်မည်
+                </button>
+            </div>
+
+            <!-- Direct Delete Button for Sellers -->
+            <div class="pt-2 border-t border-slate-100 text-center">
+                <button type="button" id="detailDeleteSelfBtn" onclick="" class="text-rose-600 hover:text-rose-800 text-[11px] font-bold py-1">
+                    <i class="fa-solid fa-trash-can mr-1"></i> ဒီပစ္စည်းသည် မိမိပစ္စည်းဖြစ်ပါက ဖျက်ရန်
                 </button>
             </div>
         </div>
@@ -578,7 +590,11 @@
                 </div>
                 <div>
                     <label id="sellerProdNameLabel" class="block font-semibold text-slate-700 mb-1">ပစ္စည်းအမည် *</label>
-                    <input type="text" id="sellerProdName" required placeholder="ဥပမာ - iPhone Case / Toyota Wish / ဂျပန်ဓာတ်ဘူး" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary">
+                    <input type="text" id="sellerProdName" required placeholder="ဥပမာ - iPhone XS Max / Toyota Wish / ဂျပန်ဓာတ်ဘူး" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary">
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Remark / အသေးစိတ်အချက်အလက် (Optional)</label>
+                    <textarea id="sellerProdRemark" rows="2" placeholder="ဥပမာ - Second 64Gb, Battery 85%, Error မပါ, ရန်ကုန်အိမ်ရောက်ငွေချေ" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary"></textarea>
                 </div>
                 <div>
                     <label id="sellerCatLabel" class="block font-semibold text-slate-700 mb-1">Catalog အမျိုးအစား *</label>
@@ -621,7 +637,7 @@
                     </div>
                     <div>
                         <label id="sellerStockLabel" class="block font-semibold text-slate-700 mb-1">လက်ကျန် *</label>
-                        <input type="number" id="sellerProdStock" min="1" required value="5" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary">
+                        <input type="number" id="sellerProdStock" min="1" required value="1" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary">
                     </div>
                 </div>
                 <div class="space-y-1.5">
@@ -780,6 +796,10 @@
                 <div>
                     <label id="admNameLabel" class="block font-semibold text-slate-700 mb-1">ပစ္စည်းအမည် *</label>
                     <input type="text" id="inputName" required placeholder="ဥပမာ - ဂျပန် ပန်းကန်ပြား" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary">
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Remark / အသေးစိတ် (Optional)</label>
+                    <textarea id="inputRemark" rows="2" placeholder="ဥပမာ - Second 64Gb, Battery 85%" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-primary"></textarea>
                 </div>
                 <div>
                     <label id="admCatLabel" class="block font-semibold text-slate-700 mb-1">Catalog အမျိုးအစား *</label>
@@ -1684,10 +1704,37 @@
             const title = currentLang === 'my' && p.myName ? p.myName : (p.name || '');
             document.getElementById('detailImg').src = getProductImageSrc(p.imageUrl);
             document.getElementById('detailImg').alt = title;
-            document.getElementById('detailSeller').innerText = p.brand ? `${p.brand} · ${p.seller || 'Official'}` : (p.seller || 'Official');
+
+            const sellerName = p.seller || 'Official';
+            document.getElementById('detailSeller').innerText = `ရောင်းသူ - ${sellerName}${p.brand ? ` (${p.brand})` : ''}`;
             document.getElementById('detailCategory').innerText = p.category || '';
             document.getElementById('detailName').innerText = title;
             document.getElementById('detailPrice').innerText = `${Number(p.price).toLocaleString()} MMK`;
+
+            // Remark Display
+            const remarkBox = document.getElementById('detailRemarkBox');
+            const remarkText = document.getElementById('detailRemark');
+            if (p.remark && String(p.remark).trim()) {
+                remarkText.innerText = p.remark.trim();
+                remarkBox.classList.remove('hidden');
+            } else {
+                remarkBox.classList.add('hidden');
+            }
+
+            // Direct Delete button for current product
+            const selfDeleteBtn = document.getElementById('detailDeleteSelfBtn');
+            if (selfDeleteBtn) {
+                selfDeleteBtn.onclick = function() {
+                    const shopConfirm = prompt(`"${title}" ကို ဖျက်ရန် ရောင်းသူ/ဆိုင်အမည် (ဥပမာ - ${sellerName}) ရိုက်ထည့်ပါ:`);
+                    if (!shopConfirm) return;
+                    if (shopConfirm.trim().toLowerCase() === sellerName.toLowerCase()) {
+                        closeProductDetailModal();
+                        sellerDeleteItem(p.id, shopConfirm.trim());
+                    } else {
+                        alert('ဆိုင်အမည် မကိုက်ညီသဖြင့် ဖျက်၍မရပါ!');
+                    }
+                };
+            }
 
             const badge = document.getElementById('detailStockBadge');
             const addBtn = document.getElementById('detailAddBtn');
@@ -1717,6 +1764,7 @@
         // --- SELLER SUBMISSION & DELETE ---
         function openSellerModal() {
             if (document.getElementById('sellerProdBrand')) document.getElementById('sellerProdBrand').value = '';
+            if (document.getElementById('sellerProdRemark')) document.getElementById('sellerProdRemark').value = '';
             document.getElementById('sellerCustomCategory').classList.add('hidden');
             document.getElementById('sellerCustomCategory').value = '';
             document.getElementById('sellerProdFile').value = '';
@@ -1783,11 +1831,11 @@
                 </div>
             `).join('');
         }
-        async function sellerDeleteItem(id) {
+        async function sellerDeleteItem(id, optionalSellerName = '') {
             const target = products.find(p => p.id === id);
             if (!target) return;
-            const shopQuery = (document.getElementById('sellerShopName')?.value || '').trim().toLowerCase();
-            if (!shopQuery || String(target.seller || '').trim().toLowerCase() !== shopQuery) {
+            const shopQuery = optionalSellerName || (document.getElementById('sellerShopName')?.value || '').trim();
+            if (!shopQuery || String(target.seller || '').trim().toLowerCase() !== shopQuery.toLowerCase()) {
                 showToast('မိမိဆိုင်အမည် ကိုက်ညီသော ပစ္စည်းကိုသာ ဖျက်နိုင်ပါသည်။');
                 return;
             }
@@ -1821,6 +1869,7 @@
             const seller = document.getElementById('sellerShopName').value.trim() || 'Partner Seller';
             const brand = (document.getElementById('sellerProdBrand')?.value || '').trim();
             const name = document.getElementById('sellerProdName').value.trim();
+            const remark = (document.getElementById('sellerProdRemark')?.value || '').trim();
             const category = resolveCategoryValue('sellerProdCategory', 'sellerCustomCategory');
             const price = Number(document.getElementById('sellerProdPrice').value) || 0;
             const stock = Number(document.getElementById('sellerProdStock').value) || 1;
@@ -1831,7 +1880,7 @@
 
             const localItem = {
                 id: 'seller_' + Date.now(),
-                seller, brand, stockType: 'seller', name, category, price, stock, imageUrl: rawImg
+                seller, brand, stockType: 'seller', name, remark, category, price, stock, imageUrl: rawImg
             };
 
             products.unshift(localItem);
@@ -1850,6 +1899,7 @@
                         id: localItem.id,
                         seller,
                         name,
+                        remark,
                         category,
                         price,
                         stock,
@@ -2130,6 +2180,7 @@
                                 brand: prev?.brand || '',
                                 stockType: 'seller',
                                 name: String(item.name || ''),
+                                remark: String(item.remark || prev?.remark || ''),
                                 category: String(item.category || 'For you'),
                                 price: Number(item.price || 0),
                                 stock: Number(item.stock || 0),
@@ -2156,7 +2207,7 @@
                     const rows = parseCSVRows(await res.text());
                     if (rows.length >= 2) {
                         const headers = rows[0].map(h => h.toLowerCase().trim());
-                        const nIdx = headers.indexOf('name'), pIdx = headers.indexOf('price'), sIdx = headers.indexOf('stock'), cIdx = headers.indexOf('category'), iIdx = headers.indexOf('image');
+                        const nIdx = headers.indexOf('name'), pIdx = headers.indexOf('price'), sIdx = headers.indexOf('stock'), cIdx = headers.indexOf('category'), iIdx = headers.indexOf('image'), rIdx = headers.indexOf('remark');
                         if (nIdx !== -1) {
                             const sheetItems = rows.slice(1).map((cols, idx) => {
                                 const name = (cols[nIdx] || '').trim(); if (!name) return null;
@@ -2166,6 +2217,7 @@
                                     brand: '',
                                     stockType: 'seller',
                                     name,
+                                    remark: (rIdx !== -1 && cols[rIdx]) ? cols[rIdx].trim() : '',
                                     price: Number(String(pIdx !== -1 ? cols[pIdx] || '0' : '0').replace(/[^0-9.]/g, '')) || 0,
                                     stock: Number(String(sIdx !== -1 ? cols[sIdx] || '0' : '0').replace(/[^0-9.]/g, '')) || 0,
                                     category: (cIdx !== -1 && cols[cIdx]) ? cols[cIdx].trim() : 'Beauty & Health',
@@ -2293,6 +2345,7 @@
                     || String(item.myName || '').toLowerCase().includes(q)
                     || String(item.seller || '').toLowerCase().includes(q)
                     || String(item.brand || '').toLowerCase().includes(q)
+                    || String(item.remark || '').toLowerCase().includes(q)
                     || String(item.category || '').toLowerCase().includes(q);
             });
         }
@@ -2336,7 +2389,7 @@
                         <img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(title)}" class="w-full aspect-square object-contain rounded-xl bg-white p-1">
                         <div class="mt-1.5 space-y-0.5">
                             <p class="text-[11px] font-bold text-slate-800 line-clamp-2 leading-tight">${escapeHtml(title)}</p>
-                            <p class="text-[10px] text-slate-400 truncate">${escapeHtml(item.seller || 'Official')}</p>
+                            <p class="text-[10px] text-amber-600 font-semibold truncate">ရောင်းသူ: ${escapeHtml(item.seller || 'Official')}</p>
                             <p class="text-xs font-extrabold text-rose-600">${isSoldOut ? 'SOLD OUT' : `${Number(item.price || 0).toLocaleString()} MMK`}</p>
                         </div>
                     </div>
@@ -2364,6 +2417,7 @@
                         <img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(title)}" class="w-full aspect-square object-contain rounded-xl bg-slate-50 p-1">
                         <div class="mt-1.5">
                             <p class="text-[11px] font-bold text-slate-800 line-clamp-2">${escapeHtml(title)}</p>
+                            <p class="text-[10px] text-amber-600 font-semibold truncate">ရောင်းသူ: ${escapeHtml(item.seller || 'Official')}</p>
                             <p class="text-xs font-extrabold text-rose-600 mt-0.5">${isSoldOut ? 'SOLD OUT' : `${Number(item.price || 0).toLocaleString()} MMK`}</p>
                         </div>
                     </div>
@@ -2534,7 +2588,8 @@
                 const myN = String(item.myName || '').toLowerCase();
                 const slN = String(item.seller || '').toLowerCase();
                 const brN = String(item.brand || '').toLowerCase();
-                return enN.includes(q) || myN.includes(q) || slN.includes(q) || brN.includes(q);
+                const rmN = String(item.remark || '').toLowerCase();
+                return enN.includes(q) || myN.includes(q) || slN.includes(q) || brN.includes(q) || rmN.includes(q);
             });
 
             document.getElementById('catalogCountBadge').innerText = `${filtered.length} items`;
@@ -2631,6 +2686,7 @@
             document.getElementById('inputStockType').value = 'own';
             document.getElementById('inputSeller').value = 'Arigato Official';
             if (document.getElementById('inputBrand')) document.getElementById('inputBrand').value = '';
+            if (document.getElementById('inputRemark')) document.getElementById('inputRemark').value = '';
             document.getElementById('adminCustomCategory').classList.add('hidden'); document.getElementById('adminCustomCategory').value = '';
             document.getElementById('imagePreviewContainer').classList.add('hidden'); currentUploadedBase64 = '';
             document.getElementById('modalTitle').innerText = isEdit ? t.admEditTitle : t.admNewTitle;
@@ -2652,13 +2708,15 @@
             const stockType = document.getElementById('inputStockType').value || 'own';
             const seller = document.getElementById('inputSeller').value.trim() || (stockType === 'own' ? 'Arigato Official' : 'Partner Seller');
             const brand = (document.getElementById('inputBrand')?.value || '').trim();
-            const name = document.getElementById('inputName').value.trim(), category = resolveCategoryValue('inputCategory', 'adminCustomCategory');
+            const name = document.getElementById('inputName').value.trim();
+            const remark = (document.getElementById('inputRemark')?.value || '').trim();
+            const category = resolveCategoryValue('inputCategory', 'adminCustomCategory');
             const price = Number(document.getElementById('inputPrice').value) || 0, stock = Number(document.getElementById('inputStock').value) || 0;
             const finalImage = currentUploadedBase64 || document.getElementById('inputImageUrl').value.trim() || '';
 
             if (brand) addBrandName(brand);
-            if (id) { products = products.map(p => p.id === id ? { ...p, seller, brand, stockType, name, category, price, stock, imageUrl: finalImage } : p); }
-            else { products.unshift({ id: 'local_' + Date.now(), seller, brand, stockType, name, category, price, stock, imageUrl: finalImage }); }
+            if (id) { products = products.map(p => p.id === id ? { ...p, seller, brand, stockType, name, remark, category, price, stock, imageUrl: finalImage } : p); }
+            else { products.unshift({ id: 'local_' + Date.now(), seller, brand, stockType, name, remark, category, price, stock, imageUrl: finalImage }); }
             saveProductsToStorage(); closeProductModal(); renderUserViews(); renderAdminTable();
         }
         function editProduct(id) {
@@ -2668,6 +2726,7 @@
             document.getElementById('inputSeller').value = p.seller || 'Arigato Official';
             if (document.getElementById('inputBrand')) document.getElementById('inputBrand').value = p.brand || '';
             document.getElementById('inputName').value = p.name;
+            if (document.getElementById('inputRemark')) document.getElementById('inputRemark').value = p.remark || '';
             const selectEl = document.getElementById('inputCategory');
             if ([...selectEl.options].some(o => o.value === p.category)) {
                 selectEl.value = p.category;
