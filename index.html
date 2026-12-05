@@ -150,7 +150,7 @@
             <!-- Search Pill -->
             <div class="relative flex items-center">
                 <i class="fa-solid fa-magnifying-glass absolute left-3.5 text-slate-400 text-xs pointer-events-none"></i>
-                <input type="text" id="searchInput" oninput="renderCatalog()" placeholder="ဖုန်း၊ ကား၊ ပစ္စည်း သို့မဟုတ် ဆိုင်အမည် ရှာရန်..."
+                <input type="text" id="searchInput" oninput="handleSearchInput()" placeholder="ဖုန်း၊ ကား၊ ပစ္စည်း သို့မဟုတ် ဆိုင်အမည် ရှာရန်..."
                        class="w-full pl-9 pr-16 py-2 bg-slate-100/90 border border-slate-200/80 rounded-full text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-primary transition">
                 <button type="button" onclick="openWelcomeScreen()" id="headerSignBtn" title="Welcome / Profile" class="absolute right-1.5 px-2.5 py-1 bg-slate-900 text-white text-[10px] font-bold rounded-full hover:bg-slate-800 transition">
                     <i class="fa-solid fa-user text-[9px] mr-0.5"></i> ဝင်ရန်
@@ -181,8 +181,40 @@
     <!-- Main Container -->
     <main class="max-w-md mx-auto w-full flex-grow px-3.5 pt-3 space-y-3.5">
 
-        <!-- ================= FULL SPLIT CATALOG VIEW ================= -->
-        <section id="catalogSection" class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-2xs">
+        <!-- ================= USER: HOME TAB (AliExpress Style) ================= -->
+        <section id="homeSection" class="space-y-3">
+            <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white rounded-2xl p-3.5 flex items-center justify-between shadow-xs">
+                <div class="space-y-1">
+                    <span class="inline-block px-2 py-0.5 rounded bg-amber-400 text-slate-950 text-[9px] font-extrabold uppercase">CHOICE · YANGON</span>
+                    <h2 class="text-sm font-extrabold leading-snug">Up to 70% off top deals &amp; Japan items</h2>
+                    <p class="text-[10px] text-slate-300">ရန်ကုန် ပို့ဆောင်ခ 4,000 - 6,000 MMK · 2% Seller Fee</p>
+                </div>
+                <button type="button" onclick="switchUserTab('shop')" class="px-3 py-2 bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-extrabold rounded-xl flex-shrink-0 transition">
+                    Shop Now
+                </button>
+            </div>
+
+            <!-- Quick Category Strip -->
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-2.5">
+                <div id="homeQuickCatStrip" class="grid grid-cols-5 gap-1.5 text-center"></div>
+            </div>
+
+            <!-- Home Products Grid -->
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-3 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <h3 id="homeSectionHeading" class="text-xs font-extrabold text-slate-900">For you · Choice Items</h3>
+                    <span id="homeItemsCount" class="text-[10px] font-semibold text-slate-400">0 items</span>
+                </div>
+                <div id="homeProductGrid" class="grid grid-cols-2 gap-2.5"></div>
+                <div id="homeEmptyState" class="hidden text-center py-8 text-slate-400 text-xs">
+                    <i class="fa-solid fa-box-open text-2xl text-slate-300 mb-1 block"></i>
+                    <p>ပစ္စည်းများ မရှိသေးပါ</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= USER: SHOP SPLIT CATALOG TAB ================= -->
+        <section id="catalogSection" class="hidden bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-2xs">
             <div class="bg-amber-100/90 text-amber-900 px-3 py-1.5 text-[10px] font-bold flex items-center justify-between">
                 <span><i class="fa-solid fa-truck-fast text-amber-700 mr-1"></i><span id="fullCatShipText">ရန်ကုန် ပို့ဆောင်ခ 4,000 - 6,000 MMK · Choice ပစ္စည်းများ</span></span>
                 <span class="px-1.5 py-0.5 bg-amber-300 text-slate-950 rounded text-[9px] font-extrabold">Choice</span>
@@ -246,7 +278,77 @@
             </div>
         </section>
 
-        <!-- ================= ORDERS VIEW ================= -->
+        <!-- ================= USER: RANKING TAB ================= -->
+        <section id="rankingSection" class="hidden space-y-3">
+            <div class="bg-gradient-to-r from-amber-950 via-stone-900 to-amber-950 text-white rounded-2xl p-4 text-center space-y-1">
+                <p class="text-[10px] font-bold tracking-widest text-amber-300 uppercase">TOP RANKING</p>
+                <h2 class="text-base font-extrabold">Bestseller &amp; Top Value</h2>
+                <p class="text-[10px] text-stone-300">လက်ကျန်နှင့် ဈေးနှုန်းအလိုက် ရွေးချယ်စရာ ပစ္စည်းများ</p>
+            </div>
+            <div id="rankingGrid" class="grid grid-cols-2 gap-2.5"></div>
+        </section>
+
+        <!-- ================= USER: CART TAB ================= -->
+        <section id="cartTabSection" class="hidden space-y-3">
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-3.5 flex items-center justify-between">
+                <div>
+                    <h2 class="text-sm font-extrabold text-slate-900">Shopping Cart</h2>
+                    <p class="text-[10px] text-slate-400">Myanmar · Yangon Delivery 4,000 - 6,000 MMK</p>
+                </div>
+                <button type="button" onclick="switchUserTab('home')" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl">
+                    Explore items
+                </button>
+            </div>
+            <div id="cartTabItemsList" class="space-y-2"></div>
+            <div id="cartTabSummaryBox" class="hidden bg-white rounded-2xl border border-slate-200/80 p-3.5 space-y-2 text-xs">
+                <div class="flex items-center justify-between font-bold">
+                    <span>Items Subtotal:</span>
+                    <span id="cartTabSubtotalText" class="text-brand-primary">0 MMK</span>
+                </div>
+                <button type="button" onclick="openCheckoutModal()" class="w-full py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-extrabold rounded-xl transition">
+                    Checkout
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= USER: ACCOUNT TAB ================= -->
+        <section id="accountSection" class="hidden space-y-3">
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center text-base font-bold">
+                        <i class="fa-regular fa-user"></i>
+                    </div>
+                    <div>
+                        <h2 id="accountDisplayName" class="text-sm font-extrabold text-slate-900">Guest Buyer</h2>
+                        <p id="accountDisplayContact" class="text-[11px] text-slate-400">Tap Edit Profile to save info</p>
+                    </div>
+                </div>
+                <button type="button" onclick="openWelcomeScreen()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl">
+                    Edit
+                </button>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-3.5 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xs font-extrabold text-slate-900">My orders</h3>
+                    <span class="text-[10px] text-slate-400">Yangon · KPay / COD</span>
+                </div>
+                <div class="grid grid-cols-5 gap-1 text-center text-[10px] text-slate-600">
+                    <div class="p-2 rounded-xl bg-slate-50"><i class="fa-regular fa-credit-card text-sm block mb-1 text-slate-700"></i>To pay</div>
+                    <div class="p-2 rounded-xl bg-slate-50"><i class="fa-solid fa-box text-sm block mb-1 text-slate-700"></i>To ship</div>
+                    <div class="p-2 rounded-xl bg-slate-50"><i class="fa-solid fa-truck text-sm block mb-1 text-slate-700"></i>Shipped</div>
+                    <div class="p-2 rounded-xl bg-slate-50"><i class="fa-regular fa-message text-sm block mb-1 text-slate-700"></i>Review</div>
+                    <div class="p-2 rounded-xl bg-slate-50"><i class="fa-solid fa-rotate-left text-sm block mb-1 text-slate-700"></i>Returns</div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-3 space-y-2">
+                <h3 class="text-xs font-extrabold text-slate-900">More to love</h3>
+                <div id="accountMoreGrid" class="grid grid-cols-2 gap-2.5"></div>
+            </div>
+        </section>
+
+        <!-- ================= ADMIN ONLY: ORDERS VIEW ================= -->
         <section id="ordersSection" class="hidden space-y-3">
             <div class="flex items-center justify-between bg-white p-3.5 rounded-3xl border border-slate-200/80 shadow-2xs">
                 <div>
@@ -272,7 +374,7 @@
             <div id="ajcOrdersList" class="space-y-2.5 text-xs text-slate-700">Loading...</div>
         </section>
 
-        <!-- ================= ADMIN VIEW ================= -->
+        <!-- ================= ADMIN ONLY: ADMIN VIEW ================= -->
         <section id="adminSection" class="hidden space-y-4">
             <div class="bg-white p-4 rounded-3xl border border-slate-200/80 shadow-2xs space-y-3">
                 <div class="flex items-center justify-between gap-2">
@@ -406,25 +508,44 @@
         </div>
     </div>
 
-    <!-- Bottom Navigation Bar -->
-    <nav class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-slate-200/80 py-2.5 z-40">
-        <div class="max-w-md mx-auto px-8 flex items-center justify-between">
-            <button id="navHome" type="button" onclick="switchTab('catalog')" class="flex flex-col items-center text-brand-primary font-bold text-[10px] gap-0.5">
+    <!-- Bottom Navigation Bar: USER (Home / Shop / Ranking / Cart / Account) vs ADMIN (?admin=1) -->
+    <nav class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-slate-200/80 py-2 z-40">
+        <div id="userBottomNav" class="max-w-md mx-auto px-3 grid grid-cols-5 items-center text-center">
+            <button id="navHome" type="button" onclick="switchUserTab('home')" class="flex flex-col items-center text-rose-600 font-bold text-[10px] gap-0.5">
                 <i class="fa-solid fa-house text-base"></i>
                 <span id="navHomeLabel">Home</span>
+            </button>
+            <button id="navShop" type="button" onclick="switchUserTab('shop')" class="flex flex-col items-center text-slate-400 hover:text-slate-700 text-[10px] gap-0.5">
+                <i class="fa-solid fa-store text-base"></i>
+                <span id="navShopLabel">Shop</span>
+            </button>
+            <button id="navRanking" type="button" onclick="switchUserTab('ranking')" class="flex flex-col items-center text-slate-400 hover:text-slate-700 text-[10px] gap-0.5">
+                <i class="fa-solid fa-trophy text-base text-amber-500"></i>
+                <span id="navRankingLabel">Ranking</span>
+            </button>
+            <button id="navCart" type="button" onclick="switchUserTab('cart')" class="relative flex flex-col items-center text-slate-400 hover:text-slate-700 text-[10px] gap-0.5">
+                <i class="fa-solid fa-cart-shopping text-base"></i>
+                <span id="navCartLabel">Cart</span>
+                <span id="navCartBadge" class="hidden -top-1 right-3 bg-brand-danger text-white text-[9px] font-bold min-w-[15px] h-[15px] px-1 rounded-full flex items-center justify-center absolute">0</span>
+            </button>
+            <button id="navAccount" type="button" onclick="switchUserTab('account')" class="flex flex-col items-center text-slate-400 hover:text-slate-700 text-[10px] gap-0.5">
+                <i class="fa-regular fa-user text-base"></i>
+                <span id="navAccountLabel">Account</span>
+            </button>
+        </div>
+
+        <div id="adminBottomNav" class="hidden max-w-md mx-auto px-8 flex items-center justify-around">
+            <button id="navAdminPanel" type="button" onclick="switchTab('admin')" class="flex flex-col items-center text-brand-primary font-bold text-[10px] gap-0.5">
+                <i class="fa-solid fa-sliders text-base"></i>
+                <span>Admin</span>
             </button>
             <button id="navOrders" type="button" onclick="switchTab('orders')" class="flex flex-col items-center text-slate-400 hover:text-slate-700 text-[10px] gap-0.5">
                 <i class="fa-solid fa-receipt text-base"></i>
                 <span id="navOrdersLabel">Orders</span>
             </button>
-            <button id="navCart" type="button" onclick="openCartFromNav()" class="relative flex flex-col items-center text-slate-400 hover:text-slate-700 text-[10px] gap-0.5">
-                <i class="fa-solid fa-cart-shopping text-base"></i>
-                <span id="navCartLabel">ခြင်း</span>
-                <span id="navCartBadge" class="hidden -top-1 right-1 bg-brand-danger text-white text-[9px] font-bold min-w-[15px] h-[15px] px-1 rounded-full flex items-center justify-center absolute">0</span>
-            </button>
-            <button id="navAdmin" type="button" onclick="switchTab('admin')" class="hidden flex-col items-center text-amber-600 font-bold text-[10px] gap-0.5">
-                <i class="fa-solid fa-lock text-base"></i>
-                <span>Admin</span>
+            <button id="navBuyerPreview" type="button" onclick="enterUserMode()" class="flex flex-col items-center text-slate-400 hover:text-slate-700 text-[10px] gap-0.5">
+                <i class="fa-solid fa-mobile-screen text-base"></i>
+                <span>User View</span>
             </button>
         </div>
     </nav>
@@ -767,21 +888,21 @@
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyvvwBCmEUtYIAN5DdqBmq23UaV_v9DLYh8H8kSI95takgmfDRHgsfexJExkUZlM207tg/exec';
 
         const FULL_CATEGORIES = [
-            { id: 'foryou', en: 'For you', my: 'သင့်အတွက်' },
-            { id: 'auto', en: 'Automotive', my: 'မော်တော်ယာဉ်' },
+            { id: 'foryou', en: 'For you', my: 'သင့်အတွက်', icon: 'fa-heart', color: 'text-rose-500 bg-rose-50' },
+            { id: 'home', en: 'Home Supply', my: 'အိမ်သုံးပစ္စည်း', icon: 'fa-couch', color: 'text-emerald-600 bg-emerald-50' },
+            { id: 'electronics', en: 'Electronics', my: 'အီလက်ထရွန်းနစ်', icon: 'fa-mobile-screen', color: 'text-blue-600 bg-blue-50' },
+            { id: 'sports', en: 'Sport & Health', my: 'အားကစားနှင့်ကျန်းမာရေး', icon: 'fa-dumbbell', color: 'text-amber-600 bg-amber-50' },
+            { id: 'toys', en: 'Toys', my: 'ကစားစရာများ', icon: 'fa-gamepad', color: 'text-purple-600 bg-purple-50' },
+            { id: 'auto', en: 'Automotive', my: 'မော်တော်ယာဉ်', icon: 'fa-car' },
             { id: 'appliances', en: 'Appliances', my: 'လျှပ်စစ်ပစ္စည်း' },
             { id: 'women', en: "Women's Clothing", my: 'အမျိုးသမီးဝတ်' },
             { id: 'men', en: "Men's Clothing", my: 'အမျိုးသားဝတ်' },
-            { id: 'toys', en: 'Toys & Games', my: 'ကစားစရာများ' },
             { id: 'beauty', en: 'Beauty & Health', my: 'အလှကုန်နှင့်ကျန်းမာရေး' },
             { id: 'phones', en: 'Cell Phones & Accessories', my: 'ဖုန်းနှင့် ဆက်စပ်ပစ္စည်း' },
-            { id: 'home', en: 'Home & Living', my: 'အိမ်သုံးပစ္စည်း' },
             { id: 'furniture', en: 'Furniture', my: 'ပရိဘောဂ' },
             { id: 'jewelry', en: 'Jewelry & Accessories', my: 'လက်ဝတ်ရတနာ' },
             { id: 'shoes', en: 'Shoes', my: 'ဖိနပ်မျိုးစုံ' },
-            { id: 'electronics', en: 'Electronics', my: 'အီလက်ထရွန်းနစ်' },
             { id: 'tools', en: 'Tools & Home Improvement', my: 'ကိရိယာတန်ဆာပလာ' },
-            { id: 'sports', en: 'Sports & Outdoors', my: 'အားကစားပစ္စည်း' },
             { id: 'pets', en: 'Pet Supplies', my: 'အိမ်မွေးတိရစ္ဆာန်ပစ္စည်း' },
             { id: 'hair', en: 'Hair Extensions & Wigs', my: 'ဆံပင်နှင့်ဝစ်ဂ်များ' },
             { id: 'office', en: 'Office & School Supplies', my: 'ရုံးသုံးနှင့်ကျောင်းသုံး' },
@@ -860,8 +981,11 @@
                 floatingCartLabel: 'ပစ္စည်းဖိုး စုစုပေါင်း',
                 floatingOrderBtn: 'မှာယူမည် <i class="fa-solid fa-arrow-right text-[10px]"></i>',
                 navHome: 'Home',
+                navShop: 'Shop',
+                navRanking: 'Ranking',
                 navOrders: 'Orders',
-                navCart: 'ခြင်း',
+                navCart: 'Cart',
+                navAccount: 'Account',
                 detailPriceLabel: 'ဈေးနှုန်း',
                 detailAddBtn: '<i class="fa-solid fa-cart-plus mr-1"></i> ခြင်းထဲထည့်မည်',
                 sellerModalTitle: '<i class="fa-solid fa-shop text-amber-500 mr-1"></i> ရောင်းသူ ပစ္စည်းတင်ရန်',
@@ -955,8 +1079,11 @@
                 floatingCartLabel: 'Items Subtotal',
                 floatingOrderBtn: 'Checkout <i class="fa-solid fa-arrow-right text-[10px]"></i>',
                 navHome: 'Home',
+                navShop: 'Shop',
+                navRanking: 'Ranking',
                 navOrders: 'Orders',
                 navCart: 'Cart',
+                navAccount: 'Account',
                 detailPriceLabel: 'Price',
                 detailAddBtn: '<i class="fa-solid fa-cart-plus mr-1"></i> Add to Cart',
                 sellerModalTitle: '<i class="fa-solid fa-shop text-amber-500 mr-1"></i> List Seller Product',
@@ -1024,6 +1151,8 @@
         let cachedOrdersList = [];
         let orderStatusFilter = 'all';
         let cart = {};
+        let activeUserTab = 'home';
+        let isAdminLinkMode = false;
         let activeFullCategory = 'foryou';
         let activeSubTab = 'foryou';
         let expandedCatalogAll = false;
@@ -1033,7 +1162,6 @@
         let notifications = [];
         let unreadCount = 0;
         let isAdminUnlocked = false;
-        let adminSecretVisible = false;
         let logoTapCount = 0;
         let logoTapTimer = null;
         let currentAgentRef = '';
@@ -1098,8 +1226,11 @@
             setText('floatingCartLabel', t.floatingCartLabel);
             setHtml('floatingOrderBtn', t.floatingOrderBtn);
             setText('navHomeLabel', t.navHome);
+            setText('navShopLabel', t.navShop);
+            setText('navRankingLabel', t.navRanking);
             setText('navOrdersLabel', t.navOrders);
             setText('navCartLabel', t.navCart);
+            setText('navAccountLabel', t.navAccount);
             setText('detailPriceLabel', t.detailPriceLabel);
             setHtml('detailAddBtn', t.detailAddBtn);
             setHtml('sellerModalTitle', t.sellerModalTitle);
@@ -1139,7 +1270,7 @@
             setText('admCancelBtn', t.admCancelBtn);
             setText('admSaveBtn', t.admSaveBtn);
 
-            renderCatalog();
+            renderUserViews();
             renderAdminTable();
             renderOrdersList();
             renderSellerManageList();
@@ -1155,19 +1286,38 @@
             showToast(currentLang === 'en' ? 'Switched to English' : 'မြန်မာဘာသာသို့ ပြောင်းလိုက်ပါပြီ');
         }
 
-        function revealAdminAccess(showNotice = true) {
-            adminSecretVisible = true;
-            const navAdmin = document.getElementById('navAdmin');
-            if (navAdmin) navAdmin.classList.remove('hidden');
-            if (showNotice) {
-                showToast(currentLang === 'en' ? 'Admin access unlocked for entry' : 'Admin ဝင်ရန် ခလုတ် ပေါ်လာပါပြီ');
+        function applyModeVisibility() {
+            const userNav = document.getElementById('userBottomNav');
+            const adminNav = document.getElementById('adminBottomNav');
+            if (isAdminLinkMode) {
+                userNav.classList.add('hidden');
+                adminNav.classList.remove('hidden');
+            } else {
+                userNav.classList.remove('hidden');
+                adminNav.classList.add('hidden');
             }
-            openAdminPinModal();
+            updateCartUI();
+        }
+
+        function enterAdminMode() {
+            isAdminLinkMode = true;
+            applyModeVisibility();
+            if (isAdminUnlocked) {
+                switchTab('admin', true);
+            } else {
+                hideAllMainSections();
+                openAdminPinModal();
+            }
+        }
+
+        function enterUserMode() {
+            isAdminLinkMode = false;
+            applyModeVisibility();
+            switchUserTab(activeUserTab || 'home');
         }
 
         function handleHeaderBrandTap() {
-            const isAdminParam = new URLSearchParams(window.location.search).get('admin') === '1';
-            if (isAdminParam || adminSecretVisible) {
+            if (isAdminLinkMode) {
                 openAdminPinModal();
                 return;
             }
@@ -1176,7 +1326,7 @@
             logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1600);
             if (logoTapCount >= 5) {
                 logoTapCount = 0;
-                revealAdminAccess(true);
+                enterAdminMode();
             }
         }
 
@@ -1188,13 +1338,8 @@
             prompt('Admin Link:', adminUrl);
         }
 
-        function openCartFromNav() {
-            const totalCount = Object.values(cart).reduce((a, b) => a + b, 0);
-            if (totalCount <= 0) {
-                showToast(currentLang === 'en' ? 'Your cart is empty. Pick an item first.' : 'ခြင်းတောင်းထဲ ပစ္စည်းမရှိသေးပါ။ ပစ္စည်းတစ်ခု ရွေးချယ်ပါ။');
-                return;
-            }
-            openCheckoutModal();
+        function handleSearchInput() {
+            renderUserViews();
         }
 
         window.onload = function() {
@@ -1206,18 +1351,22 @@
             loadProductsFromStorage();
             loadCustomBrands();
             prefillSavedUserProfile();
+            isAdminLinkMode = new URLSearchParams(window.location.search).get('admin') === '1';
+            applyModeVisibility();
             applyLanguageUI();
             renderNotis();
-            loadOrders();
             syncFromGoogleSheet(false);
             pushNoti('Marketplace', currentLang === 'en' ? 'Ready for shopping.' : 'ပစ္စည်းများ ကြည့်ရှုမှာယူနိုင်ပါပြီ။');
-            if (new URLSearchParams(window.location.search).get('admin') === '1') {
-                adminSecretVisible = true;
-                const navAdmin = document.getElementById('navAdmin');
-                if (navAdmin) navAdmin.classList.remove('hidden');
-            }
-            if (localStorage.getItem(WELCOME_SEEN_KEY) !== '1') {
-                openWelcomeScreen();
+
+            if (isAdminLinkMode) {
+                hideAllMainSections();
+                loadOrders();
+                openAdminPinModal();
+            } else {
+                switchUserTab('home');
+                if (localStorage.getItem(WELCOME_SEEN_KEY) !== '1') {
+                    openWelcomeScreen();
+                }
             }
         };
 
@@ -1361,7 +1510,6 @@
                             <i class="fa-solid fa-lock"></i>
                         </div>
                         <p class="font-bold text-slate-800 text-xs">${currentLang === 'en' ? 'Only Admin can view orders and transfer slips' : 'ငွေလွှဲ Slip နှင့် အမှာစာ အပြည့်အစုံကို Admin သာ ကြည့်ရှုနိုင်ပါသည်'}</p>
-                        <p class="text-[11px] text-slate-400">${currentLang === 'en' ? 'Restricted to protect buyer payment slips.' : 'အခြား User များ ငွေလွှဲ Slip များ မမြင်စေရန် ကန့်သတ်ထားပါသည်။'}</p>
                         <button type="button" onclick="openAdminPinModal()" class="px-4 py-2 bg-brand-primary hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition">
                             <i class="fa-solid fa-shield-halved mr-1"></i> ${currentLang === 'en' ? 'Admin Sign In' : 'Admin ဝင်ရောက်ကြည့်ရှုရန်'}
                         </button>
@@ -1461,12 +1609,13 @@
             } catch (_) {}
             prefillSavedUserProfile();
             closeWelcomeScreen();
+            renderAccountTab();
             showToast(nameVal ? (currentLang === 'en' ? `Welcome, ${nameVal}` : `ကြိုဆိုပါတယ် ${nameVal}`) : (currentLang === 'en' ? 'Start shopping' : 'ဈေးဝယ်စတင်နိုင်ပါပြီ'));
         }
         function skipWelcomeScreen() {
             try { localStorage.setItem(WELCOME_SEEN_KEY, '1'); } catch (_) {}
             closeWelcomeScreen();
-            switchTab('catalog');
+            switchUserTab('home');
         }
         function prefillSavedUserProfile() {
             try {
@@ -1649,7 +1798,7 @@
             if (!box) return;
 
             if (!shopQuery) {
-                box.innerHTML = `<p class="text-[11px] text-slate-400 py-1">ကိုယ့်ပစ္စည်းကို ဖျက်ရန် အပေါ်က "ရောင်းသူ / ဆိုင်အမည်" ကို အရင်ရိုက်ထည့်ပါ။</p>`;
+                box.innerHTML = `<p class="text-[11px] text-slate-400 py-2">ကိုယ့်ပစ္စည်းကို ဖျက်ရန် အပေါ်က "ရောင်းသူ / ဆိုင်အမည်" ကို အရင်ရိုက်ထည့်ပါ။</p>`;
                 return;
             }
 
@@ -1659,19 +1808,19 @@
             });
 
             if (!matches.length) {
-                box.innerHTML = `<p class="text-[11px] text-slate-400 py-1">"${escapeHtml(shopQuery)}" အမည်ဖြင့် ဖျက်နိုင်သော ပစ္စည်း မတွေ့ပါ။</p>`;
+                box.innerHTML = `<p class="text-[11px] text-slate-400 py-2">"${escapeHtml(shopQuery)}" အမည်ဖြင့် ဖျက်နိုင်သော ပစ္စည်း မတွေ့ပါ။</p>`;
                 return;
             }
 
-            box.innerHTML = matches.slice(0, 12).map(p => `
-                <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200/80 rounded-xl px-2.5 py-1.5">
+            box.innerHTML = matches.map(p => `
+                <div class="flex items-center justify-between gap-2 bg-rose-50/40 border border-rose-200/70 rounded-xl px-3 py-2">
                     <div class="min-w-0">
-                        <p class="font-bold text-slate-800 truncate">${escapeHtml(p.name)}</p>
-                        <p class="text-[10px] text-slate-500 truncate">${escapeHtml(p.seller || 'Seller')} · ${Number(p.price || 0).toLocaleString()} MMK</p>
+                        <p class="font-bold text-slate-900 text-xs truncate">${escapeHtml(p.name)}</p>
+                        <p class="text-[10px] text-slate-500 truncate">${escapeHtml(p.seller || 'Seller')} · ${Number(p.price || 0).toLocaleString()} MMK · လက်ကျန် ${Number(p.stock || 0)}</p>
                     </div>
                     <button type="button" onclick="sellerDeleteItem('${escapeAttr(p.id)}')"
-                            class="px-2.5 py-1 bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold rounded-lg text-[10px] flex-shrink-0">
-                        <i class="fa-solid fa-trash mr-0.5"></i> ဖျက်မည်
+                            class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl text-[11px] flex-shrink-0 transition">
+                        <i class="fa-solid fa-trash mr-1"></i> ဖျက်မည်
                     </button>
                 </div>
             `).join('');
@@ -1690,7 +1839,7 @@
             delete cart[id];
             saveProductsToStorage();
             updateCartUI();
-            renderCatalog();
+            renderUserViews();
             renderAdminTable();
             renderSellerManageList();
 
@@ -1730,7 +1879,7 @@
             products.unshift(localItem);
             saveProductsToStorage();
             closeSellerModal();
-            renderCatalog();
+            renderUserViews();
             renderAdminTable();
 
             try {
@@ -1785,7 +1934,14 @@
             document.getElementById('adminPinError').classList.add('hidden');
             document.getElementById('adminPinModal').classList.remove('hidden');
         }
-        function closeAdminPinModal() { document.getElementById('adminPinModal').classList.add('hidden'); }
+        function closeAdminPinModal() {
+            document.getElementById('adminPinModal').classList.add('hidden');
+            if (isAdminLinkMode && !isAdminUnlocked) {
+                switchTab('admin', true);
+                renderAdminTable();
+                renderOrdersList();
+            }
+        }
         function togglePasswordVisibility() {
             const input = document.getElementById('adminPinInput');
             const icon = document.getElementById('passwordEyeIcon');
@@ -1796,17 +1952,16 @@
             e.preventDefault();
             if (document.getElementById('adminPinInput').value === ADMIN_PASSWORD) {
                 isAdminUnlocked = true;
-                closeAdminPinModal();
-                if (!document.getElementById('ordersSection').classList.contains('hidden')) {
-                    renderOrdersList();
-                } else {
-                    switchTab('admin', true);
-                }
+                isAdminLinkMode = true;
+                applyModeVisibility();
+                document.getElementById('adminPinModal').classList.add('hidden');
+                switchTab('admin', true);
+                loadOrders();
                 showToast(currentLang === 'en' ? 'Admin unlocked' : 'Admin Panel ဖွင့်ပြီးပါပြီ');
             } else { document.getElementById('adminPinError').classList.remove('hidden'); }
         }
-        function goToCustomerView() { switchTab('catalog'); showToast(currentLang === 'en' ? 'Switched to Buyer View' : 'ဝယ်သူ View သို့ ပြောင်းလိုက်ပါပြီ'); }
-        function lockAdminSession() { isAdminUnlocked = false; switchTab('catalog'); showToast(currentLang === 'en' ? 'Admin locked' : 'Admin Panel ကို Lock ပိတ်လိုက်ပါပြီ'); }
+        function goToCustomerView() { enterUserMode(); showToast(currentLang === 'en' ? 'Switched to User View' : 'ဝယ်သူ View သို့ ပြောင်းလိုက်ပါပြီ'); }
+        function lockAdminSession() { isAdminUnlocked = false; openAdminPinModal(); showToast(currentLang === 'en' ? 'Admin locked' : 'Admin Panel ကို Lock ပိတ်လိုက်ပါပြီ'); }
 
         // --- CART & ORDER ---
         function findProductById(id) {
@@ -1819,6 +1974,7 @@
             if (currentQty >= Number(p.stock)) { showToast(currentLang === 'en' ? `Only ${p.stock} left.` : `လက်ကျန် ${p.stock} ခုသာ ရှိပါသည်။`); return; }
             cart[id] = currentQty + 1;
             updateCartUI();
+            renderCartTab();
         }
         function updateCartQty(id, delta) {
             if (!cart[id]) return;
@@ -1828,7 +1984,9 @@
             if (delta > 0 && nextQty > maxStock) { showToast(currentLang === 'en' ? `Only ${maxStock} left.` : `လက်ကျန် ${maxStock} ခုသာ ရှိပါသည်။`); return; }
             cart[id] = nextQty;
             if (cart[id] <= 0) delete cart[id];
-            updateCartUI(); renderCheckoutItems();
+            updateCartUI();
+            renderCartTab();
+            renderCheckoutItems();
         }
         function updateCartUI() {
             const bar = document.getElementById('floatingCartBar');
@@ -1838,14 +1996,13 @@
                 const p = findProductById(id);
                 if (p) subtotal += p.price * qty;
             }
-            if (totalCount > 0) {
+            if (!isAdminLinkMode && totalCount > 0 && activeUserTab !== 'cart') {
                 bar.classList.remove('hidden');
                 document.getElementById('cartBadgeCount').innerText = totalCount;
                 document.getElementById('cartTotalSum').innerText = `${subtotal.toLocaleString()} MMK`;
             } else { bar.classList.add('hidden'); }
 
             const navBadge = document.getElementById('navCartBadge');
-            const navCart = document.getElementById('navCart');
             if (navBadge) {
                 if (totalCount > 0) {
                     navBadge.innerText = totalCount;
@@ -1853,11 +2010,6 @@
                 } else {
                     navBadge.classList.add('hidden');
                 }
-            }
-            if (navCart) {
-                navCart.className = totalCount > 0
-                    ? 'relative flex flex-col items-center text-brand-primary font-bold text-[10px] gap-0.5'
-                    : 'relative flex flex-col items-center text-slate-400 hover:text-slate-700 text-[10px] gap-0.5';
             }
         }
         function openCheckoutModal() {
@@ -1972,7 +2124,10 @@
                 await fetch(ORDERS_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
                 deductCartStock();
                 pushNoti(currentLang === 'en' ? 'Order Placed' : 'Order တင်ပြီးပါပြီ', `Order ID: ${ordercode}`);
-                cart = {}; clearKpaySlip(); updateCartUI(); closeCheckoutModal(); switchTab('orders');
+                cart = {}; clearKpaySlip(); updateCartUI(); closeCheckoutModal();
+                renderUserViews();
+                if (isAdminLinkMode) switchTab('orders', true);
+                else switchUserTab('account');
             } catch (err) { alert(currentLang === 'en' ? 'Failed to submit order.' : 'Order တင်ရခက်ခဲနေပါသည်။'); }
             finally { btn.disabled = false; applyLanguageUI(); }
         }
@@ -2095,7 +2250,7 @@
 
             saveProductsToStorage();
             loadCustomBrands();
-            renderCatalog();
+            renderUserViews();
             renderAdminTable();
             renderSellerManageList();
             if (showNotification) {
@@ -2136,21 +2291,226 @@
             updateSummaryCounters();
         }
 
-        function switchTab(tab, bypassPin = false) {
-            if (tab === 'admin' && !isAdminUnlocked && !bypassPin) { openAdminPinModal(); return; }
-            const catSec = document.getElementById('catalogSection'), ordSec = document.getElementById('ordersSection'), admSec = document.getElementById('adminSection');
-            const navH = document.getElementById('navHome'), navO = document.getElementById('navOrders'), navA = document.getElementById('navAdmin');
-            catSec.classList.add('hidden'); ordSec.classList.add('hidden'); admSec.classList.add('hidden');
-            navH.className = 'flex flex-col items-center text-slate-400 hover:text-slate-700 text-[10px] gap-0.5';
-            navO.className = 'flex flex-col items-center text-slate-400 hover:text-slate-700 text-[10px] gap-0.5';
-            if (navA) navA.className = `${adminSecretVisible ? 'flex' : 'hidden'} flex-col items-center text-slate-400 hover:text-slate-700 text-[10px] gap-0.5`;
-
-            if (tab === 'catalog') { catSec.classList.remove('hidden'); navH.className = 'flex flex-col items-center text-brand-primary font-bold text-[10px] gap-0.5'; renderCatalog(); }
-            else if (tab === 'orders') { ordSec.classList.remove('hidden'); navO.className = 'flex flex-col items-center text-brand-primary font-bold text-[10px] gap-0.5'; loadOrders(); }
-            else { admSec.classList.remove('hidden'); if (navA) navA.className = 'flex flex-col items-center text-brand-primary font-bold text-[10px] gap-0.5'; renderAdminTable(); }
+        function hideAllMainSections() {
+            ['homeSection', 'catalogSection', 'rankingSection', 'cartTabSection', 'accountSection', 'ordersSection', 'adminSection'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
         }
 
-        // --- SPLIT CATALOG RENDERER ---
+        function switchUserTab(tab) {
+            isAdminLinkMode = false;
+            activeUserTab = tab;
+            applyModeVisibility();
+            hideAllMainSections();
+
+            const tabMap = {
+                home: ['homeSection', 'navHome'],
+                shop: ['catalogSection', 'navShop'],
+                ranking: ['rankingSection', 'navRanking'],
+                cart: ['cartTabSection', 'navCart'],
+                account: ['accountSection', 'navAccount']
+            };
+
+            Object.entries(tabMap).forEach(([k, [, btnId]]) => {
+                const btn = document.getElementById(btnId);
+                if (!btn) return;
+                btn.className = k === tab
+                    ? 'relative flex flex-col items-center text-rose-600 font-bold text-[10px] gap-0.5'
+                    : 'relative flex flex-col items-center text-slate-400 hover:text-slate-700 text-[10px] gap-0.5';
+            });
+
+            const secId = (tabMap[tab] || tabMap.home)[0];
+            document.getElementById(secId).classList.remove('hidden');
+            renderUserViews();
+            updateCartUI();
+        }
+
+        function switchTab(tab, bypassPin = false) {
+            if ((tab === 'admin' || tab === 'orders') && !isAdminUnlocked && !bypassPin) {
+                openAdminPinModal();
+                return;
+            }
+            isAdminLinkMode = true;
+            applyModeVisibility();
+            hideAllMainSections();
+
+            const navAdm = document.getElementById('navAdminPanel');
+            const navOrd = document.getElementById('navOrders');
+            if (navAdm) navAdm.className = tab === 'admin' ? 'flex flex-col items-center text-brand-primary font-bold text-[10px] gap-0.5' : 'flex flex-col items-center text-slate-400 hover:text-slate-700 text-[10px] gap-0.5';
+            if (navOrd) navOrd.className = tab === 'orders' ? 'flex flex-col items-center text-brand-primary font-bold text-[10px] gap-0.5' : 'flex flex-col items-center text-slate-400 hover:text-slate-700 text-[10px] gap-0.5';
+
+            if (tab === 'orders') {
+                document.getElementById('ordersSection').classList.remove('hidden');
+                loadOrders();
+            } else {
+                document.getElementById('adminSection').classList.remove('hidden');
+                renderAdminTable();
+            }
+        }
+
+        function getFilteredProductsForUser() {
+            const q = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
+            return (products || []).filter(item => {
+                if (!q) return true;
+                return String(item.name || '').toLowerCase().includes(q)
+                    || String(item.myName || '').toLowerCase().includes(q)
+                    || String(item.seller || '').toLowerCase().includes(q)
+                    || String(item.brand || '').toLowerCase().includes(q)
+                    || String(item.category || '').toLowerCase().includes(q);
+            });
+        }
+
+        function renderHomeTab() {
+            const strip = document.getElementById('homeQuickCatStrip');
+            const grid = document.getElementById('homeProductGrid');
+            const empty = document.getElementById('homeEmptyState');
+            const countEl = document.getElementById('homeItemsCount');
+            if (!strip || !grid) return;
+
+            strip.innerHTML = FULL_CATEGORIES.slice(0, 5).map(c => {
+                const label = currentLang === 'my' ? c.my : c.en;
+                return `
+                    <button type="button" onclick="activeFullCategory='${escapeAttr(c.id)}'; switchUserTab('shop');" class="flex flex-col items-center gap-1 p-1 rounded-xl hover:bg-slate-50">
+                        <div class="w-9 h-9 rounded-2xl flex items-center justify-center text-sm ${c.color || 'bg-slate-100 text-slate-700'}">
+                            <i class="fa-solid ${c.icon || 'fa-tag'}"></i>
+                        </div>
+                        <span class="text-[9px] font-bold text-slate-700 truncate w-full">${escapeHtml(label)}</span>
+                    </button>
+                `;
+            }).join('');
+
+            const list = getFilteredProductsForUser();
+            if (countEl) countEl.innerText = `${list.length} items`;
+
+            if (!list.length) {
+                grid.innerHTML = '';
+                if (empty) empty.classList.remove('hidden');
+                return;
+            }
+            if (empty) empty.classList.add('hidden');
+
+            grid.innerHTML = list.map(item => {
+                const title = currentLang === 'my' && item.myName ? item.myName : (item.name || '');
+                const imgSrc = getProductImageSrc(item.imageUrl);
+                const isSoldOut = (Number(item.stock) || 0) <= 0;
+                return `
+                    <div onclick="openProductDetailModal('${escapeAttr(item.id)}')" class="relative cursor-pointer bg-slate-50/70 hover:bg-rose-50/30 border border-slate-100 rounded-2xl p-2 flex flex-col justify-between transition ${isSoldOut ? 'opacity-75' : ''}">
+                        ${isSoldOut ? `<span class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded bg-rose-600 text-white text-[9px] font-extrabold">SOLD OUT</span>` : ''}
+                        <img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(title)}" class="w-full aspect-square object-contain rounded-xl bg-white p-1">
+                        <div class="mt-1.5 space-y-0.5">
+                            <p class="text-[11px] font-bold text-slate-800 line-clamp-2 leading-tight">${escapeHtml(title)}</p>
+                            <p class="text-[10px] text-slate-400 truncate">${escapeHtml(item.seller || 'Official')}</p>
+                            <p class="text-xs font-extrabold text-rose-600">${isSoldOut ? 'SOLD OUT' : `${Number(item.price || 0).toLocaleString()} MMK`}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderRankingTab() {
+            const grid = document.getElementById('rankingGrid');
+            if (!grid) return;
+            const ranked = [...getFilteredProductsForUser()].sort((a, b) => (Number(b.stock) || 0) - (Number(a.stock) || 0) || (Number(a.price) || 0) - (Number(b.price) || 0));
+            if (!ranked.length) {
+                grid.innerHTML = `<div class="col-span-2 text-center py-8 text-slate-400 text-xs bg-white rounded-2xl">ပစ္စည်းများ မရှိသေးပါ</div>`;
+                return;
+            }
+            grid.innerHTML = ranked.map((item, idx) => {
+                const title = currentLang === 'my' && item.myName ? item.myName : (item.name || '');
+                const imgSrc = getProductImageSrc(item.imageUrl);
+                const isSoldOut = (Number(item.stock) || 0) <= 0;
+                const badgeColor = idx === 0 ? 'bg-amber-400 text-slate-950' : idx === 1 ? 'bg-slate-300 text-slate-900' : idx === 2 ? 'bg-amber-700 text-white' : 'bg-slate-800 text-white';
+                return `
+                    <div onclick="openProductDetailModal('${escapeAttr(item.id)}')" class="relative cursor-pointer bg-white border border-slate-200/80 rounded-2xl p-2 flex flex-col justify-between transition">
+                        <span class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-lg text-[10px] font-extrabold ${badgeColor}">#${idx + 1}</span>
+                        ${isSoldOut ? `<span class="absolute top-2 right-2 z-10 px-1.5 py-0.5 rounded bg-rose-600 text-white text-[8px] font-extrabold">SOLD OUT</span>` : ''}
+                        <img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(title)}" class="w-full aspect-square object-contain rounded-xl bg-slate-50 p-1">
+                        <div class="mt-1.5">
+                            <p class="text-[11px] font-bold text-slate-800 line-clamp-2">${escapeHtml(title)}</p>
+                            <p class="text-xs font-extrabold text-rose-600 mt-0.5">${isSoldOut ? 'SOLD OUT' : `${Number(item.price || 0).toLocaleString()} MMK`}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderCartTab() {
+            const listEl = document.getElementById('cartTabItemsList');
+            const sumBox = document.getElementById('cartTabSummaryBox');
+            const subEl = document.getElementById('cartTabSubtotalText');
+            if (!listEl) return;
+
+            let subtotal = 0;
+            const entries = Object.entries(cart).filter(([, qty]) => qty > 0);
+            if (!entries.length) {
+                listEl.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200/80 p-8 text-center space-y-2"><p class="text-xs font-bold text-slate-700">Your cart is empty.</p><p class="text-[11px] text-slate-400">Continue shopping to explore more.</p></div>`;
+                if (sumBox) sumBox.classList.add('hidden');
+                return;
+            }
+
+            listEl.innerHTML = entries.map(([id, qty]) => {
+                const p = findProductById(id);
+                if (!p) return '';
+                const lineTotal = (Number(p.price) || 0) * qty;
+                subtotal += lineTotal;
+                const title = currentLang === 'my' && p.myName ? p.myName : p.name;
+                return `
+                    <div class="bg-white rounded-2xl border border-slate-200/80 p-3 flex items-center justify-between gap-2 text-xs">
+                        <div class="min-w-0">
+                            <p class="font-bold text-slate-900 truncate">${escapeHtml(title)}</p>
+                            <p class="text-[10px] text-slate-400">${Number(p.price).toLocaleString()} MMK · ${escapeHtml(p.seller || 'Official')}</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-shrink-0">
+                            <button type="button" onclick="updateCartQty('${escapeAttr(id)}', -1)" class="w-6 h-6 bg-slate-100 rounded-lg font-bold">-</button>
+                            <span class="font-bold w-4 text-center">${qty}</span>
+                            <button type="button" onclick="updateCartQty('${escapeAttr(id)}', 1)" class="w-6 h-6 bg-brand-primary text-white rounded-lg font-bold">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (sumBox) sumBox.classList.remove('hidden');
+            if (subEl) subEl.innerText = `${subtotal.toLocaleString()} MMK`;
+        }
+
+        function renderAccountTab() {
+            const nameEl = document.getElementById('accountDisplayName');
+            const contactEl = document.getElementById('accountDisplayContact');
+            const gridEl = document.getElementById('accountMoreGrid');
+            try {
+                const raw = localStorage.getItem(USER_PROFILE_KEY);
+                if (raw) {
+                    const prof = JSON.parse(raw);
+                    if (nameEl && prof.name) nameEl.innerText = prof.name;
+                    if (contactEl && prof.contact) contactEl.innerText = `${prof.method || 'Profile'} · ${prof.contact}`;
+                }
+            } catch (_) {}
+
+            if (!gridEl) return;
+            gridEl.innerHTML = getFilteredProductsForUser().slice(0, 4).map(item => {
+                const title = currentLang === 'my' && item.myName ? item.myName : (item.name || '');
+                const imgSrc = getProductImageSrc(item.imageUrl);
+                const isSoldOut = (Number(item.stock) || 0) <= 0;
+                return `
+                    <div onclick="openProductDetailModal('${escapeAttr(item.id)}')" class="cursor-pointer bg-slate-50 border border-slate-100 rounded-2xl p-2">
+                        <img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(title)}" class="w-full aspect-square object-contain rounded-xl bg-white p-1">
+                        <p class="text-[11px] font-bold text-slate-800 line-clamp-1 mt-1">${escapeHtml(title)}</p>
+                        <p class="text-[10px] font-extrabold text-rose-600">${isSoldOut ? 'SOLD OUT' : `${Number(item.price || 0).toLocaleString()} MMK`}</p>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderUserViews() {
+            renderHomeTab();
+            renderCatalog();
+            renderRankingTab();
+            renderCartTab();
+            renderAccountTab();
+        }
+
+        // --- SPLIT CATALOG RENDERER (SHOP TAB) ---
         function pickFullCategory(catId) {
             activeFullCategory = catId;
             expandedCatalogAll = false;
@@ -2363,7 +2723,7 @@
             if (brand) addBrandName(brand);
             if (id) { products = products.map(p => p.id === id ? { ...p, seller, brand, stockType, name, category, price, stock, imageUrl: finalImage } : p); }
             else { products.unshift({ id: 'local_' + Date.now(), seller, brand, stockType, name, category, price, stock, imageUrl: finalImage }); }
-            saveProductsToStorage(); closeProductModal(); renderCatalog(); renderAdminTable();
+            saveProductsToStorage(); closeProductModal(); renderUserViews(); renderAdminTable();
         }
         function editProduct(id) {
             const p = products.find(prod => prod.id === id); if (!p) return;
@@ -2391,7 +2751,7 @@
             delete cart[id];
             saveProductsToStorage();
             updateCartUI();
-            renderCatalog();
+            renderUserViews();
             renderAdminTable();
             renderSellerManageList();
 
@@ -2412,7 +2772,7 @@
             }
             showToast(currentLang === 'en' ? 'Deleted item' : 'ပစ္စည်းကို ဖျက်လိုက်ပါပြီ');
         }
-        function clearAllData() { if (!confirm(currentLang === 'en' ? 'Clear all items?' : 'အကုန်ရှင်းရန် သေချာပါသလား?')) return; products = []; saveProductsToStorage(); renderCatalog(); renderAdminTable(); renderSellerManageList(); }
+        function clearAllData() { if (!confirm(currentLang === 'en' ? 'Clear all items?' : 'အကုန်ရှင်းရန် သေချာပါသလား?')) return; products = []; saveProductsToStorage(); renderUserViews(); renderAdminTable(); renderSellerManageList(); }
 
         async function loadOrders() {
             const listEl = document.getElementById('ajcOrdersList'); if (!listEl) return;
