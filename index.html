@@ -752,6 +752,7 @@
         const ADMIN_PASSWORD = 'admin@nyeinchan2026@agjp';
         const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/145niHhn58VKekaje-q8ykIYQ6SbP62ezuNt7aI8UHUM/export?format=csv&sheet=Sheet1';
         const ORDERS_URL = 'https://script.google.com/macros/s/AKfycbw4LY_sKFfEBy05ixryeRZ7M4tIYkQqmq8RxsTZ39-NE5lG_Nv5ewQRp2SWAwNgtTIPOQ/exec';
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyAMyzC1fQiekSv5lcbLOal1JXtgmTJ80VJCtDR27gvtyr_zVk5wn_uFaUhNTAckDeHwQ/exec';
 
         const FULL_CATEGORIES = [
             { id: 'foryou', en: 'For you', my: 'သင့်အတွက်' },
@@ -1612,7 +1613,7 @@
             document.getElementById('sellerProdImg').value = '';
             document.getElementById('sellerImagePreviewContainer').classList.add('hidden');
         }
-        function handleSellerProductSubmit(e) {
+        async function handleSellerProductSubmit(e) {
             e.preventDefault();
             const seller = document.getElementById('sellerShopName').value.trim() || 'Partner Seller';
             const brand = (document.getElementById('sellerProdBrand')?.value || '').trim();
@@ -1620,15 +1621,42 @@
             const category = resolveCategoryValue('sellerProdCategory', 'sellerCustomCategory');
             const price = Number(document.getElementById('sellerProdPrice').value) || 0;
             const stock = Number(document.getElementById('sellerProdStock').value) || 1;
-            const finalImage = sellerUploadedBase64 || document.getElementById('sellerProdImg').value.trim() || '';
+            const rawImg = sellerUploadedBase64 || document.getElementById('sellerProdImg').value.trim() || '';
+            const sheetImg = String(rawImg).startsWith('data:image') ? '' : rawImg;
 
             if (brand) addBrandName(brand);
-            products.unshift({ id: 'seller_' + Date.now(), seller, brand, stockType: 'seller', name, category, price, stock, imageUrl: finalImage });
+
+            const localItem = {
+                id: 'seller_' + Date.now(),
+                seller, brand, stockType: 'seller', name, category, price, stock, imageUrl: rawImg
+            };
+
+            products.unshift(localItem);
             saveProductsToStorage();
             closeSellerModal();
             renderCatalog();
             renderAdminTable();
-            pushNoti(currentLang === 'en' ? 'Item Listed' : 'ပစ္စည်းသစ် တင်ပြီးပါပြီ', `${seller}${brand ? ` (${brand})` : ''} — "${name}"`);
+
+            try {
+                await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'addProduct',
+                        id: localItem.id,
+                        seller,
+                        name,
+                        category,
+                        price,
+                        stock,
+                        imageUrl: sheetImg
+                    })
+                });
+                pushNoti(currentLang === 'en' ? 'Item Listed' : 'ပစ္စည်းသစ် တင်ပြီးပါပြီ', `${seller}${brand ? ` (${brand})` : ''} — "${name}"`);
+            } catch (_) {
+                pushNoti(currentLang === 'en' ? 'Item Listed (Local)' : 'ပစ္စည်းသစ် တင်ပြီးပါပြီ', `${seller} — "${name}"`);
+            }
         }
 
         // --- AGENT / RESELLER ---
@@ -1810,6 +1838,7 @@
             const ordercode = 'AJC-' + Math.floor(100000 + Math.random() * 900000);
 
             const payload = {
+                action: 'addOrder',
                 ordercode, customerName: name, phone, address, deliveryZone, deliveryFee,
                 subtotal, payment, hasKpaySlip: kpaySlipBase64 ? 'Yes' : 'No',
                 items: itemSummary, sellers: sellersList, total: totalPrice,
@@ -1869,38 +1898,88 @@
         }
 
         async function syncFromGoogleSheet(showNotification = true) {
+            let syncedCount = 0;
+
+            // 1. Pull seller products from SCRIPT_URL (?type=products)
+            try {
+                const resJson = await fetch(`${SCRIPT_URL}?type=products&t=${Date.now()}`, { cache: 'no-store' });
+                if (resJson.ok) {
+                    const data = await resJson.json();
+                    const scriptItems = Array.isArray(data.products) ? data.products : [];
+                    if (scriptItems.length > 0) {
+                        const existingById = new Map(products.map(p => [String(p.id), p]));
+                        const existingByName = new Map(products.map(p => [String(p.name || '').trim().toLowerCase(), p]));
+                        const mergedRemote = scriptItems.map((item, idx) => {
+                            const nameKey = String(item.name || '').trim().toLowerCase();
+                            const prev = existingById.get(String(item.id)) || existingByName.get(nameKey);
+                            return {
+                                id: String(item.id || `remote_${idx}_${nameKey.slice(0, 8)}`),
+                                seller: String(item.seller || 'Seller'),
+                                brand: prev?.brand || '',
+                                stockType: 'seller',
+                                name: String(item.name || ''),
+                                category: String(item.category || 'For you'),
+                                price: Number(item.price || 0),
+                                stock: Number(item.stock || 0),
+                                imageUrl: String(item.imageUrl || prev?.imageUrl || '')
+                            };
+                        }).filter(p => p.name);
+
+                        const remoteIds = new Set(mergedRemote.map(r => r.id));
+                        const remoteNames = new Set(mergedRemote.map(r => r.name.toLowerCase()));
+                        const localOnly = products.filter(p =>
+                            !String(p.id).startsWith('sheet_') &&
+                            !remoteIds.has(String(p.id)) &&
+                            !remoteNames.has(String(p.name || '').toLowerCase())
+                        );
+                        products = [...mergedRemote, ...localOnly];
+                        syncedCount += mergedRemote.length;
+                    }
+                }
+            } catch (_) {}
+
+            // 2. Also pull CSV rows if configured
             try {
                 const res = await fetch(`${SHEET_CSV_URL}&_t=${Date.now()}`, { cache: 'no-store' });
-                if (!res.ok) throw new Error('Fetch failed');
-                const rows = parseCSVRows(await res.text());
-                if (rows.length < 2) return;
-                const headers = rows[0].map(h => h.toLowerCase().trim());
-                const nIdx = headers.indexOf('name'), pIdx = headers.indexOf('price'), sIdx = headers.indexOf('stock'), cIdx = headers.indexOf('category'), iIdx = headers.indexOf('image');
-                if (nIdx === -1) return;
+                if (res.ok) {
+                    const rows = parseCSVRows(await res.text());
+                    if (rows.length >= 2) {
+                        const headers = rows[0].map(h => h.toLowerCase().trim());
+                        const nIdx = headers.indexOf('name'), pIdx = headers.indexOf('price'), sIdx = headers.indexOf('stock'), cIdx = headers.indexOf('category'), iIdx = headers.indexOf('image');
+                        if (nIdx !== -1) {
+                            const sheetItems = rows.slice(1).map((cols, idx) => {
+                                const name = (cols[nIdx] || '').trim(); if (!name) return null;
+                                return {
+                                    id: `sheet_${idx}_${name.slice(0, 8)}`,
+                                    seller: 'Sheet Store',
+                                    brand: '',
+                                    stockType: 'seller',
+                                    name,
+                                    price: Number(String(pIdx !== -1 ? cols[pIdx] || '0' : '0').replace(/[^0-9.]/g, '')) || 0,
+                                    stock: Number(String(sIdx !== -1 ? cols[sIdx] || '0' : '0').replace(/[^0-9.]/g, '')) || 0,
+                                    category: (cIdx !== -1 && cols[cIdx]) ? cols[cIdx].trim() : 'Beauty & Health',
+                                    imageUrl: (iIdx !== -1 && cols[iIdx]) ? cols[iIdx].trim() : ''
+                                };
+                            }).filter(Boolean);
 
-                const sheetItems = rows.slice(1).map((cols, idx) => {
-                    const name = (cols[nIdx] || '').trim(); if (!name) return null;
-                    return {
-                        id: `sheet_${idx}_${name.slice(0, 8)}`,
-                        seller: 'Sheet Store',
-                        brand: '',
-                        stockType: 'seller',
-                        name,
-                        price: Number(String(pIdx !== -1 ? cols[pIdx] || '0' : '0').replace(/[^0-9.]/g, '')) || 0,
-                        stock: Number(String(sIdx !== -1 ? cols[sIdx] || '0' : '0').replace(/[^0-9.]/g, '')) || 0,
-                        category: (cIdx !== -1 && cols[cIdx]) ? cols[cIdx].trim() : 'Beauty & Health',
-                        imageUrl: (iIdx !== -1 && cols[iIdx]) ? cols[iIdx].trim() : ''
-                    };
-                }).filter(Boolean);
-
-                if (sheetItems.length > 0) {
-                    const localManual = products.filter(p => !String(p.id).startsWith('sheet_'));
-                    const sheetNames = new Set(sheetItems.map(s => s.name.toLowerCase()));
-                    products = [...sheetItems, ...localManual.filter(l => !sheetNames.has(l.name.toLowerCase()))];
-                    saveProductsToStorage(); loadCustomBrands(); renderCatalog(); renderAdminTable();
-                    if (showNotification) pushNoti('Sheet Sync', `${products.length} items`);
+                            if (sheetItems.length > 0) {
+                                const localManual = products.filter(p => !String(p.id).startsWith('sheet_'));
+                                const sheetNames = new Set(sheetItems.map(s => s.name.toLowerCase()));
+                                products = [...sheetItems, ...localManual.filter(l => !sheetNames.has(l.name.toLowerCase()))];
+                                syncedCount += sheetItems.length;
+                            }
+                        }
+                    }
                 }
-            } catch (e) { if (showNotification) pushNoti('Sheet Error', currentLang === 'en' ? 'Sheet sync failed.' : 'Google Sheet ချိတ်မရသေးပါ။'); }
+            } catch (_) {}
+
+            saveProductsToStorage();
+            loadCustomBrands();
+            renderCatalog();
+            renderAdminTable();
+            if (showNotification) {
+                pushNoti(syncedCount > 0 ? 'Sheet Sync' : 'Sync Done', `${products.length} items`);
+            }
         }
 
         function migrateFromPreviousStorage() {
