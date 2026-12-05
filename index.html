@@ -1200,6 +1200,7 @@
             applyLanguageUI();
             renderNotis();
             loadOrders();
+            syncFromGoogleSheet(false);
             pushNoti('Marketplace', currentLang === 'en' ? 'Ready for shopping.' : 'ပစ္စည်းများ ကြည့်ရှုမှာယူနိုင်ပါပြီ။');
             if (new URLSearchParams(window.location.search).get('admin') === '1') {
                 adminSecretVisible = true;
@@ -1654,6 +1655,7 @@
                     })
                 });
                 pushNoti(currentLang === 'en' ? 'Item Listed' : 'ပစ္စည်းသစ် တင်ပြီးပါပြီ', `${seller}${brand ? ` (${brand})` : ''} — "${name}"`);
+                setTimeout(() => syncFromGoogleSheet(false), 1200);
             } catch (_) {
                 pushNoti(currentLang === 'en' ? 'Item Listed (Local)' : 'ပစ္စည်းသစ် တင်ပြီးပါပြီ', `${seller} — "${name}"`);
             }
@@ -1900,7 +1902,6 @@
         async function syncFromGoogleSheet(showNotification = true) {
             let syncedCount = 0;
 
-            // 1. Pull seller products from SCRIPT_URL (?type=products)
             try {
                 const resJson = await fetch(`${SCRIPT_URL}?type=products&t=${Date.now()}`, { cache: 'no-store' });
                 if (resJson.ok) {
@@ -1938,7 +1939,6 @@
                 }
             } catch (_) {}
 
-            // 2. Also pull CSV rows if configured
             try {
                 const res = await fetch(`${SHEET_CSV_URL}&_t=${Date.now()}`, { cache: 'no-store' });
                 if (res.ok) {
